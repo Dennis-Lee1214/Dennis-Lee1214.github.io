@@ -27,7 +27,7 @@
 
 <p class="crumb"><a href="../notes.html">Computer Science Notes</a></p>
 <p class="title">COMP1314 Data management I</p>
-<p class="subtitle">Hongyi Li<span class="stats">9,134 words</span></p>
+<p class="subtitle">Hongyi Li<span class="stats">11,445 words</span></p>
 
 <p class="contents-label">Contents</p>
 <nav class="toc">
@@ -120,6 +120,29 @@
 <li><a href="#group-by-聚合函数" id="toc-group-by-聚合函数">GROUP BY 聚合函数</a></li>
 <li><a href="#index-索引" id="toc-index-索引">Index 索引</a></li>
 <li><a href="#sql-injection" id="toc-sql-injection">SQL Injection</a></li>
+</ul></li>
+<li><a href="#nosql" id="toc-nosql">NoSQL</a>
+<ul>
+<li><a href="#types-of-nosql-databases-nosql-数据库的类型" id="toc-types-of-nosql-databases-nosql-数据库的类型">Types of NoSQL databases NoSQL 数据库的类型</a></li>
+<li><a href="#hybrid-nosql-databases-混合型-nosql-数据库" id="toc-hybrid-nosql-databases-混合型-nosql-数据库">Hybrid NoSQL databases 混合型 NoSQL 数据库</a></li>
+<li><a href="#choosing-a-nosql-database-怎么选-nosql-数据库" id="toc-choosing-a-nosql-database-怎么选-nosql-数据库">Choosing a NoSQL database 怎么选 NoSQL 数据库</a></li>
+</ul></li>
+<li><a href="#mongodb" id="toc-mongodb">MongoDB</a>
+<ul>
+<li><a href="#introduction-to-mongodb-mongodb-简介" id="toc-introduction-to-mongodb-mongodb-简介">Introduction to MongoDB MongoDB 简介</a></li>
+<li><a href="#mongodb-basics-mongodb-基础操作" id="toc-mongodb-basics-mongodb-基础操作">MongoDB basics MongoDB 基础操作</a></li>
+<li><a href="#crud" id="toc-crud">CRUD</a></li>
+<li><a href="#query-operators-查询操作符" id="toc-query-operators-查询操作符">Query operators 查询操作符</a></li>
+<li><a href="#update-operators-更新操作符" id="toc-update-operators-更新操作符">Update operators 更新操作符</a></li>
+</ul></li>
+<li><a href="#from-sql-to-nosql-从-sql-到-nosql" id="toc-from-sql-to-nosql-从-sql-到-nosql">From SQL to NoSQL 从 SQL 到 NoSQL</a>
+<ul>
+<li><a href="#limits-of-relational-databases-关系型数据库的局限" id="toc-limits-of-relational-databases-关系型数据库的局限">Limits of Relational Databases 关系型数据库的局限</a></li>
+<li><a href="#what-is-nosql-nosql-是什么" id="toc-what-is-nosql-nosql-是什么">What is NoSQL NoSQL 是什么</a></li>
+<li><a href="#rigid-schema-vs-flexible-schema-固定-schema-与灵活-schema" id="toc-rigid-schema-vs-flexible-schema-固定-schema-与灵活-schema">Rigid Schema vs Flexible Schema 固定 Schema 与灵活 Schema</a></li>
+<li><a href="#scalability-扩展性" id="toc-scalability-扩展性">Scalability 扩展性</a></li>
+<li><a href="#cap-theorem-cap-定理" id="toc-cap-theorem-cap-定理">CAP Theorem CAP 定理</a></li>
+<li><a href="#acid-vs-base-acid-与-base" id="toc-acid-vs-base-acid-与-base">ACID vs BASE ACID 与 BASE</a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -2489,6 +2512,1572 @@ grep [opentions] pattern [file…]</li>
 <li>永远不要用字符串拼接 SQL</li>
 </ul>
 <div class="sourceCode" id="cb21"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>cur.<span class="kw">execute</span>(<span class="ot">&quot;INSERT INTO students VALUES (?)&quot;</span>, (name,))</span></code></pre></div>
+<h2 id="nosql">NoSQL</h2>
+<h3 id="types-of-nosql-databases-nosql-数据库的类型">Types of NoSQL databases NoSQL 数据库的类型</h3>
+<ul>
+<li>之前学的都是关系型数据库（表、键、SQL），用之前必须先定好固定的 schema。</li>
+<li>NoSQL 数据库不强制固定 schema，而且大多数是为横向扩展（scale horizontally）设计的：加机器，把数据分散到多台机器上。</li>
+<li>主要有四种：
+<ul>
+<li>键值型（Key-value）</li>
+<li>文档型（Document）</li>
+<li>列族型（Column-family）</li>
+<li>图型（Graph）</li>
+</ul></li>
+</ul>
+<h4 id="key-value-databases-键值数据库">Key-value databases 键值数据库</h4>
+<ul>
+<li>键值数据库把数据存成一组键值对（key-value pairs）。</li>
+<li>每个 value 都对应一个唯一的 key，靠 key 把 value 取回来。</li>
+<li>说白了就是一个超大的字典 / 哈希表。</li>
+<li>数据库不管 value 里面是什么。value 对数据库来说是“不透明的”（opaque），怎么解释它由应用程序自己决定。</li>
+<li>例子：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“user123”</td>
+<td>{“name”: “Jane”, “age”: 28, “preferences”: [“sports”, “movies”]}</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="characteristics-特点">Characteristics 特点</h5>
+<ul>
+<li>数据模型简单：只有唯一的 key 和 value，没有 schema。</li>
+<li>性能高：为快速读写优化，常用内存缓存（in-memory caching）和异步复制（asynchronous replication）。</li>
+<li>可扩展：通过把数据分散到集群的多个节点上来横向扩展。</li>
+<li>数据类型灵活：value 可以是字符串、整数、二进制数据，甚至 JSON 对象。</li>
+<li>优点：
+<ul>
+<li>简单查找速度极快。</li>
+<li>可扩展，适合高吞吐量（high-throughput）的应用。</li>
+</ul></li>
+<li>缺点：基本上只能按 key 查，别的查法都不行。</li>
+</ul>
+<h5 id="use-cases-用途">Use cases 用途</h5>
+<ul>
+<li>缓存（Caching）</li>
+<li>会话管理（Session management）</li>
+<li>购物车数据</li>
+<li>用户档案、实时分析、分布式系统</li>
+</ul>
+<h5 id="examples-代表产品">Examples 代表产品</h5>
+<ul>
+<li>Redis：高性能的内存数据存储，支持持久化（persistence）、复制和发布/订阅（pub/sub）消息。</li>
+<li>Amazon DynamoDB：AWS 提供的全托管 NoSQL 数据库服务，延迟低，扩展无缝。</li>
+</ul>
+<h4 id="document-databases-文档数据库">Document databases 文档数据库</h4>
+<ul>
+<li>文档数据库把数据存成半结构化（semi-structured）的“文档”。</li>
+<li>每个文档是一个独立的数据单元，里面可以有键值对、数组，或者嵌套的文档。</li>
+<li>文档通常用 JSON、BSON（二进制 JSON）或 XML 格式存储。</li>
+<li>例子：</li>
+</ul>
+<div class="sourceCode" id="cb22"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;user_id&quot;</span><span class="fu">:</span> <span class="st">&quot;12345&quot;</span><span class="fu">,</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;John Doe&quot;</span><span class="fu">,</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;orders&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">&quot;order_id&quot;</span><span class="fu">:</span> <span class="st">&quot;A1&quot;</span><span class="fu">,</span> <span class="dt">&quot;amount&quot;</span><span class="fu">:</span> <span class="dv">100</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">&quot;order_id&quot;</span><span class="fu">:</span> <span class="st">&quot;A2&quot;</span><span class="fu">,</span> <span class="dt">&quot;amount&quot;</span><span class="fu">:</span> <span class="dv">200</span><span class="fu">}</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<ul>
+<li>注意 orders 直接嵌套在用户里面。换成关系型数据库，就得单独建一张 orders 表，再用 join 连起来。</li>
+</ul>
+<h5 id="characteristics-特点-1">Characteristics 特点</h5>
+<ul>
+<li>schema 灵活（dynamic schema）：同一个集合里的文档可以有不同的字段和数据类型。</li>
+<li>JSON / BSON 格式：人能直接读懂，大多数编程语言都很好处理。</li>
+<li>层级数据：支持嵌套结构，复杂的关系可以放在一个文档里。</li>
+<li>查询：可以按任意字段查询、过滤，也能做聚合（aggregation）。</li>
+<li>可扩展：能在集群的多个节点上横向扩展。</li>
+<li>优点：
+<ul>
+<li>处理半结构化数据非常灵活。</li>
+<li>支持层级关系（比如嵌套字段）。</li>
+<li>容易横向扩展。</li>
+</ul></li>
+</ul>
+<h5 id="use-cases-用途-1">Use cases 用途</h5>
+<ul>
+<li>内容管理系统（CMS）</li>
+<li>用户档案</li>
+<li>电商商品目录</li>
+<li>数据需求经常变的应用</li>
+</ul>
+<h5 id="examples-代表产品-1">Examples 代表产品</h5>
+<ul>
+<li>MongoDB：用 BSON 存数据，查询、索引和横向扩展能力都很强。（后面就用它。）</li>
+<li>Couchbase：分布式文档数据库，把 JSON 文档的灵活性和键值存储的速度结合在一起。</li>
+</ul>
+<h4 id="column-family-databases-列族数据库">Column-family databases 列族数据库</h4>
+<ul>
+<li>列族数据库按列而不是按行来组织数据。</li>
+<li>数据还是有行和列，但和关系型数据库不一样，每一行可以有不同的列。</li>
+<li>相关的列会被归到一个列族（column family）里，比如把用户兴趣放进一个叫 “Preferences” 的列族。</li>
+<li>例子：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>User ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Preferences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Alice</td>
+<td>30</td>
+<td>Sports, Reading</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bob</td>
+<td>25</td>
+<td>Movies, Gaming</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="characteristics-特点-2">Characteristics 特点</h5>
+<ul>
+<li>按列存储：按列而不是按行来存储和读取数据。</li>
+<li>可扩展：能在多个节点上横向扩展。</li>
+<li>分区（Partitioning）：数据按 partition key（或 shard key）分开，均匀分布在集群里，查询可以并行执行。</li>
+<li>schema 灵活：半结构化，增删列不需要改整个数据集的 schema。</li>
+<li>查询：可以只取特定的列，或者一段范围的列。</li>
+<li>优点：
+<ul>
+<li>为写入密集型（write-heavy）的应用优化。</li>
+<li>支持大规模分布式系统。</li>
+</ul></li>
+</ul>
+<h5 id="use-cases-用途-2">Use cases 用途</h5>
+<ul>
+<li>时间序列数据（Time-series）</li>
+<li>实时分析</li>
+<li>IoT 传感器数据</li>
+<li>日志数据、数据仓库</li>
+</ul>
+<h5 id="examples-代表产品-2">Examples 代表产品</h5>
+<ul>
+<li>Apache Cassandra：可扩展、高可用、容错（fault tolerant），适合要求低延迟的实时应用。</li>
+<li>Apache HBase：建在 Hadoop 分布式文件系统（HDFS）之上，和 Hadoop 一起用来做大数据分析。</li>
+</ul>
+<h4 id="graph-databases-图数据库">Graph databases 图数据库</h4>
+<ul>
+<li>图数据库把数据存成一张图：
+<ul>
+<li>节点（Nodes / vertices）：实体，比如用户、帖子、页面。</li>
+<li>边（Edges / relationships）：节点之间的关系，比如好友、点赞、评论。</li>
+<li>属性（Properties）：节点或边上的附加信息。</li>
+</ul></li>
+<li>例子：</li>
+</ul>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td>Nodes</td>
+<td>“Alice”, “Bob”, “Charlie”</td>
+</tr>
+<tr>
+<td>Edges</td>
+<td>“Alice -&gt; Bob (friend)”, “Bob -&gt; Charlie (colleague)”</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="characteristics-特点-3">Characteristics 特点</h5>
+<ul>
+<li>关系是“一等公民”（first-class citizens）：关系本身就是数据模型的一部分，不用每次查询时再靠 join 拼出来。</li>
+<li>无索引邻接（Index-free adjacency）：每个节点直接存着指向相邻节点的指针，沿着关系往下走不需要查索引。遍历快就是因为这个。</li>
+<li>查询：可以沿关系遍历、按属性过滤，还能跑最短路径、社区发现（community detection）之类的图算法。</li>
+<li>schema 灵活：节点和边可以有不同的属性。</li>
+<li>优点：
+<ul>
+<li>专为涉及关系的复杂查询设计。</li>
+<li>遍历数据效率高（比如找最短路径）。</li>
+</ul></li>
+</ul>
+<h5 id="use-cases-用途-3">Use cases 用途</h5>
+<ul>
+<li>社交网络（“朋友的朋友”在 SQL 里要写一堆自连接，非常痛苦）</li>
+<li>推荐系统</li>
+<li>反欺诈（Fraud detection）</li>
+<li>网络 / IT 运维管理、知识图谱</li>
+</ul>
+<h5 id="examples-代表产品-3">Examples 代表产品</h5>
+<ul>
+<li>Neo4j：很流行的图数据库，有自己的查询语言 Cypher。</li>
+<li>Amazon Neptune：AWS 提供的全托管图数据库，同时支持属性图（property graph）和 RDF 两种模型。</li>
+</ul>
+<h4 id="comparing-the-four-types-四种类型对比">Comparing the four types 四种类型对比</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>数据模型</th>
+<th>Schema</th>
+<th>适合</th>
+<th>代表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>键值</td>
+<td>key → value 对</td>
+<td>无（value 不透明）</td>
+<td>缓存、会话、购物车</td>
+<td>Redis, DynamoDB</td>
+</tr>
+<tr>
+<td>文档</td>
+<td>JSON / BSON / XML 文档</td>
+<td>动态</td>
+<td>CMS、用户档案、商品目录</td>
+<td>MongoDB, Couchbase</td>
+</tr>
+<tr>
+<td>列族</td>
+<td>列可变的行，按列族分组</td>
+<td>半结构化</td>
+<td>时间序列、分析、IoT</td>
+<td>Cassandra, HBase</td>
+</tr>
+<tr>
+<td>图</td>
+<td>节点、边、属性</td>
+<td>灵活</td>
+<td>社交网络、推荐、反欺诈</td>
+<td>Neo4j, Neptune</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hybrid-nosql-databases-混合型-nosql-数据库">Hybrid NoSQL databases 混合型 NoSQL 数据库</h3>
+<ul>
+<li>混合型 NoSQL 数据库把多种 NoSQL 数据库的特性合并到一个系统里。</li>
+<li>目的是同时拿到多种模型的好处。</li>
+<li>特点：
+<ul>
+<li>多模型支持（Multi-model）：同一个系统里能处理多种数据模型（图、文档、键值、列族），应用的不同部分可以各自选最合适的模型。</li>
+<li>统一的查询接口：所有模型共用一套查询接口 / API，不用每种模型换一个工具。</li>
+<li>数据整合高效：不同格式的数据可以放在一起查询和分析，不用同时跑好几个数据库系统。</li>
+<li>适应应用的变化：应用变大、需求变了，也不用把数据库推倒重来。</li>
+</ul></li>
+</ul>
+<h3 id="choosing-a-nosql-database-怎么选-nosql-数据库">Choosing a NoSQL database 怎么选 NoSQL 数据库</h3>
+<ul>
+<li>合适的工具做合适的事（Pick the right tool for the right job），没有完美答案。</li>
+<li>要考虑的因素：
+<ul>
+<li>了解你的数据</li>
+<li>明确应用需求</li>
+<li>评估各种 NoSQL 类型</li>
+<li>考虑一致性模型（consistency models）</li>
+<li>评估扩展性和性能</li>
+<li>考虑运维成本</li>
+<li>评估生态和集成</li>
+<li>做一个概念验证（POC, Proof of Concept）</li>
+</ul></li>
+</ul>
+<h2 id="mongodb">MongoDB</h2>
+<h3 id="introduction-to-mongodb-mongodb-简介">Introduction to MongoDB MongoDB 简介</h3>
+<ul>
+<li>MongoDB 是一个开源的、面向文档的 NoSQL 数据库。</li>
+<li>它用 BSON（Binary JSON，一种类似 JSON 的格式）存储非结构化或半结构化的数据。</li>
+<li>它没有表，而是把文档存在集合（collection）里。</li>
+<li>文档可以有不同的字段和类型，所以适合存复杂多样的数据。</li>
+</ul>
+<h4 id="where-to-use-mongodb-mongodb-用在哪">Where to use MongoDB MongoDB 用在哪？</h4>
+<ul>
+<li>大数据（Big Data）</li>
+<li>内容管理和分发</li>
+<li>移动和社交基础设施</li>
+<li>用户数据管理</li>
+<li>数据中心（Data Hub）</li>
+<li>课件里有一张基本插入（basic insert）的性能图：插入的行数增加到 50,000 时，SQL 的耗时一路飙升，MongoDB 的耗时一直很小。</li>
+<li>使用它的公司包括 Toyota、Cisco、Shutterfly、Adobe、Ericsson、Craigslist、eBay 和 Foursquare。</li>
+</ul>
+<h4 id="mongodb-terms-mongodb-术语">MongoDB terms MongoDB 术语</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>MongoDB</th>
+<th>含义</th>
+<th>关系型数据库里对应的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database</td>
+<td>存放一个或多个文档集合</td>
+<td>Database</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>一组文档</td>
+<td>Table（表）</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>用 BSON 存的一条数据记录，由字段-值对组成</td>
+<td>Row（行）</td>
+</tr>
+<tr>
+<td>Field name</td>
+<td>文档里值的名字，是字符串</td>
+<td>Column（列）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>一个文档长这样：</li>
+</ul>
+<pre><code>{
+  field1: value1,
+  field2: value2,
+  field3: value3,
+  ...
+  fieldN: valueN
+}</code></pre>
+<h4 id="mongodb-vs-rdbms-mongodb-和-rdbms-对比">MongoDB vs RDBMS MongoDB 和 RDBMS 对比</h4>
+<ul>
+<li>同样的数据，放在关系型表里：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>first_name</th>
+<th>last_name</th>
+<th>email</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joe</td>
+<td>Satana</td>
+<td>joe@abc.in</td>
+</tr>
+<tr>
+<td>Bob</td>
+<td>Michel</td>
+<td>bob@abc.in</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>放在 MongoDB 里：</li>
+</ul>
+<div class="sourceCode" id="cb24"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;first_name&quot;</span><span class="fu">:</span> <span class="st">&quot;Joe&quot;</span><span class="fu">,</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;last_name&quot;</span><span class="fu">:</span> <span class="st">&quot;Satana&quot;</span><span class="fu">,</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;joe@abc.in&quot;</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;first_name&quot;</span><span class="fu">:</span> <span class="st">&quot;Bob&quot;</span><span class="fu">,</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;last_name&quot;</span><span class="fu">:</span> <span class="st">&quot;Michel&quot;</span><span class="fu">,</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;bob@abc.in&quot;</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="ot">]</span></span></code></pre></div>
+<ul>
+<li>每一行变成一个文档，每个列名变成文档里的一个 key。</li>
+</ul>
+<h4 id="the-document-model-文档模型">The document model 文档模型</h4>
+<ul>
+<li>例子：一个表示用户的文档，包含 user_id、age 和 status：</li>
+</ul>
+<pre><code>{
+  &quot;_id&quot;: ObjectId(&quot;5f4f7fef2d4b45b7f11b6d7a&quot;),
+  &quot;user_id&quot;: &quot;Sean&quot;,
+  &quot;age&quot;: 29,
+  &quot;Status&quot;: &quot;A&quot;
+}</code></pre>
+<ul>
+<li>语法规则：
+<ul>
+<li>文档用 JSON 格式，用花括号 <code>{ }</code> 标记开始和结束。</li>
+<li>MongoDB 把 key 叫作字段（field）。</li>
+<li>字段和它的值之间用冒号 <code>:</code> 隔开。</li>
+<li>每个字段-值对之间用逗号 <code>,</code> 隔开。</li>
+<li>字段名放在引号里。字符串值通常也加引号，这是好习惯。</li>
+</ul></li>
+<li>其实只要字段名是合法的 JavaScript 标识符，MongoDB 不加引号也能正常工作（因为它用的是类似 JavaScript 的语法）。但加引号永远是最稳的，尤其是字段名里有特殊字符的时候。</li>
+<li>每个文档都有一个 <code>_id</code> 字段，是唯一的 ObjectId。你不写的话 MongoDB 会自动加上。</li>
+</ul>
+<h4 id="local-vs-cloud-本地-vs-云端">Local vs cloud 本地 vs 云端</h4>
+<ul>
+<li>运行 MongoDB 有三种方式：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本地安装</td>
+<td>在自己的硬件上跑 MongoDB 服务器。服务器、升级、维护都得自己管。</td>
+</tr>
+<tr>
+<td>MongoDB Atlas</td>
+<td>云端。MongoDB 帮你托管数据库，不用维护服务器，注册就能用。</td>
+</tr>
+<tr>
+<td>MyCompiler</td>
+<td>在线平台（mycompiler.io），不用注册也不用配置。课件里的例子都是在这上面跑的。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mongodb-basics-mongodb-基础操作">MongoDB basics MongoDB 基础操作</h3>
+<h4 id="show-all-databases-显示所有数据库">Show all databases 显示所有数据库</h4>
+<ul>
+<li><code>show dbs</code> 列出所有数据库。</li>
+<li>输出例子：</li>
+</ul>
+<pre><code>mycompiler_mongodb&gt; show dbs
+admin   59.00 B
+config   0.00 B
+local    2.39 KiB</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据库</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>admin</td>
+<td>系统数据库，存元数据，比如用户认证和角色</td>
+</tr>
+<tr>
+<td>config</td>
+<td>系统数据库，存分片集群（sharded clusters）的配置。0 B 表示是空的 / 没在用</td>
+</tr>
+<tr>
+<td>local</td>
+<td>存内部数据，比如复制（replication）和日志（journal）数据</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>[Execution complete with exit code 0]</code> 只是表示命令执行成功，没有报错。</li>
+</ul>
+<h4 id="create-a-database-创建数据库">Create a database 创建数据库</h4>
+<ul>
+<li><code>use &lt;name&gt;</code> 切换到某个数据库，不存在的话就新建一个。</li>
+<li>例子：</li>
+</ul>
+<pre><code>use mydatabase</code></pre>
+<ul>
+<li>MongoDB 会回复 <code>switched to db mydatabase</code>，提示符变成 <code>mydatabase&gt;</code>。</li>
+</ul>
+<h4 id="create-a-collection-创建集合">Create a collection 创建集合</h4>
+<ul>
+<li><code>db.createCollection()</code> 在当前数据库里创建一个集合。</li>
+</ul>
+<pre><code>use mydatabase
+db.createCollection(&quot;mycollection&quot;)</code></pre>
+<ul>
+<li>MongoDB 回复 <code>{ ok: 1 }</code>，表示集合创建成功。</li>
+<li>注意：课件说 <code>{ ok: 1 }</code> 表示 <code>use mydatabase</code> 成功了，这是错的，它其实是 <code>createCollection()</code> 的返回结果。</li>
+<li>想确认有没有建好，用 <code>show collections</code> 列出当前数据库里的所有集合。</li>
+</ul>
+<h3 id="crud">CRUD</h3>
+<ul>
+<li>CRUD 是对数据做的四种基本操作：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create（创建）</td>
+<td>往集合里添加新文档</td>
+</tr>
+<tr>
+<td>Read（读取）</td>
+<td>从集合里取数据，可以用查询取特定文档，也可以全部取出</td>
+</tr>
+<tr>
+<td>Update（更新）</td>
+<td>修改已有的文档，可以改特定字段，也可以替换整个文档</td>
+</tr>
+<tr>
+<td>Delete（删除）</td>
+<td>从集合里删除文档</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="insert-documents-插入文档">Insert documents 插入文档</h4>
+<h5 id="insertone">insertOne()</h5>
+<ul>
+<li><code>insertOne()</code> 插入一个文档。</li>
+<li>例子：</li>
+</ul>
+<pre><code>db.mycollection.insertOne({ name: &quot;Alice&quot;, age: 25, city: &quot;New York&quot; })</code></pre>
+<ul>
+<li>这会往 <code>mydatabase</code> 的 <code>mycollection</code> 里插入一个有三个字段（name、age 和 city）的文档。</li>
+<li>返回结果包括：
+<ul>
+<li><code>acknowledged: true</code>：插入成功。</li>
+<li><code>insertedId</code>：MongoDB 给这个文档分配的唯一 ID。</li>
+</ul></li>
+</ul>
+<h5 id="insertmany">insertMany()</h5>
+<ul>
+<li><code>insertMany()</code> 一次插入多个文档，传进去的是一个数组。</li>
+<li>例子：</li>
+</ul>
+<pre><code>db.mycollection.insertMany([
+  { name: &quot;Bob&quot;, age: 30, city: &quot;Los Angeles&quot; },
+  { name: &quot;Charlie&quot;, age: 35, city: &quot;Chicago&quot; },
+  { name: &quot;David&quot;, age: 40, city: &quot;Miami&quot; }
+])</code></pre>
+<ul>
+<li>返回结果包括 <code>acknowledged: true</code> 和 <code>insertedIds</code>，后者是一个 ID 数组，每个文档一个。</li>
+<li>如果往一个不存在的集合里插入数据，MongoDB 会自动把集合建出来。所以严格来说，<code>createCollection()</code> 不是必须的。</li>
+</ul>
+<h4 id="find-data-查询数据">Find data 查询数据</h4>
+<ul>
+<li><code>find()</code> 用来从集合里读取文档。</li>
+<li>下面所有例子里，<code>mycollection</code> 的内容是：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>mycollection</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>name</td>
+<td>age</td>
+<td>city</td>
+</tr>
+<tr>
+<td>Bob</td>
+<td>30</td>
+<td>Los Angeles</td>
+</tr>
+<tr>
+<td>Charlie</td>
+<td>35</td>
+<td>Chicago</td>
+</tr>
+<tr>
+<td>David</td>
+<td>40</td>
+<td>Miami</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="basic-find-基本查询">Basic find 基本查询</h5>
+<pre><code>db.mycollection.find()</code></pre>
+<ul>
+<li>返回集合里的所有文档。</li>
+</ul>
+<h5 id="find-with-a-query-带条件查询">Find with a query 带条件查询</h5>
+<ul>
+<li>往 <code>find()</code> 里传一个查询对象来过滤文档。</li>
+</ul>
+<pre><code>db.mycollection.find({ age: 30 })</code></pre>
+<ul>
+<li>返回所有 age 等于 30 的文档。</li>
+<li>结果：Bob。</li>
+</ul>
+<h5 id="find-with-multiple-conditions-多条件查询">Find with multiple conditions 多条件查询</h5>
+<ul>
+<li>查询里可以放多个条件。MongoDB 支持 <code>$and</code>、<code>$or</code>、<code>$gt</code>、<code>$lt</code> 这类逻辑和比较运算符。</li>
+</ul>
+<pre><code>db.mycollection.find({ age: { $gt: 30 }, city: &quot;Chicago&quot; })</code></pre>
+<ul>
+<li>返回所有 age 大于 30 且 city 是 “Chicago” 的文档。</li>
+<li>结果：Charlie。</li>
+<li>多个条件写在同一个对象里，默认就是 AND，所以这里不需要写 <code>$and</code>。</li>
+<li>常用运算符：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>运算符</th>
+<th>含义</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$gt</td>
+<td>大于</td>
+<td>&gt;</td>
+</tr>
+<tr>
+<td>$lt</td>
+<td>小于</td>
+<td>&lt;</td>
+</tr>
+<tr>
+<td>$gte</td>
+<td>大于等于</td>
+<td>&gt;=</td>
+</tr>
+<tr>
+<td>$lte</td>
+<td>小于等于</td>
+<td>&lt;=</td>
+</tr>
+<tr>
+<td>$ne</td>
+<td>不等于</td>
+<td>&lt;&gt;</td>
+</tr>
+<tr>
+<td>$and</td>
+<td>所有条件都成立</td>
+<td>AND</td>
+</tr>
+<tr>
+<td>$or</td>
+<td>至少一个条件成立</td>
+<td>OR</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="projection-投影">Projection 投影</h5>
+<ul>
+<li>投影用来限制返回哪些字段，作为第二个参数传进去。</li>
+</ul>
+<pre><code>db.mycollection.find({}, { name: 1, city: 1 })</code></pre>
+<ul>
+<li>第一个参数 <code>{}</code> 表示“匹配所有文档”。</li>
+<li><code>name: 1</code> 表示包含 name 字段，<code>city: 1</code> 表示包含 city 字段。</li>
+<li>字段设成 1 表示包含，设成 0 表示排除。</li>
+<li>就算你没要，<code>_id</code> 也会默认返回。想隐藏的话写 <code>_id: 0</code>。</li>
+<li>相当于 SQL 里的 <code>SELECT name, city FROM mycollection</code>。</li>
+</ul>
+<h5 id="limit-the-number-of-results-限制结果数量">Limit the number of results 限制结果数量</h5>
+<pre><code>db.mycollection.find().limit(2)</code></pre>
+<ul>
+<li>只返回前 2 个文档。</li>
+</ul>
+<h5 id="sorting-results-排序">Sorting results 排序</h5>
+<pre><code>db.mycollection.find().sort({ age: 1 })</code></pre>
+<ul>
+<li>按 age 字段排序。</li>
+<li><code>1</code> 表示升序（年龄最小的在前）。</li>
+<li><code>-1</code> 表示降序（年龄最大的在前）。</li>
+<li>结果：Bob (30)、Charlie (35)、David (40)。</li>
+<li>这些方法可以链式调用。</li>
+<li>例子：
+<ul>
+<li><code>db.mycollection.find().sort({ age: -1 }).limit(2)</code> 取年龄最大的两个人（David 和 Charlie）。</li>
+</ul></li>
+</ul>
+<h5 id="7-find-with-regular-expressions-正则表达式">7. Find with regular expressions 正则表达式</h5>
+<ul>
+<li>可以用正则表达式匹配字符串字段里的模式。</li>
+</ul>
+<pre><code>db.mycollection.find({ city: /^C/ })</code></pre>
+<ul>
+<li>返回 city 以 “C” 开头的文档。</li>
+<li>结果：Charlie（Chicago）。</li>
+<li><code>^</code> 表示“字符串开头”，和 grep 里一样。相当于 SQL 里的 <code>WHERE city LIKE 'C%'</code>。</li>
+</ul>
+<h4 id="summary-of-find-commands-find-命令总结">Summary of find commands find 命令总结</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db.mycollection.find()</code></td>
+<td>基本查询（全部）</td>
+</tr>
+<tr>
+<td><code>db.mycollection.find({ field: value })</code></td>
+<td>带条件查询</td>
+</tr>
+<tr>
+<td><code>db.mycollection.find({ field1: value1, field2: value2 })</code></td>
+<td>多条件查询</td>
+</tr>
+<tr>
+<td><code>db.mycollection.find({}, { field1: 1, field2: 1 })</code></td>
+<td>投影（只显示特定字段）</td>
+</tr>
+<tr>
+<td><code>db.mycollection.find().limit(n)</code></td>
+<td>限制结果数量</td>
+</tr>
+<tr>
+<td><code>db.mycollection.find().sort({ field: 1 })</code></td>
+<td>升序排序（-1 为降序）</td>
+</tr>
+<tr>
+<td><code>db.mycollection.find({ field: /^pattern/ })</code></td>
+<td>正则表达式</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="update-documents-更新文档">Update documents 更新文档</h4>
+<ul>
+<li>update 用来修改集合里已有的文档。
+<ul>
+<li><code>updateOne()</code>：更新一个文档</li>
+<li><code>updateMany()</code>：更新多个文档</li>
+<li><code>replaceOne()</code>：整个替换一个文档</li>
+</ul></li>
+<li><code>updateOne()</code> 和 <code>updateMany()</code> 的结构一样，都是三个参数：</li>
+</ul>
+<pre><code>db.collection.updateOne(
+  &lt;filter&gt;,
+  &lt;update&gt;,
+  &lt;options&gt;
+)</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>filter</td>
+<td>查询条件，决定改哪些文档（相当于 SQL 的 WHERE）</td>
+</tr>
+<tr>
+<td>update</td>
+<td>要做的修改，比如改某个字段的值</td>
+</tr>
+<tr>
+<td>options</td>
+<td>可选设置，比如 upsert：找不到匹配的文档时插入一个新的</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>update 参数里必须用更新操作符（比如 <code>$set</code>），不能直接写一个新文档。直接写新文档是 <code>replaceOne()</code> 的用法</li>
+<li><code>mycollection</code> 的内容：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>mycollection</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>name</td>
+<td>age</td>
+<td>city</td>
+</tr>
+<tr>
+<td>Bob</td>
+<td>30</td>
+<td>Los Angeles</td>
+</tr>
+<tr>
+<td>Charlie</td>
+<td>35</td>
+<td>Chicago</td>
+</tr>
+<tr>
+<td>David</td>
+<td>40</td>
+<td>Miami</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="updateone">updateOne()</h5>
+<ul>
+<li><code>updateOne()</code> 只更新第一个匹配到的文档</li>
+<li>Exampl：把 Bob 的年龄改成 32</li>
+</ul>
+<pre><code>db.mycollection.updateOne(
+  { name: &quot;Bob&quot; },
+  { $set: { age: 32 } }
+)</code></pre>
+<ul>
+<li>返回结果：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>acknowledged</td>
+<td>true</td>
+<td>更新操作执行成功</td>
+</tr>
+<tr>
+<td>insertedId</td>
+<td>null</td>
+<td>没有插入新文档</td>
+</tr>
+<tr>
+<td>matchedCount</td>
+<td>1</td>
+<td>找到 1 个 name 是 “Bob” 的文档</td>
+</tr>
+<tr>
+<td>modifiedCount</td>
+<td>1</td>
+<td>1 个文档被实际修改了（age 改成了 32）</td>
+</tr>
+<tr>
+<td>upsertedCount</td>
+<td>0</td>
+<td>没有新建文档（因为没用 upsert）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>注意 matchedCount 和 modifiedCount 不一样：如果 Bob 本来就是 32 岁，matchedCount 还是 1，但 modifiedCount 是 0，因为值没变。</li>
+</ul>
+<h5 id="updatemany">updateMany()</h5>
+<ul>
+<li><code>updateMany()</code> 更新所有匹配的文档。</li>
+<li>Example：把所有 age 大于 30 的人的 city 改成 “unknown city”。</li>
+</ul>
+<pre><code>db.mycollection.updateMany(
+  { age: { $gt: 30 } },
+  { $set: { city: &quot;unknown city&quot; } }
+)</code></pre>
+<ul>
+<li>Charlie（35）和 David（40）符合条件，所以 matchedCount: 2、modifiedCount: 2。</li>
+<li>想改集合里的所有文档，filter 写空对象 <code>{}</code></li>
+</ul>
+<h5 id="replaceone">replaceOne()</h5>
+<ul>
+<li><code>replaceOne()</code> 用一个新文档替换掉整个旧文档。</li>
+</ul>
+<pre><code>db.collection.replaceOne(
+  &lt;filter&gt;,
+  &lt;replacement&gt;,
+  &lt;options&gt;
+)</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>filter</td>
+<td>找要被替换的文档</td>
+</tr>
+<tr>
+<td>replacement</td>
+<td>用来替换的新文档</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>例子：</li>
+</ul>
+<pre><code>db.mycollection.replaceOne(
+  { name: &quot;Bob&quot; },
+  { name: &quot;Bob&quot;, age: 32, city: &quot;Los Angeles&quot; }
+)</code></pre>
+<ul>
+<li>和 <code>$set</code> 的区别：
+<ul>
+<li><code>$set</code> 只改你写到的字段，其他字段保持不变。</li>
+<li><code>replaceOne()</code> 是整体覆盖。新文档里没写的字段会直接消失，只有 <code>_id</code> 会保留下来。</li>
+</ul></li>
+<li>replacement 里不能出现 <code>$set</code> 这类操作符。</li>
+</ul>
+<h5 id="upsert">upsert</h5>
+<ul>
+<li>upsert = update + insert。</li>
+<li><code>updateOne()</code> 和 <code>updateMany()</code> 都能用这个选项：找到匹配的文档就更新，一个都找不到就插入一个新文档。</li>
+<li>例子：</li>
+</ul>
+<pre><code>db.mycollection.updateOne(
+  { name: &quot;Eve&quot; },
+  { $set: { age: 28, city: &quot;Seattle&quot; } },
+  { upsert: true }
+)</code></pre>
+<ul>
+<li>集合里没有 Eve，所以 MongoDB 会插入一个新文档：<code>{ name: "Eve", age: 28, city: "Seattle" }</code>。</li>
+<li>新文档的内容 = filter 里的等值条件（name: “Eve”）+ <code>$set</code> 里的字段。</li>
+<li>返回结果是 matchedCount: 0、modifiedCount: 0、upsertedCount: 1，insertedId 是新文档的 ObjectId。</li>
+</ul>
+<h5 id="other-update-operators-其他更新操作符">Other update operators 其他更新操作符</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$inc</td>
+<td>给字段加上一个值</td>
+<td><code>{ $inc: { age: 1 } }</code>：年龄加 1</td>
+</tr>
+<tr>
+<td>$push</td>
+<td>往数组里加一个元素</td>
+<td><code>{ $push: { hobbies: "reading" } }</code></td>
+</tr>
+<tr>
+<td>$unset</td>
+<td>删掉一个字段</td>
+<td><code>{ $unset: { status: "" } }</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>$inc</code> 写负数就是减。</li>
+<li><code>$unset</code> 里字段对应的值写什么都无所谓，习惯上写 <code>""</code>。</li>
+<li>如果文档里还没有 hobbies 这个字段，<code>$push</code> 会自动建一个只有这个元素的数组。</li>
+</ul>
+<h5 id="summary-总结">Summary 总结</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>updateOne()</code></td>
+<td>更新一个文档</td>
+</tr>
+<tr>
+<td><code>updateMany()</code></td>
+<td>更新多个文档</td>
+</tr>
+<tr>
+<td><code>replaceOne()</code></td>
+<td>整个替换一个文档</td>
+</tr>
+<tr>
+<td><code>upsert: true</code></td>
+<td>没有匹配的文档时，插入一个新的</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="delete-documents-删除文档">Delete documents 删除文档</h4>
+<h5 id="deleteone">deleteOne()</h5>
+<ul>
+<li><code>deleteOne()</code> 删除第一个匹配到的文档。</li>
+</ul>
+<pre><code>db.collection.deleteOne({ filter })</code></pre>
+<ul>
+<li>例子：</li>
+</ul>
+<pre><code>db.mycollection.deleteOne({ name: &quot;Charlie&quot; })</code></pre>
+<ul>
+<li>返回 <code>{ acknowledged: true, deletedCount: 1 }</code>。</li>
+<li>之后再 <code>find({})</code>，就只剩 Bob 和 David 了。</li>
+</ul>
+<h5 id="deletemany">deleteMany()</h5>
+<ul>
+<li><code>deleteMany()</code> 删除所有匹配的文档。</li>
+</ul>
+<pre><code>db.collection.deleteMany({ filter })</code></pre>
+<ul>
+<li>例子：删除所有 age 大于等于 35 的文档。</li>
+</ul>
+<pre><code>db.mycollection.deleteMany({ age: { $gte: 35 } })</code></pre>
+<ul>
+<li>Charlie（35）和 David（40）被删掉，返回 <code>{ acknowledged: true, deletedCount: 2 }</code>，最后只剩 Bob。</li>
+</ul>
+<h5 id="drop">drop()</h5>
+<ul>
+<li><code>drop()</code> 把整个集合删掉，连同里面的所有文档。</li>
+</ul>
+<pre><code>db.collection.drop()</code></pre>
+<ul>
+<li>例子：</li>
+</ul>
+<pre><code>db.mycollection.drop()</code></pre>
+<ul>
+<li>成功的话返回 <code>true</code>。之后再 <code>show collections</code>，就看不到 mycollection 了。</li>
+<li>和 <code>deleteMany({})</code> 的区别：
+<ul>
+<li><code>deleteMany({})</code> 删掉所有文档，但集合本身还在（变成一个空集合）。</li>
+<li><code>drop()</code> 连集合本身也一起删掉。</li>
+</ul></li>
+<li>和 SQL 对照：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>MongoDB</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deleteMany({ age: { $gte: 35 } })</code></td>
+<td><code>DELETE FROM t WHERE age &gt;= 35</code></td>
+</tr>
+<tr>
+<td><code>deleteMany({})</code></td>
+<td><code>DELETE FROM t</code></td>
+</tr>
+<tr>
+<td><code>drop()</code></td>
+<td><code>DROP TABLE t</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="query-operators-查询操作符">Query operators 查询操作符</h3>
+<ul>
+<li>查询操作符用在查询条件（filter）里，用来写更复杂的条件。</li>
+</ul>
+<h4 id="comparison-比较">Comparison 比较</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>含义</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$eq</td>
+<td>等于</td>
+<td>=</td>
+</tr>
+<tr>
+<td>$ne</td>
+<td>不等于</td>
+<td>&lt;&gt;</td>
+</tr>
+<tr>
+<td>$gt</td>
+<td>大于</td>
+<td>&gt;</td>
+</tr>
+<tr>
+<td>$gte</td>
+<td>大于等于</td>
+<td>&gt;=</td>
+</tr>
+<tr>
+<td>$lt</td>
+<td>小于</td>
+<td>&lt;</td>
+</tr>
+<tr>
+<td>$lte</td>
+<td>小于等于</td>
+<td>&lt;=</td>
+</tr>
+<tr>
+<td>$in</td>
+<td>值在给定的数组里</td>
+<td>IN</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>例子：
+<ul>
+<li><code>{ age: { $in: [30, 40] } }</code>：age 是 30 或 40。</li>
+<li><code>{ age: 30 }</code> 和 <code>{ age: { $eq: 30 } }</code> 效果一样，平时一般省略 <code>$eq</code>。</li>
+</ul></li>
+</ul>
+<h4 id="logical-逻辑">Logical 逻辑</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$and</td>
+<td>所有条件都满足</td>
+</tr>
+<tr>
+<td>$or</td>
+<td>至少一个条件满足</td>
+</tr>
+<tr>
+<td>$nor</td>
+<td>所有条件都不满足</td>
+</tr>
+<tr>
+<td>$not</td>
+<td>条件不满足（取反）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>例子：</li>
+</ul>
+<pre><code>db.mycollection.find({ $or: [ { age: 30 }, { city: &quot;Miami&quot; } ] })</code></pre>
+<ul>
+<li><code>$and</code>、<code>$or</code>、<code>$nor</code> 后面跟的是一个条件数组。</li>
+<li>多个条件写在同一个对象里，默认就是 AND，所以 <code>$and</code> 很少需要显式写。</li>
+</ul>
+<h4 id="evaluation-求值">Evaluation 求值</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$regex</td>
+<td>用正则表达式匹配字段的值</td>
+</tr>
+<tr>
+<td>$text</td>
+<td>全文搜索</td>
+</tr>
+<tr>
+<td>$where</td>
+<td>用 JavaScript 表达式匹配文档</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>{ city: { $regex: /^L/ } }</code> 和上节课的 <code>{ city: /^L/ }</code> 效果一样，都是 city 以 L 开头。</li>
+</ul>
+<h4 id="querying-arrays-and-nested-fields-查数组和嵌套字段">Querying arrays and nested fields 查数组和嵌套字段</h4>
+<ul>
+<li>对数组字段写条件时，只要数组里有任意一个元素满足条件，整个文档就算匹配。
+<ul>
+<li>例子：<code>{ grades: { $gte: 90 } }</code> 会匹配所有成绩里至少有一个 ≥ 90 的文档。</li>
+</ul></li>
+<li><code>$all</code>：数组里必须同时包含所有给定的值。
+<ul>
+<li>例子：<code>{ tags: { $all: ["adventure", "wildlife"] } }</code>。</li>
+</ul></li>
+<li>用点号访问嵌套字段，字段名要加引号。
+<ul>
+<li>例子：<code>{ "activities.rating": 5 }</code>：activities 数组里只要有一个对象的 rating 是 5，就匹配。</li>
+</ul></li>
+</ul>
+<h3 id="update-operators-更新操作符">Update operators 更新操作符</h3>
+<ul>
+<li>更新操作符用在 <code>updateOne()</code> 和 <code>updateMany()</code> 的第二个参数里。</li>
+</ul>
+<h4 id="fields-字段">Fields 字段</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$set</td>
+<td>设置字段的值（字段不存在就新建）</td>
+</tr>
+<tr>
+<td>$unset</td>
+<td>删掉字段</td>
+</tr>
+<tr>
+<td>$inc</td>
+<td>给字段加上一个值</td>
+</tr>
+<tr>
+<td>$rename</td>
+<td>给字段改名</td>
+</tr>
+<tr>
+<td>$currentDate</td>
+<td>把字段设成当前日期</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="array-数组">Array 数组</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$push</td>
+<td>往数组里加一个元素</td>
+</tr>
+<tr>
+<td>$addToSet</td>
+<td>往数组里加元素，但已经有了就不加（相当于去重）</td>
+</tr>
+<tr>
+<td>$pop</td>
+<td>删掉数组的第一个或最后一个元素</td>
+</tr>
+<tr>
+<td>$pull</td>
+<td>删掉数组里所有满足条件的元素</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>$pop</code> 的方向：
+<ul>
+<li><code>{ $pop: { grades: -1 } }</code>：删第一个元素。</li>
+<li><code>{ $pop: { grades: 1 } }</code>：删最后一个元素。</li>
+</ul></li>
+<li><code>$pop</code> 和 <code>$pull</code> 的区别：<code>$pop</code> 按位置删（只能删头或尾），<code>$pull</code> 按值删。
+<ul>
+<li>例子：<code>{ $pull: { tags: "architecture" } }</code> 把 tags 里所有的 “architecture” 都删掉。</li>
+</ul></li>
+<li>位置操作符 <code>$</code>：代表 filter 里匹配到的那个数组元素，用来只改数组中的某一个元素。
+<ul>
+<li>例子：</li>
+</ul></li>
+</ul>
+<pre><code>db.TravelAdventures.updateOne(
+  { destination: &quot;Machu Picchu&quot;, &quot;activities.activity&quot;: &quot;Hiking&quot; },
+  { $set: { &quot;activities.$.comment&quot;: &quot;An unforgettable adventure.&quot; } }
+)</code></pre>
+<ul>
+<li>这里的 <code>activities.$</code> 就是 activity 为 “Hiking” 的那一项，其他活动不受影响。</li>
+</ul>
+<h4 id="summary-of-update-and-delete-commands-更新和删除命令总结">Summary of update and delete commands 更新和删除命令总结</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db.c.updateOne({ filter }, { $set: { field: value } })</code></td>
+<td>更新第一个匹配的文档</td>
+</tr>
+<tr>
+<td><code>db.c.updateMany({ filter }, { $set: { field: value } })</code></td>
+<td>更新所有匹配的文档</td>
+</tr>
+<tr>
+<td><code>db.c.replaceOne({ filter }, { new document })</code></td>
+<td>整个替换一个文档</td>
+</tr>
+<tr>
+<td><code>db.c.updateOne({ filter }, { update }, { upsert: true })</code></td>
+<td>没有匹配的文档就插入</td>
+</tr>
+<tr>
+<td><code>db.c.deleteOne({ filter })</code></td>
+<td>删除第一个匹配的文档</td>
+</tr>
+<tr>
+<td><code>db.c.deleteMany({ filter })</code></td>
+<td>删除所有匹配的文档</td>
+</tr>
+<tr>
+<td><code>db.c.drop()</code></td>
+<td>删掉整个集合</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="from-sql-to-nosql-从-sql-到-nosql">From SQL to NoSQL 从 SQL 到 NoSQL</h2>
+<h3 id="limits-of-relational-databases-关系型数据库的局限">Limits of Relational Databases 关系型数据库的局限</h3>
+<ul>
+<li>例子：UK Biobank，50 万以上参与者，存健康、影像、基因数据</li>
+<li>RDBMS 能用，但处理这类数据不一定是最优选择</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schema Design</td>
+<td>必须先定义 schema，复杂且不断变化的数据很难设计</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>数据量越大，多表 JOIN 和聚合越慢</td>
+</tr>
+<tr>
+<td>Data Integrity</td>
+<td>外键和事务能保证一致性，但原始影像、基因序列不需要这么严格；ACID 有开销，分布式下更明显</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>主要靠垂直扩展，水平扩展受限</td>
+</tr>
+<tr>
+<td>Storage Efficiency</td>
+<td>大二进制文件只能存成 BLOB 或外部文件路径，效率低</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>结论：用混合架构
+<ul>
+<li>RDBMS 管元数据、标注等结构化信息</li>
+<li>原始大数据交给其他类型的数据库</li>
+</ul></li>
+</ul>
+<h3 id="what-is-nosql-nosql-是什么">What is NoSQL NoSQL 是什么</h3>
+<ul>
+<li>NoSQL = <strong>Not Only SQL</strong>，不是 No SQL
+<ul>
+<li>有些 NoSQL 数据库也能用 SQL 或类似 SQL 的语言查询</li>
+</ul></li>
+<li>不守 RDBMS 的传统规矩
+<ul>
+<li>对 ACID 要求更宽松</li>
+<li>对 schema 要求更宽松</li>
+<li>不以关系（表）为核心</li>
+</ul></li>
+<li>有多种不同的实现方式</li>
+<li>目标：scalability、availability、performance、simplicity</li>
+<li>代价：<strong>consistency</strong></li>
+<li>定义：用 non-tabular（非表格）格式存储和读取数据</li>
+<li>适用场景：web 应用、实时分析、大数据</li>
+</ul>
+<h3 id="rigid-schema-vs-flexible-schema-固定-schema-与灵活-schema">Rigid Schema vs Flexible Schema 固定 Schema 与灵活 Schema</h3>
+<h4 id="rigid-schema-in-rdbms-关系型的固定-schema">Rigid Schema in RDBMS 关系型的固定 Schema</h4>
+<ul>
+<li>表、列、数据类型都必须预先定义</li>
+<li>每条数据都必须严格符合 schema</li>
+<li>改结构（加列、删列）要提前规划，常常需要停机</li>
+<li>适合数据稳定、可预测的场景：银行交易、ERP、库存管理</li>
+<li>不擅长处理：
+<ul>
+<li>结构经常变化的数据</li>
+<li>大规模的异构数据</li>
+<li>高频的实时数据</li>
+</ul></li>
+</ul>
+<h4 id="flexibility-of-nosql-nosql-的灵活性">Flexibility of NoSQL NoSQL 的灵活性</h4>
+<ul>
+<li>Schema-less 或 dynamic schema：不需要预定义结构</li>
+<li>MongoDB 例子：同一个 collection 里，各个 document 的字段可以不同，同一个字段的类型也可以不同</li>
+<li>适合需求频繁变化的应用</li>
+</ul>
+<div class="sourceCode" id="cb52"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="er">//</span> <span class="er">同一</span> <span class="er">collection</span> <span class="er">中的两个</span> <span class="er">document</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Alice&quot;</span><span class="fu">,</span> <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;0123&quot;</span> <span class="fu">}</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Bob&quot;</span><span class="fu">,</span> <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;bob@x.com&quot;</span><span class="fu">,</span> <span class="dt">&quot;age&quot;</span><span class="fu">:</span> <span class="dv">20</span> <span class="fu">}</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="er">//</span> <span class="er">字段不同也合法</span></span></code></pre></div>
+<h4 id="data-types-数据类型">Data Types 数据类型</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structured 结构化</td>
+<td>规整的行和列</td>
+<td>客户表（姓名、地址、电话）</td>
+</tr>
+<tr>
+<td>Semi-structured 半结构化</td>
+<td>没有固定 schema，但有一定组织结构</td>
+<td>JSON/XML，带时间戳的 JSON 日志</td>
+</tr>
+<tr>
+<td>Unstructured 非结构化</td>
+<td>没有固定格式</td>
+<td>文本、图片、视频、传感器数据</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scalability-扩展性">Scalability 扩展性</h3>
+<ul>
+<li>定义：通过增加资源来应对更多数据、用户、请求，同时不降低性能和可用性</li>
+<li>核心思想：Distribution is key to performance（分布式是性能的关键）</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Vertical 垂直扩展</th>
+<th>Horizontal 水平扩展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>别称</td>
+<td>scale up</td>
+<td>scale out</td>
+</tr>
+<tr>
+<td>做法</td>
+<td>升级单台机器（CPU、内存、存储）</td>
+<td>增加节点，用普通廉价硬件</td>
+</tr>
+<tr>
+<td>典型</td>
+<td>RDBMS</td>
+<td>NoSQL</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>有物理上限，越升级越贵，有 SPOF</td>
+<td>需要分布式协调</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>SPOF</strong>（single point of failure，单点故障）：某个组件一坏，整个系统就停止运行</li>
+</ul>
+<h4 id="distributed-architecture-分布式架构">Distributed Architecture 分布式架构</h4>
+<ul>
+<li>节点之间通过网络通信</li>
+<li>能抵抗节点故障</li>
+<li>linear scalability：容量随节点数按比例增长</li>
+</ul>
+<h4 id="sharding-分片">Sharding 分片</h4>
+<ul>
+<li>把数据切分到多个节点，每个 shard 只负责一部分数据</li>
+<li>负载分摊均匀，请求可以并行处理</li>
+<li>目的：扩容</li>
+</ul>
+<h4 id="replication-复制">Replication 复制</h4>
+<ul>
+<li>同一份数据在多个节点上各存一份副本</li>
+<li>部分节点故障时数据仍可访问，即 fault tolerance 和 high availability</li>
+<li>客户端可以从最近的副本读取，读取更快</li>
+<li>目的：容错、加速读取</li>
+</ul>
+<h3 id="cap-theorem-cap-定理">CAP Theorem CAP 定理</h3>
+<ul>
+<li>又名 Brewer’s theorem</li>
+<li>分布式系统不可能同时保证以下三点</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C - Consistency 一致性</td>
+<td>每次读都返回最新写入的数据，否则报错</td>
+</tr>
+<tr>
+<td>A - Availability 可用性</td>
+<td>每个请求都有响应，但不保证是最新数据</td>
+</tr>
+<tr>
+<td>P - Partition Tolerance 分区容错</td>
+<td>节点间网络故障时系统仍能运行</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>分布式系统中网络分区不可避免，所以 P 必选，实际是在 C 和 A 之间二选一</li>
+</ul>
+<h4 id="trade-offs-取舍">Trade-offs 取舍</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组合</th>
+<th>发生分区时</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CP</td>
+<td>牺牲可用性，保证所有节点数据一致</td>
+<td>关系型数据库、重视数据正确性的系统</td>
+</tr>
+<tr>
+<td>AP</td>
+<td>牺牲一致性，保证系统继续响应</td>
+<td>NoSQL 数据库、重视高可用的系统</td>
+</tr>
+<tr>
+<td>CA</td>
+<td>只在单节点或无分区的环境中成立</td>
+<td>对分布式系统不可行</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>CA 不可行的原因：网络、硬件、软件故障都会造成分区，分布式系统必须有容错能力</li>
+</ul>
+<h3 id="acid-vs-base-acid-与-base">ACID vs BASE ACID 与 BASE</h3>
+<ul>
+<li>ACID：事务的四个属性，Atomicity、Consistency、Isolation、Durability</li>
+<li>NoSQL 放宽 ACID，优先保证 availability 和 partition tolerance，遵循 BASE</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>BASE</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basically Available 基本可用</td>
+<td>数据库总会响应，即使数据不是最新的</td>
+</tr>
+<tr>
+<td>Soft State 软状态</td>
+<td>没有新输入，状态也可能变化（后台在复制和同步），允许暂时不一致</td>
+</tr>
+<tr>
+<td>Eventual Consistency 最终一致性</td>
+<td>写入后不保证立即一致；没有新更新时，所有节点最终会收敛到同一状态</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>对比
+<ul>
+<li>ACID：强一致，适合银行转账</li>
+<li>BASE：最终一致，适合社交媒体动态</li>
+</ul></li>
+</ul>
 
 </div>
 <script>

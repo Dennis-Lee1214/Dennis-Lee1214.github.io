@@ -27,7 +27,7 @@
 
 <p class="crumb"><a href="../notes.html">Computer Science Notes</a></p>
 <p class="title">COMP1311 Mathematics</p>
-<p class="subtitle">Hongyi Li<span class="stats">3,783 words</span></p>
+<p class="subtitle">Hongyi Li<span class="stats">7,385 words</span></p>
 
 <p class="contents-label">Contents</p>
 <nav class="toc">
@@ -78,6 +78,74 @@
 <li><a href="#proof-trees-and-natural-deduction-证明树和自然演绎" id="toc-proof-trees-and-natural-deduction-证明树和自然演绎">Proof trees and Natural Deduction 证明树和自然演绎</a></li>
 <li><a href="#rules-规则表" id="toc-rules-规则表">Rules 规则表</a></li>
 <li><a href="#discharging-assumptions-解除假设" id="toc-discharging-assumptions-解除假设">Discharging Assumptions 解除假设</a></li>
+<li><a href="#predicate-logic-谓词逻辑" id="toc-predicate-logic-谓词逻辑">Predicate Logic 谓词逻辑</a>
+<ul>
+<li><a href="#predicate-谓词" id="toc-predicate-谓词">Predicate 谓词</a></li>
+<li><a href="#quantifier-量词" id="toc-quantifier-量词">Quantifier 量词</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#combinatorics-组合数学" id="toc-combinatorics-组合数学">Combinatorics 组合数学</a>
+<ul>
+<li><a href="#fundamental-counting-principle-基本计数原理" id="toc-fundamental-counting-principle-基本计数原理">Fundamental Counting Principle 基本计数原理</a></li>
+<li><a href="#permutations-排列" id="toc-permutations-排列">Permutations 排列</a></li>
+<li><a href="#combinations-组合" id="toc-combinations-组合">Combinations 组合</a>
+<ul>
+<li><a href="#relation-between-permutation-and-combination-排列与组合的关系" id="toc-relation-between-permutation-and-combination-排列与组合的关系">Relation between Permutation and Combination 排列与组合的关系</a></li>
+</ul></li>
+<li><a href="#pigeonhole-principle-鸽巢原理" id="toc-pigeonhole-principle-鸽巢原理">Pigeonhole Principle 鸽巢原理</a></li>
+<li><a href="#inclusion-exclusion-principle-容斥原理" id="toc-inclusion-exclusion-principle-容斥原理">Inclusion-Exclusion Principle 容斥原理</a></li>
+<li><a href="#binomial-theorem-二项式定理" id="toc-binomial-theorem-二项式定理">Binomial Theorem 二项式定理</a></li>
+</ul></li>
+<li><a href="#graph-theory-图论" id="toc-graph-theory-图论">Graph Theory 图论</a>
+<ul>
+<li><a href="#graphs-图" id="toc-graphs-图">Graphs 图</a>
+<ul>
+<li><a href="#definition-定义" id="toc-definition-定义">Definition 定义</a></li>
+<li><a href="#building-a-graph-逐步构建" id="toc-building-a-graph-逐步构建">Building a Graph 逐步构建</a></li>
+</ul></li>
+<li><a href="#types-of-edges-边的类型" id="toc-types-of-edges-边的类型">Types of Edges 边的类型</a>
+<ul>
+<li><a href="#directed-graph-有向图" id="toc-directed-graph-有向图">Directed Graph 有向图</a></li>
+<li><a href="#undirected-graph-无向图" id="toc-undirected-graph-无向图">Undirected Graph 无向图</a></li>
+<li><a href="#weighted-graph-带权图" id="toc-weighted-graph-带权图">Weighted Graph 带权图</a></li>
+</ul></li>
+<li><a href="#graph-representations-图的表示" id="toc-graph-representations-图的表示">Graph Representations 图的表示</a>
+<ul>
+<li><a href="#adjacency-matrix-邻接矩阵" id="toc-adjacency-matrix-邻接矩阵">Adjacency Matrix 邻接矩阵</a></li>
+<li><a href="#adjacency-list-邻接表" id="toc-adjacency-list-邻接表">Adjacency List 邻接表</a></li>
+<li><a href="#matrix-vs-list-矩阵-vs-列表" id="toc-matrix-vs-list-矩阵-vs-列表">Matrix vs List 矩阵 vs 列表</a></li>
+</ul></li>
+<li><a href="#degree-度" id="toc-degree-度">Degree 度</a>
+<ul>
+<li><a href="#handshake-lemma-握手定理" id="toc-handshake-lemma-握手定理">Handshake Lemma 握手定理</a></li>
+<li><a href="#in-degree-and-out-degree-入度与出度" id="toc-in-degree-and-out-degree-入度与出度">In-degree and Out-degree 入度与出度</a></li>
+</ul></li>
+<li><a href="#walks-trails-and-paths-通路迹路径" id="toc-walks-trails-and-paths-通路迹路径">Walks, Trails and Paths 通路、迹、路径</a>
+<ul>
+<li><a href="#walk-通路" id="toc-walk-通路">Walk 通路</a></li>
+<li><a href="#trail-迹" id="toc-trail-迹">Trail 迹</a></li>
+<li><a href="#path-路径" id="toc-path-路径">Path 路径</a></li>
+<li><a href="#circuit-回路" id="toc-circuit-回路">Circuit 回路</a></li>
+<li><a href="#cycle-圈" id="toc-cycle-圈">Cycle 圈</a></li>
+<li><a href="#summary-总结" id="toc-summary-总结">Summary 总结</a></li>
+</ul></li>
+<li><a href="#connected-graphs-trees-and-forests-连通图树森林" id="toc-connected-graphs-trees-and-forests-连通图树森林">Connected Graphs, Trees and Forests 连通图、树、森林</a>
+<ul>
+<li><a href="#connected-graph-连通图" id="toc-connected-graph-连通图">Connected Graph 连通图</a></li>
+<li><a href="#tree-树" id="toc-tree-树">Tree 树</a></li>
+<li><a href="#forest-森林" id="toc-forest-森林">Forest 森林</a></li>
+</ul></li>
+<li><a href="#complete-graph-and-null-graph-完全图与零图" id="toc-complete-graph-and-null-graph-完全图与零图">Complete Graph and Null Graph 完全图与零图</a>
+<ul>
+<li><a href="#complete-graph-完全图" id="toc-complete-graph-完全图">Complete Graph 完全图</a></li>
+<li><a href="#null-graph-零图" id="toc-null-graph-零图">Null Graph 零图</a></li>
+</ul></li>
+<li><a href="#subgraphs-子图" id="toc-subgraphs-子图">Subgraphs 子图</a>
+<ul>
+<li><a href="#definition-定义-1" id="toc-definition-定义-1">Definition 定义</a></li>
+<li><a href="#ordinary-subgraph-普通子图" id="toc-ordinary-subgraph-普通子图">Ordinary Subgraph 普通子图</a></li>
+<li><a href="#induced-subgraph-导出子图" id="toc-induced-subgraph-导出子图">Induced Subgraph 导出子图</a></li>
+</ul></li>
 </ul></li>
 </ul>
 </nav>
@@ -1007,6 +1075,1297 @@
 <li>结论是 ¬A：假设 <code>[A]</code>，推出 ⊥，再用 ¬I</li>
 </ul></li>
 </ul>
+<h2 id="predicate-logic-谓词逻辑">Predicate Logic 谓词逻辑</h2>
+<h3 id="predicate-谓词">Predicate 谓词</h3>
+<ul>
+<li>性质(一元谓词)
+<ul>
+<li>P(x) = “x 是学生”。代入 x = Imran，得到 P(Imran)</li>
+<li>这是一个有真假的命题</li>
+</ul></li>
+<li>关系(多元谓词)
+<ul>
+<li>youngerThan(Ali, Ben) 的真假看两人的年龄</li>
+<li>从集合角度看，youngerThan 就是所有满足条件的有序对 (x, y) 组成的集合</li>
+</ul></li>
+</ul>
+<h3 id="quantifier-量词">Quantifier 量词</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>名称</th>
+<th>读作</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>∀</td>
+<td>全称量词</td>
+<td>for all</td>
+<td>每个对象都满足</td>
+</tr>
+<tr>
+<td>∃</td>
+<td>存在量词</td>
+<td>there exists</td>
+<td>至少有一个对象满足</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>∀ 搭配 ：“For all x, if … then…”</li>
+<li>∃ 搭配 ∧：“There exists x such that … and …”</li>
+<li>标准写法:
+<ul>
+<li>∀x (CS(x) → KL(x))
+<ul>
+<li>对每个 x，如果 x 是 CS 学生，那么 x 懂逻辑</li>
+</ul></li>
+<li>∃x (CS(x) ∧ F(x))
+<ul>
+<li>存在一个 x，它是 CS 学生并且是女生</li>
+</ul></li>
+</ul></li>
+</ul>
+<h5 id="negation-of-quantifiers-量词的否定">Negation of quantifiers 量词的否定</h5>
+<ul>
+<li>德摩根律的量词版本
+<ul>
+<li>¬(∀x. P(x)) ≡ ∃x. ¬P(x)：“并非所有人都……” 等价于 “有人不……”</li>
+<li>¬(∃x. P(x)) ≡ ∀x. ¬P(x)：“不存在人……” 等价于 “所有人都不……”</li>
+</ul></li>
+<li>否定时把 ∀ 和 ∃ 互换，同时和 ∧ 也会跟着换
+<ul>
+<li>¬∀x (CS(x) → KL(x)) ≡ ∃x (CS(x) ∧ ¬KL(x))，因为 ¬(A → B) ≡ A ∧ ¬B</li>
+<li>¬∃x (CS(x) ∧ F(x)) ≡ ∀x (CS(x) → ¬F(x))</li>
+</ul></li>
+</ul>
+<h4 id="syntax-语法-1">Syntax 语法</h4>
+<ul>
+<li>项 Term T ::= V | C | f(T, …, T)。
+<ul>
+<li>项指的是“对象“，可以是变量、常量，或者函数作用在项上的结果（比如 father(x)）</li>
+</ul></li>
+<li>公式 Formula
+<ul>
+<li>F ::= P(T, …, T) | ⊥ | ¬F | (F) | F∧F | F∨F | F→F | ∃V.F | ∀V.F</li>
+</ul></li>
+<li>两者的区别：项表示一个东西，公式表示一个真或假的陈述。谓词作用在项上，得到的才是公式</li>
+</ul>
+<h4 id="example-例题">Example 例题</h4>
+<ol type="1">
+<li>S(x)：x 是班级学生；E(x, y)：x 给 y 发过邮件
+<ul>
+<li>至少两个其他同学：给两个变量 y、z，要求它们互不相同，而且都不是 x 本人：
+<ul>
+<li>∃x (S(x) ∧ ∃y ∃z (S(y) ∧ S(z) ∧ y ≠ z ∧ y ≠ x ∧ z ≠ x ∧ E(x,y) ∧ E(x,z)))</li>
+</ul></li>
+<li>至多两个其他同学：意思是除了 y 和 z 以外，他没有给其他同学发过邮件
+<ul>
+<li>∃x (S(x) ∧ ∃y ∃z ∀w ((S(w) ∧ w ≠ x ∧ E(x,w)) → (w = y ∨ w = z)))</li>
+<li>y 和 z 允许相等，所以发给 0 人、1 人、2 人的情况都包括在内</li>
+</ul></li>
+<li>恰好两个其他同学：把“至少两个“和“至多两个“合起来
+<ul>
+<li>∃x (S(x) ∧ ∃y ∃z (S(y) ∧ S(z) ∧ y ≠ z ∧ y ≠ x ∧ z ≠ x ∧ E(x,y) ∧ E(x,z) ∧ ∀w ((S(w) ∧ w ≠ x ∧ E(x,w)) → (w = y ∨ w = z))))</li>
+</ul></li>
+</ul></li>
+<li>F(p)：打印机 p 故障；B(p)：p 忙；L(j)：任务 j 丢失；Q(j)：任务 j 在排队
+<ul>
+<li>∃p. F(p) ∧ B(p) → ∃j. L(j)
+<ul>
+<li>If there is a printer that is both out of service and busy, then some print job is lost.</li>
+</ul></li>
+<li>∀p. B(p) → ∃j. Q(j)
+<ul>
+<li>If every printer is busy, then some job is queued</li>
+</ul></li>
+<li>∃j. Q(j) ∧ L(j) → ∃p. F(p)
+<ul>
+<li>If some job is both queued and lost, then some printer is out of service</li>
+</ul></li>
+<li>∀p. B(p) ∧ ∀j. Q(j) → ∃j. L(j)
+<ul>
+<li>If all printers are busy and all jobs are queued, then some job is lost</li>
+</ul></li>
+</ul></li>
+</ol>
+<h1 id="combinatorics-组合数学">Combinatorics 组合数学</h1>
+<ul>
+<li>组合数学：研究计数 counting、排列 arrangement、选择 selection 的数学分支</li>
+<li>解决两类问题：“有多少种排法？” 和 “从很多个里选几个有多少种选法？”</li>
+<li>CS 应用：密码空间大小、哈希冲突、网络路由路径数、算法复杂度</li>
+</ul>
+<h2 id="fundamental-counting-principle-基本计数原理">Fundamental Counting Principle 基本计数原理</h2>
+<ol type="1">
+<li>Sum Rule 加法原理
+<ul>
+<li>关键词：OR，互斥选择，只能选其中一种</li>
+<li>任务 A 有 m 种做法，任务 B 有 n 种做法，A 和 B 只做一个：<span class="math inline">m + n</span>
+<ul>
+<li>例：3 种茶、4 种咖啡，只喝一杯：3 + 4 = 7</li>
+</ul></li>
+</ul></li>
+<li>Product Rule 乘法原理
+<ul>
+<li>关键词：AND，分步完成，每一步都要做</li>
+<li>第一步 m 种，第二步 n 种：<span class="math inline">m \times n</span>
+<ul>
+<li>例：3 件衬衫、2 条裤子：3 × 2 = 6 套</li>
+<li>和 <a href="#ordered-pairs-cartesian-products-and-power-sets-有序对乘积与幂集">笛卡尔积</a> 是同一件事：<span class="math inline">|A \times B| = |A| \cdot |B|</span></li>
+</ul></li>
+</ul></li>
+<li>Example：密码 = 2 个字母 (A–Z) + 2 个数字 (0–9)</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>字母</th>
+<th>数字</th>
+<th>总数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可重复</td>
+<td>26 × 26 = 676</td>
+<td>10 × 10 = 100</td>
+<td>676 × 100 = <strong>67,600</strong></td>
+</tr>
+<tr>
+<td>不可重复</td>
+<td>26 × 25 = 650</td>
+<td>10 × 9 = 90</td>
+<td>650 × 90 = <strong>58,500</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>不可重复：第二位不能和第一位一样，所以少一个选择</li>
+</ul>
+<h2 id="permutations-排列">Permutations 排列</h2>
+<ul>
+<li>顺序有关 order matters，换个顺序就是不同的结果</li>
+<li>公式：<span class="math display">P(n,r) = \frac{n!}{(n-r)!}</span></li>
+<li>口算：从 n 开始往下连乘 r 个数，<span class="math inline">P(6,2) = 6 \times 5 = 30</span></li>
+<li>全排列：<span class="math inline">P(n,n) = n!</span>，例：ABC 有 3! = 6 种排法</li>
+<li>Example：
+<ul>
+<li>5 人赛跑，排金银铜：<span class="math inline">P(5,3) = 5 \times 4 \times 3 = 60</span></li>
+<li>从 A,B,C,D 里排 3 个字母：<span class="math inline">P(4,3) = 24</span></li>
+<li>用 1–5 组成不重复的三位数：<span class="math inline">P(5,3) = 60</span></li>
+</ul></li>
+</ul>
+<h2 id="combinations-组合">Combinations 组合</h2>
+<ul>
+<li>顺序无关 order doesn’t matter，{A,B} = {B,A} 只算一次</li>
+<li>公式：<span class="math display">C(n,r) = \binom{n}{r} = \frac{n!}{r!\,(n-r)!}</span></li>
+<li>Example：
+<ul>
+<li>5 人中选 2 人：<span class="math inline">C(5,2) = 10</span></li>
+<li>8 本书选 3 本：<span class="math inline">C(8,3) = 56</span></li>
+<li>10 人中选 4 人组委员会：<span class="math inline">C(10,4) = 210</span></li>
+<li>4 种水果选 3 种：<span class="math inline">C(4,3) = 4</span></li>
+</ul></li>
+</ul>
+<h3 id="relation-between-permutation-and-combination-排列与组合的关系">Relation between Permutation and Combination 排列与组合的关系</h3>
+<ul>
+<li><span class="math display">P(n,r) = C(n,r) \times r!</span></li>
+<li>理解：先选出 r 个（组合），再把这 r 个排序（r! 种）
+<ul>
+<li><span class="math inline">P(5,3) = C(5,3) \times 3! = 10 \times 6 = 60</span></li>
+<li><span class="math inline">P(5,5) = C(5,5) \times 5! = 1 \times 120 = 120</span></li>
+</ul></li>
+<li>所以组合公式比排列多除一个 r!：把同一组人的 r! 种顺序压成 1 种</li>
+<li>判断用哪个：把选出来的两个元素对调，结果变不变？
+<ul>
+<li>变 → 排列（名次、密码、座位）</li>
+<li>不变 → 组合（选人、选菜、组队）</li>
+</ul></li>
+</ul>
+<h2 id="pigeonhole-principle-鸽巢原理">Pigeonhole Principle 鸽巢原理</h2>
+<ol type="1">
+<li>Basic 基础版
+<ul>
+<li>n 个物品放进 m 个盒子，若 n &gt; m，至少一个盒子 ≥ 2 个</li>
+<li>保证出现重复需要 <strong>m + 1</strong> 个物品
+<ul>
+<li>例：3 种颜色的弹珠，拿 4 颗必有两颗同色</li>
+</ul></li>
+</ul></li>
+<li>Generalized 推广版
+<ul>
+<li>至少一个盒子装了 <span class="math inline">\lceil n/m \rceil</span> 个（向上取整，课件写成 [ ]）</li>
+<li>要保证某个盒子 ≥ k+1 个，需要 <span class="math inline">km + 1</span> 个物品</li>
+<li>为什么成立：反证法，若每个盒子都 &lt; <span class="math inline">\lceil n/m \rceil</span>，总数就不够 n</li>
+</ul></li>
+<li>做题模版：Holes (m) = ?，Pigeons (n) = ?，算 <span class="math inline">\lceil n/m \rceil</span></li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>题目</th>
+<th>计算</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>43 本书放 5 个书架</td>
+<td>⌈43/5⌉ = ⌈8.6⌉ = 9</td>
+<td>某书架 ≥ 9 本</td>
+</tr>
+<tr>
+<td>120 学生分 5 个等级</td>
+<td>⌈120/5⌉ = 24</td>
+<td>某等级 ≥ 24 人</td>
+</tr>
+<tr>
+<td>95 辆车停 8 排</td>
+<td>⌈95/8⌉ = ⌈11.875⌉ = 12</td>
+<td>某排 ≥ 12 辆</td>
+</tr>
+<tr>
+<td>200 封信放 9 个信箱</td>
+<td>⌈200/9⌉ = ⌈22.2⌉ = 23</td>
+<td>某信箱 ≥ 23 封</td>
+</tr>
+<tr>
+<td>27 条鱼放 4 个鱼塘</td>
+<td>⌈27/4⌉ = ⌈6.75⌉ = 7</td>
+<td>某鱼塘 ≥ 7 条</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>CS 应用：哈希表 m 个槽，存入超过 m 个 key 必有 collision 哈希冲突</li>
+</ul>
+<h2 id="inclusion-exclusion-principle-容斥原理">Inclusion-Exclusion Principle 容斥原理</h2>
+<blockquote>
+<p>相关：<a href="#cardinality-基数">Cardinality 里的容斥原理</a></p>
+</blockquote>
+<ul>
+<li>有重叠的集合求并集：先加单个，再减重叠，避免重复计数</li>
+<li>两个集合：<span class="math inline">|A \cup B| = |A| + |B| - |A \cap B|</span>
+<ul>
+<li>例：30 人喜欢数学，25 人喜欢科学，10 人都喜欢：30 + 25 − 10 = 45</li>
+</ul></li>
+<li>三个集合：<span class="math display">|A \cup B \cup C| = |A|+|B|+|C| - |A\cap B| - |B\cap C| - |A\cap C| + |A\cap B\cap C|</span></li>
+<li>符号规律：单个 +，两两 −，三个 +，四个 −……正负交替</li>
+</ul>
+<h4 id="example-4-1">Example 4</h4>
+<ul>
+<li>200 人调查（披萨 P / 汉堡 B / 塔可 T）</li>
+<li>已知：P=120, B=100, T=80, P∩B=60, B∩T=40, P∩T=30, 三者=20</li>
+<li>韦恩图<strong>从中间往外填</strong>：
+<ol type="1">
+<li>三者都喜欢：20</li>
+<li>恰好两种（两两交集减 20）：
+<ul>
+<li>只 P&amp;B：60 − 20 = 40</li>
+<li>只 B&amp;T：40 − 20 = 20</li>
+<li>只 P&amp;T：30 − 20 = 10</li>
+</ul></li>
+<li>恰好一种：
+<ul>
+<li>只 P：120 − 40 − 10 − 20 = 50</li>
+<li>只 B：100 − 40 − 20 − 20 = 20</li>
+<li>只 T：80 − 20 − 10 − 20 = 30</li>
+</ul></li>
+<li>七个区域相加：20+40+20+10+50+20+30 = <strong>190</strong>
+<ul>
+<li>公式验算：120+100+80−60−40−30+20 = 190 ✓</li>
+</ul></li>
+<li>都不喜欢：200 − 190 = <strong>10</strong></li>
+</ol></li>
+</ul>
+<h2 id="binomial-theorem-二项式定理">Binomial Theorem 二项式定理</h2>
+<ul>
+<li>Binomial 二项式：只有两项的式子，bi (two) + nomial (terms)，如 <span class="math inline">a+b</span></li>
+<li>公式：<span class="math display">(a+b)^n = \sum_{r=0}^{n} \binom{n}{r} a^{n-r} b^r</span></li>
+<li>三个规律：
+<ul>
+<li>a 的指数从 n 降到 0</li>
+<li>b 的指数从 0 升到 n</li>
+<li>系数 = Pascal’s Triangle 杨辉三角第 n 行（每个数 = 上面两个数之和）</li>
+</ul></li>
+<li>杨辉三角前几行：</li>
+</ul>
+<pre><code>n=0          1
+n=1         1 1
+n=2        1 2 1
+n=3       1 3 3 1
+n=4      1 4 6 4 1
+n=5    1 5 10 10 5 1</code></pre>
+<ul>
+<li><p>为什么系数是 <span class="math inline">\binom{n}{r}</span>：(a+b)ⁿ 是 n 个括号相乘，每个括号选 a 或 b；要得到 <span class="math inline">a^{n-r}b^r</span> 就是从 n 个括号里选 r 个出 b</p></li>
+<li><p>和 <a href="#ordered-pairs-cartesian-products-and-power-sets-有序对乘积与幂集">幂集</a> 的联系：令 a=b=1，<span class="math inline">\sum \binom{n}{r} = 2^n</span>，所以 3 个元素的子集数 1+3+3+1 = 8</p></li>
+<li><p>Example：</p>
+<ul>
+<li><span class="math inline">(a+b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4</span></li>
+<li><span class="math inline">(x+y)^5 = x^5 + 5x^4y + 10x^3y^2 + 10x^2y^3 + 5xy^4 + y^5</span></li>
+<li><span class="math inline">(2+x)^3</span>：用第 3 行 1,3,3,1，<span class="math inline">= 2^3 + 3(2^2)x + 3(2)x^2 + x^3 = 8 + 12x + 6x^2 + x^3</span></li>
+</ul></li>
+<li><p>只求某一项（考试常考）：</p>
+<ul>
+<li>求 <span class="math inline">(x+y)^5</span> 中 <span class="math inline">x^2y^3</span> 的系数</li>
+<li>y 的指数 = 3 → r = 3，n = 5</li>
+<li><span class="math inline">\binom{5}{3} = \frac{5!}{3!\,2!} = 10</span>，这一项是 <span class="math inline">10x^2y^3</span></li>
+</ul></li>
+<li><p>Conclusion：</p></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>公式</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加法原理</td>
+<td>m + n</td>
+<td>OR，互斥选择</td>
+</tr>
+<tr>
+<td>乘法原理</td>
+<td>m × n</td>
+<td>AND，分步完成</td>
+</tr>
+<tr>
+<td>排列</td>
+<td>n! / (n−r)!</td>
+<td>顺序有关</td>
+</tr>
+<tr>
+<td>组合</td>
+<td>n! / (r!(n−r)!)</td>
+<td>顺序无关</td>
+</tr>
+<tr>
+<td>鸽巢原理</td>
+<td>⌈n/m⌉</td>
+<td>“证明至少有……”</td>
+</tr>
+<tr>
+<td>容斥原理</td>
+<td>加单个 − 两两 + 三个</td>
+<td>集合有重叠</td>
+</tr>
+<tr>
+<td>二项式定理</td>
+<td>(a+b)ⁿ = Σ C(n,r) aⁿ⁻ʳ bʳ</td>
+<td>展开或求某一项系数</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>课件笔误：
+<ul>
+<li>(2+x)³ 那页写了 “Row 5”，应为第 3 行 1,3,3,1（答案本身对）</li>
+<li>鱼塘例题结论写成 “mailbox”，应为 pond</li>
+<li>推广版鸽巢原理 “at least 2 ⌈n/m⌉” 多了个 2</li>
+</ul></li>
+</ul>
+<h1 id="graph-theory-图论">Graph Theory 图论</h1>
+<h2 id="graphs-图">Graphs 图</h2>
+<h3 id="definition-定义">Definition 定义</h3>
+<ul>
+<li>图 = 顶点 (vertex / node / point) + 边 (edge)</li>
+<li>记作 <span class="math inline">G = (V, E)</span>：V = 顶点集合，E = 边集合（每条边连接一对顶点）</li>
+<li>和 <a href="#relation-关系">Relation</a> 的 digraph 是同一个东西：关系 R 里的每个有序对就是一条有向边</li>
+<li>例：V = {1,2,3,4,5,6}，E = {(1,4), (2,4), (3,4), (4,5), (5,6)}</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    n1((1)) --- n4((4))
+    n2((2)) --- n4
+    n3((3)) --- n4
+    n4 --- n5((5))
+    n5 --- n6((6))</code></pre>
+<h3 id="building-a-graph-逐步构建">Building a Graph 逐步构建</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>V</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空图</td>
+<td>∅</td>
+<td>∅</td>
+</tr>
+<tr>
+<td>加点 1</td>
+<td>{1}</td>
+<td>∅</td>
+</tr>
+<tr>
+<td>加点 2</td>
+<td>{1,2}</td>
+<td>∅</td>
+</tr>
+<tr>
+<td>加边</td>
+<td>{1,2}</td>
+<td>{(1,2)}</td>
+</tr>
+<tr>
+<td>加点 3 + 边</td>
+<td>{1,2,3}</td>
+<td>{(1,2), (2,3)}</td>
+</tr>
+<tr>
+<td>加反向边</td>
+<td>{1,2,3}</td>
+<td>{(1,2), (2,1), (2,3)}</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>最后一行同时有 (1,2) 和 (2,1) → 说明这是<strong>有向图</strong></li>
+</ul>
+<h2 id="types-of-edges-边的类型">Types of Edges 边的类型</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>特点</th>
+<th>画法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undirected 无向</td>
+<td>(a,b) 和 (b,a) 是<strong>同一条</strong>边</td>
+<td>直线，无箭头</td>
+</tr>
+<tr>
+<td>Directed 有向</td>
+<td>(a,b) 和 (b,a) 是<strong>两条不同</strong>的边</td>
+<td>箭头</td>
+</tr>
+<tr>
+<td>Weighted 带权</td>
+<td>每条边有权重，函数 <span class="math inline">w: E \to \mathbb{R}</span>，<span class="math inline">w(a,b) = w_{ab}</span></td>
+<td>边上写数字</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>有向 / 带权 是两个独立属性 → 共 4 种组合</li>
+</ul>
+<h3 id="directed-graph-有向图">Directed Graph 有向图</h3>
+<ul>
+<li>V = {1,2,3}，E = {(1,2), (1,3), (2,3), (3,1)}</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    n1((1)) --&gt; n2((2))
+    n1 --&gt; n3((3))
+    n2 --&gt; n3
+    n3 --&gt; n1</code></pre>
+<h3 id="undirected-graph-无向图">Undirected Graph 无向图</h3>
+<ul>
+<li>V = {1,2,3}，E = {(1,2), (1,3), (2,3)}</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    n1((1)) --- n2((2))
+    n1 --- n3((3))
+    n2 --- n3</code></pre>
+<h3 id="weighted-graph-带权图">Weighted Graph 带权图</h3>
+<ul>
+<li>V = {1,2,3}，E = {(1,2), (1,3), (2,3)}</li>
+<li>w(1,2) = 1，w(1,3) = 5，w(2,3) = 9</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    n1((1)) ---|1| n2((2))
+    n1 ---|5| n3((3))
+    n2 ---|9| n3</code></pre>
+<h2 id="graph-representations-图的表示">Graph Representations 图的表示</h2>
+<h3 id="adjacency-matrix-邻接矩阵">Adjacency Matrix 邻接矩阵</h3>
+<ul>
+<li>n 个顶点 → n × n 表，每行 / 每列对应一个顶点</li>
+<li>A[i][j] 记录 i 和 j 之间（有向：i → j）有没有边</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>无权</th>
+<th>带权</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无向</td>
+<td>有边 = 1，无边 = 0；矩阵<strong>对称</strong></td>
+<td>有边 = w，无边 = INF；矩阵对称</td>
+</tr>
+<tr>
+<td>有向</td>
+<td>A[i][j] = 1 表示 <strong>i → j</strong>；一般不对称</td>
+<td>A[i][j] = w 表示 i → j 权重 w；无边 = INF</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>带权图无边记 <strong>INF</strong> 而不是 0：0 可能是合法权重；INF = 走不通、距离无穷大</li>
+</ul>
+<h4 id="undirected-unweighted-无向无权">Undirected, Unweighted 无向无权</h4>
+<pre class="mermaid"><code>graph LR
+    n0((0)) --- n1((1))
+    n1 --- n2((2))
+    n2 --- n3((3))</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>沿对角线对称：A[i][j] = A[j][i]</li>
+</ul>
+<h4 id="undirected-weighted-无向带权">Undirected, Weighted 无向带权</h4>
+<pre class="mermaid"><code>graph LR
+    n0((0)) ---|5| n1((1))
+    n1 ---|7| n2((2))
+    n1 ---|10| n3((3))
+    n2 ---|3| n3
+    n3 ---|6| n4((4))</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>INF</td>
+<td>5</td>
+<td>INF</td>
+<td>INF</td>
+<td>INF</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>5</td>
+<td>INF</td>
+<td>7</td>
+<td>10</td>
+<td>INF</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>INF</td>
+<td>7</td>
+<td>INF</td>
+<td>3</td>
+<td>INF</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>INF</td>
+<td>10</td>
+<td>3</td>
+<td>INF</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>INF</td>
+<td>INF</td>
+<td>INF</td>
+<td>6</td>
+<td>INF</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="directed-unweighted-有向无权">Directed, Unweighted 有向无权</h4>
+<pre class="mermaid"><code>graph LR
+    n0((0)) --&gt; n1((1))
+    n1 --&gt; n2((2))
+    n2 --&gt; n3((3))
+    n3 --&gt; n1</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>from \ to</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>行 = 起点，列 = 终点；不对称</li>
+</ul>
+<h4 id="directed-weighted-有向带权">Directed, Weighted 有向带权</h4>
+<pre class="mermaid"><code>graph LR
+    n0((0)) --&gt;|5| n1((1))
+    n1 --&gt;|7| n2((2))
+    n1 --&gt;|10| n3((3))
+    n2 --&gt;|3| n3
+    n3 --&gt;|6| n4((4))
+    n4 --&gt;|2| n1</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>from \ to</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>INF</td>
+<td>5</td>
+<td>INF</td>
+<td>INF</td>
+<td>INF</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>INF</td>
+<td>INF</td>
+<td>7</td>
+<td>10</td>
+<td>INF</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>INF</td>
+<td>INF</td>
+<td>INF</td>
+<td>3</td>
+<td>INF</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>INF</td>
+<td>INF</td>
+<td>INF</td>
+<td>INF</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>INF</td>
+<td>2</td>
+<td>INF</td>
+<td>INF</td>
+<td>INF</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="adjacency-list-邻接表">Adjacency List 邻接表</h3>
+<ul>
+<li>每个顶点后面挂一串它的邻居</li>
+<li>带权：每项写成 {邻居, 权重}</li>
+<li>有向：只记<strong>出边</strong>（指出去的边）</li>
+</ul>
+<h4 id="undirected-无向">Undirected 无向</h4>
+<pre class="mermaid"><code>graph LR
+    n1((1)) ---|3| n2((2))
+    n1 ---|4| n0((0))
+    n2 ---|1| n0</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>顶点</th>
+<th>无权</th>
+<th>带权 {邻居, 权重}</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1, 2</td>
+<td>{1,4} {2,1}</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0, 2</td>
+<td>{0,4} {2,3}</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1, 0</td>
+<td>{1,3} {0,1}</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>无向图每条边出现<strong>两次</strong>（两个端点各记一次）</li>
+</ul>
+<h4 id="directed-有向">Directed 有向</h4>
+<pre class="mermaid"><code>graph LR
+    n1((1)) --&gt;|3| n2((2))
+    n1 --&gt;|4| n0((0))
+    n2 --&gt;|1| n0</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>顶点</th>
+<th>无权</th>
+<th>带权 {邻居, 权重}</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>（空）</td>
+<td>（空）</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0, 2</td>
+<td>{0,4} {2,3}</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>{0,1}</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>0 没有出边 → 列表为空</li>
+</ul>
+<h3 id="matrix-vs-list-矩阵-vs-列表">Matrix vs List 矩阵 vs 列表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Adjacency Matrix</th>
+<th>Adjacency List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间</td>
+<td>n²</td>
+<td>顶点数 + 边数</td>
+</tr>
+<tr>
+<td>查 i, j 是否相连</td>
+<td>很快，直接看 A[i][j]</td>
+<td>要扫 i 的列表</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>稠密图 (dense)</td>
+<td>稀疏图 (sparse)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="degree-度">Degree 度</h2>
+<ul>
+<li>顶点的度 = 连在它身上的边数</li>
+<li>求法：看图数边，或把邻接矩阵对应<strong>行 / 列加起来</strong></li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    A((A)) --- B((B))
+    A --- C((C))
+    B --- C
+    B --- D((D))
+    D --- E((E))
+    D --- G((G))
+    D --- F((F))
+    E --- F
+    G --- F</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>顶点</th>
+<th>邻居</th>
+<th>度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>B, C</td>
+<td>2</td>
+</tr>
+<tr>
+<td>B</td>
+<td>A, C, D</td>
+<td>3</td>
+</tr>
+<tr>
+<td>C</td>
+<td>A, B</td>
+<td>2</td>
+</tr>
+<tr>
+<td>D</td>
+<td>B, E, F, G</td>
+<td>4</td>
+</tr>
+<tr>
+<td>E</td>
+<td>D, F</td>
+<td>2</td>
+</tr>
+<tr>
+<td>F</td>
+<td>D, E, G</td>
+<td>3</td>
+</tr>
+<tr>
+<td>G</td>
+<td>D, F</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>注意：课件 slide 24 的表写 D = 3、G = 3，按图数应为 <strong>D = 4、G = 2</strong>（总和不变，都是 18）</li>
+</ul>
+<h3 id="handshake-lemma-握手定理">Handshake Lemma 握手定理</h3>
+<ul>
+<li><span class="math display">\sum_{v \in V} \deg(v) = 2|E|</span></li>
+<li>每条边给两个端点各 +1</li>
+<li>上例：2+3+2+4+2+3+2 = 18 = 2 × 9 条边 ✓</li>
+<li>推论：度为奇数的顶点个数一定是偶数</li>
+<li>用来检查有没有数错</li>
+</ul>
+<h3 id="in-degree-and-out-degree-入度与出度">In-degree and Out-degree 入度与出度</h3>
+<ul>
+<li>有向图要分开算</li>
+<li><strong>Out-degree 出度</strong> = 指出去的边数 = 矩阵<strong>行和</strong></li>
+<li><strong>In-degree 入度</strong> = 指进来的边数 = 矩阵<strong>列和</strong></li>
+</ul>
+<h2 id="walks-trails-and-paths-通路迹路径">Walks, Trails and Paths 通路、迹、路径</h2>
+<ul>
+<li>下面例子都用这张图：</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    n6((6)) --- n4((4))
+    n4 --- n5((5))
+    n4 --- n3((3))
+    n5 --- n1((1))
+    n5 --- n2((2))
+    n1 --- n2
+    n3 --- n2</code></pre>
+<ul>
+<li><strong>Open 开放</strong>：起点 ≠ 终点</li>
+<li><strong>Closed 闭合</strong>：起点 = 终点</li>
+</ul>
+<h3 id="walk-通路">Walk 通路</h3>
+<ul>
+<li>顶点和边<strong>都可以重复</strong>的序列</li>
+<li>例 1（open walk）：6 → 4 → 5 → 1</li>
+<li>例 2（open walk）：2 → 1 → 5 → 2 → 3 → 4，重复顶点 2</li>
+<li>例 3（closed walk）：4 → 5 → 2 → 1 → 5 → 4，重复顶点 5，重复边 {4,5}</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    n4((4)) --&gt;|1| n5((5))
+    n5 --&gt;|2| n2((2))
+    n2 --&gt;|3| n1((1))
+    n1 --&gt;|4| n5
+    n5 --&gt;|5| n4
+    n6((6)) -.- n4
+    n4 -.- n3((3))
+    n3 -.- n2</code></pre>
+<ul>
+<li>边 {4,5} 走了两次（第 1 步、第 5 步）→ 只是 walk，不是 trail</li>
+</ul>
+<h3 id="trail-迹">Trail 迹</h3>
+<ul>
+<li><strong>边不能重复</strong>，顶点可以重复</li>
+<li>例：4 → 3 → 2 → 1 → 5 → 2，顶点 2 重复，边全不同 ✓</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    n4((4)) --&gt;|1| n3((3))
+    n3 --&gt;|2| n2((2))
+    n2 --&gt;|3| n1((1))
+    n1 --&gt;|4| n5((5))
+    n5 --&gt;|5| n2
+    n6((6)) -.- n4
+    n4 -.- n5</code></pre>
+<h3 id="path-路径">Path 路径</h3>
+<ul>
+<li><strong>顶点和边都不能重复</strong></li>
+<li>例：6 → 4 → 5 → 1 ✓</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    n6((6)) --&gt;|1| n4((4))
+    n4 --&gt;|2| n5((5))
+    n5 --&gt;|3| n1((1))
+    n4 -.- n3((3))
+    n3 -.- n2((2))
+    n5 -.- n2
+    n1 -.- n2</code></pre>
+<ul>
+<li>上面 trail 的例子重复了顶点 2 → 不是 path</li>
+</ul>
+<h3 id="circuit-回路">Circuit 回路</h3>
+<ul>
+<li><strong>闭合的 trail</strong>：起点 = 终点，边不重复，顶点可以重复</li>
+<li>例（两个三角形共用顶点 C）：A → B → C → D → E → C → A</li>
+<li>C 经过两次，但每条边只走一次 → 是 circuit，<strong>不是</strong> cycle</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    A((A)) --&gt;|1| B((B))
+    B --&gt;|2| C((C))
+    C --&gt;|3| D((D))
+    D --&gt;|4| E((E))
+    E --&gt;|5| C
+    C --&gt;|6| A</code></pre>
+<h3 id="cycle-圈">Cycle 圈</h3>
+<ul>
+<li><strong>闭合的 path</strong>：起点 = 终点，其余顶点和边都不重复</li>
+<li>例：5 → 1 → 2 → 5 ✓</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    n5((5)) --&gt;|1| n1((1))
+    n1 --&gt;|2| n2((2))
+    n2 --&gt;|3| n5
+    n6((6)) -.- n4((4))
+    n4 -.- n5
+    n4 -.- n3((3))
+    n3 -.- n2</code></pre>
+<h3 id="summary-总结">Summary 总结</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>顶点可重复</th>
+<th>边可重复</th>
+<th>Open / Closed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walk</td>
+<td>✓</td>
+<td>✓</td>
+<td>都可以</td>
+</tr>
+<tr>
+<td>Trail</td>
+<td>✓</td>
+<td>✗</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>✗</td>
+<td>✗</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Circuit</td>
+<td>✓</td>
+<td>✗</td>
+<td>Closed（闭合 trail）</td>
+</tr>
+<tr>
+<td>Cycle</td>
+<td>✗</td>
+<td>✗</td>
+<td>Closed（闭合 path）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>包含关系：Path ⊂ Trail ⊂ Walk；Cycle ⊂ Circuit ⊂ Closed walk</li>
+<li>判断顺序：① 起点终点是否相同 → ② 边有没有重复 → ③ 顶点有没有重复</li>
+</ul>
+<h2 id="connected-graphs-trees-and-forests-连通图树森林">Connected Graphs, Trees and Forests 连通图、树、森林</h2>
+<h3 id="connected-graph-连通图">Connected Graph 连通图</h3>
+<ul>
+<li>任意两个顶点之间都能找到一条路走到</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    subgraph C1[&quot;连通&quot;]
+    a1((1)) --- a2((2))
+    a1 --- a3((3))
+    a3 --- a4((4))
+    a3 --- a5((5))
+    a5 --- a6((6))
+    end
+    subgraph C2[&quot;不连通&quot;]
+    b1((1)) --- b2((2))
+    b1 --- b3((3))
+    b4((4)) --- b5((5))
+    b5 --- b6((6))
+    end</code></pre>
+<h3 id="tree-树">Tree 树</h3>
+<ul>
+<li><strong>连通 + 无向 + 没有 cycle</strong></li>
+<li>性质：
+<ul>
+<li>删掉任意一条边 → 不连通</li>
+<li>加上任意一条边 → 出现 cycle</li>
+<li>任意两点之间有<strong>唯一</strong>一条 path</li>
+<li>n 个顶点的树一定有 <strong>n − 1</strong> 条边</li>
+</ul></li>
+</ul>
+<pre class="mermaid"><code>graph TD
+    t1((1)) --- t2((2))
+    t1 --- t3((3))
+    t3 --- t4((4))
+    t3 --- t5((5))
+    t5 --- t6((6))</code></pre>
+<ul>
+<li>6 个顶点，5 条边 ✓</li>
+</ul>
+<h3 id="forest-森林">Forest 森林</h3>
+<ul>
+<li><strong>没有 cycle</strong> 的图（可以不连通）</li>
+<li>= 若干棵树放在一起；一棵树本身也是 forest（1-tree forest）</li>
+</ul>
+<pre class="mermaid"><code>graph TD
+    subgraph F1[&quot;有圈：不是树也不是森林&quot;]
+    x1((1)) --- x2((2))
+    x2 --- x3((3))
+    x3 --- x4((4))
+    x4 --- x1
+    x2 --- x5((5))
+    end
+    subgraph F2[&quot;树：1-tree forest&quot;]
+    y1((1)) --- y2((2))
+    y2 --- y3((3))
+    y2 --- y4((4))
+    y4 --- y5((5))
+    end
+    subgraph F3[&quot;森林但不是树：2-tree forest&quot;]
+    z1((1)) --- z2((2))
+    z2 --- z3((3))
+    z4((4)) --- z5((5))
+    end</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connected</td>
+<td>任意两点之间都存在 path</td>
+</tr>
+<tr>
+<td>Forest</td>
+<td>无 cycle 的图</td>
+</tr>
+<tr>
+<td>Tree</td>
+<td>无 cycle 的<strong>连通</strong>图</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="complete-graph-and-null-graph-完全图与零图">Complete Graph and Null Graph 完全图与零图</h2>
+<h3 id="complete-graph-完全图">Complete Graph 完全图</h3>
+<ul>
+<li>每两个顶点之间都有边 → 边数最多</li>
+<li>n 个顶点记作 <strong>Kₙ</strong></li>
+<li><span class="math display">|E| = \frac{|V|(|V|-1)}{2} = \binom{n}{2}</span></li>
+<li>就是 <a href="#combinations-组合">组合</a>：n 个点里选 2 个连一条边</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kₙ</th>
+<th>K₁</th>
+<th>K₂</th>
+<th>K₃</th>
+<th>K₄</th>
+<th>K₅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>边数</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>6</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid"><code>graph LR
+    subgraph KK3[&quot;K3&quot;]
+    c1((1)) --- c2((2))
+    c2 --- c3((3))
+    c3 --- c1
+    end
+    subgraph KK4[&quot;K4&quot;]
+    d1((1)) --- d2((2))
+    d1 --- d3((3))
+    d1 --- d4((4))
+    d2 --- d3
+    d2 --- d4
+    d3 --- d4
+    end</code></pre>
+<h3 id="null-graph-零图">Null Graph 零图</h3>
+<ul>
+<li>边数最少：通常 <strong>E = ∅，|E| = 0</strong></li>
+<li>只有点，没有边</li>
+<li>有些教材把“连顶点都没有”的图叫 null graph，“没有边”叫 empty graph；按课件定义</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    e1((1))
+    e2((2))
+    e3((3))
+    e4((4))</code></pre>
+<h2 id="subgraphs-子图">Subgraphs 子图</h2>
+<h3 id="definition-定义-1">Definition 定义</h3>
+<ul>
+<li><p>H = (W, F) 是 G = (V, E) 的子图，需同时满足：</p>
+<ol type="1">
+<li><span class="math inline">W \subseteq V</span>（顶点从 V 里选）</li>
+<li><span class="math inline">F \subseteq E</span>（边从 E 里选）</li>
+<li>F 中每条边的两个端点都在 W 里（不能有“悬空”的边）</li>
+</ol></li>
+<li><p>原图 G：</p></li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    g1((1)) --- g2((2))
+    g1 --- g3((3))
+    g3 --- g2
+    g2 --- g4((4))
+    g3 --- g6((6))
+    g3 --- g5((5))
+    g6 --- g5
+    g4 --- g5</code></pre>
+<ul>
+<li>选顶点 W = {2, 3, 4, 5}</li>
+</ul>
+<h3 id="ordinary-subgraph-普通子图">Ordinary Subgraph 普通子图</h3>
+<ul>
+<li>选好顶点后，边可以<strong>任选一部分</strong></li>
+<li>例：F = {(2,3), (3,5), (4,5)}</li>
+<li>边 (2,4) 在 G 里存在，但可以不选</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    s2((2)) --- s3((3))
+    s3 --- s5((5))
+    s5 --- s4((4))</code></pre>
+<h3 id="induced-subgraph-导出子图">Induced Subgraph 导出子图</h3>
+<ul>
+<li>只选顶点；原图中这些顶点之间的边<strong>必须全部保留</strong></li>
+<li>记作 <span class="math inline">G[W]</span></li>
+<li>例：E(G[W]) = {(2,3), (2,4), (3,5), (4,5)}</li>
+<li>边 (2,4) 两端都在 W 里 → 必须包含</li>
+</ul>
+<pre class="mermaid"><code>graph LR
+    i2((2)) --- i3((3))
+    i2 --- i4((4))
+    i3 --- i5((5))
+    i4 --- i5</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Ordinary</th>
+<th>Induced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>选什么</td>
+<td>顶点 + 边</td>
+<td>只选顶点</td>
+</tr>
+<tr>
+<td>边</td>
+<td>W 内任意子集</td>
+<td>W 内的边全部保留</td>
+</tr>
+<tr>
+<td>同一个 W 有几种</td>
+<td>多种</td>
+<td>唯一一种</td>
+</tr>
+</tbody>
+</table></div>
 
 </div>
 <script>

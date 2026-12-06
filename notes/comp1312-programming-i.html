@@ -11,7 +11,7 @@
 
 <p class="crumb"><a href="../notes.html">Computer Science Notes</a></p>
 <p class="title">COMP1312 Programming I</p>
-<p class="subtitle">Hongyi Li<span class="stats">4,188 words</span></p>
+<p class="subtitle">Hongyi Li<span class="stats">8,788 words</span></p>
 
 <p class="contents-label">Contents</p>
 <nav class="toc">
@@ -104,6 +104,30 @@
 <li><a href="#for-循环" id="toc-for-循环">For 循环</a></li>
 <li><a href="#break-and-continue" id="toc-break-and-continue">break and continue</a></li>
 <li><a href="#nested-loops-嵌套循环" id="toc-nested-loops-嵌套循环">Nested loops 嵌套循环</a></li>
+<li><a href="#list-列表-1" id="toc-list-列表-1">List 列表</a></li>
+<li><a href="#tuples-元组" id="toc-tuples-元组">Tuples 元组</a></li>
+<li><a href="#dictionaries-字典" id="toc-dictionaries-字典">Dictionaries 字典</a></li>
+<li><a href="#dictionary-comprehensions-字典推导式" id="toc-dictionary-comprehensions-字典推导式">Dictionary comprehensions 字典推导式</a></li>
+<li><a href="#choosing-the-right-structure-选择合适的数据结构" id="toc-choosing-the-right-structure-选择合适的数据结构">Choosing the right structure 选择合适的数据结构</a></li>
+</ul></li>
+<li><a href="#file-input-and-output-文件输入输出" id="toc-file-input-and-output-文件输入输出">File Input and Output 文件输入输出</a>
+<ul>
+<li><a href="#why-files-为什么需要文件" id="toc-why-files-为什么需要文件">Why Files 为什么需要文件</a></li>
+<li><a href="#txt-and-csv-文本与csv文件" id="toc-txt-and-csv-文本与csv文件">TXT and CSV 文本与CSV文件</a></li>
+<li><a href="#the-3-step-pattern-三步模式" id="toc-the-3-step-pattern-三步模式">The 3-Step Pattern 三步模式</a></li>
+<li><a href="#the-with-statement-with-语句" id="toc-the-with-statement-with-语句">The with Statement with 语句</a></li>
+<li><a href="#file-paths-文件路径" id="toc-file-paths-文件路径">File Paths 文件路径</a></li>
+<li><a href="#filenotfounderror-找不到文件" id="toc-filenotfounderror-找不到文件">FileNotFoundError 找不到文件</a></li>
+<li><a href="#file-modes-文件模式" id="toc-file-modes-文件模式">File Modes 文件模式</a></li>
+<li><a href="#reading-txt-files-读取文本文件" id="toc-reading-txt-files-读取文本文件">Reading TXT Files 读取文本文件</a></li>
+<li><a href="#text-in-numbers-out-文本转数字" id="toc-text-in-numbers-out-文本转数字">Text In, Numbers Out 文本转数字</a></li>
+<li><a href="#real-world-examples-实际例子" id="toc-real-world-examples-实际例子">Real-World Examples 实际例子</a></li>
+<li><a href="#encoding-编码" id="toc-encoding-编码">Encoding 编码</a></li>
+<li><a href="#practice-练习" id="toc-practice-练习">Practice 练习</a></li>
+<li><a href="#writing-txt-files-写入文本文件" id="toc-writing-txt-files-写入文本文件">Writing TXT Files 写入文本文件</a></li>
+<li><a href="#real-world-examples-实际例子-1" id="toc-real-world-examples-实际例子-1">Real-World Examples 实际例子</a></li>
+<li><a href="#writing-summary-写入小结" id="toc-writing-summary-写入小结">Writing Summary 写入小结</a></li>
+<li><a href="#practice-练习-1" id="toc-practice-练习-1">Practice 练习</a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -1692,6 +1716,1803 @@ HELLO</code></pre>
 <ul>
 <li>一共打印 2 × 3 = 6次。内层的 <code>j</code> 在外层每一轮都会重新从 1 开始</li>
 </ul>
+<h3 id="list-列表-1">List 列表</h3>
+<h4 id="特征">特征</h4>
+<ul>
+<li>有序
+<ul>
+<li>每个元素有固定位置</li>
+</ul></li>
+<li>什么类型都可以装
+<ul>
+<li>数字、字符串、布尔值，另一个 list</li>
+</ul></li>
+<li>可修改
+<ul>
+<li>建好之后还能改</li>
+</ul></li>
+<li>长度可变
+<ul>
+<li>可以随时增删</li>
+</ul></li>
+<li>允许重复
+<ul>
+<li>列表里的元素可以重复</li>
+</ul></li>
+</ul>
+<h4 id="read-element-读取元素">Read element 读取元素</h4>
+<h5 id="len-元素个数">len() 元素个数</h5>
+<pre><code>- len([&quot;Apple&quot;, &quot;Banana&quot;, &quot;Milk&quot;, &quot;Bread&quot;])  =4</code></pre>
+<h5 id="indexing-索引从0开始">indexing 索引，从0开始</h5>
+<pre><code>索引:        0        1        2       3
+          &quot;Apple&quot; &quot;Banana&quot;  &quot;Milk&quot;  &quot;Bread&quot;
+负索引:      -4       -3       -2      -1 </code></pre>
+<ul>
+<li>第一个元素是 <code>list[0]</code>，最后一个是 <code>list[len-1]</code> 或 <code>list[-1]</code></li>
+<li>索引也可以放变量：<code>playlist[current + 1]</code></li>
+<li>越界会报 <code>IndexError: list index out of range</code>，比如长度为 4 的列表访问 <code>items[4]</code></li>
+</ul>
+<h5 id="slicing-切片">slicing 切片</h5>
+<ul>
+<li>包含 start，不包含 end，取出的个数是 <code>end - start</code></li>
+</ul>
+<div class="sourceCode" id="cb77"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>items <span class="op">=</span> [<span class="st">&quot;Apple&quot;</span>, <span class="st">&quot;Banana&quot;</span>, <span class="st">&quot;Milk&quot;</span>, <span class="st">&quot;Bread&quot;</span>]</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>items[<span class="dv">1</span>:<span class="dv">3</span>]   <span class="co"># [&#39;Banana&#39;, &#39;Milk&#39;]    取索引 1、2</span></span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a>items[:<span class="dv">2</span>]    <span class="co"># [&#39;Apple&#39;, &#39;Banana&#39;]   省略 start 就从 0 开始</span></span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a>items[<span class="dv">2</span>:]    <span class="co"># [&#39;Milk&#39;, &#39;Bread&#39;]     省略 end 就取到最后</span></span>
+<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>items[<span class="op">-</span><span class="dv">2</span>:]   <span class="co"># 最后两个</span></span>
+<span id="cb77-6"><a href="#cb77-6" aria-hidden="true" tabindex="-1"></a>items[:]     <span class="co"># 整个列表的副本</span></span>
+<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb77-8"><a href="#cb77-8" aria-hidden="true" tabindex="-1"></a>nums <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>]</span>
+<span id="cb77-9"><a href="#cb77-9" aria-hidden="true" tabindex="-1"></a>nums[::<span class="dv">2</span>]    <span class="co"># [0, 2, 4]   步长 2</span></span>
+<span id="cb77-10"><a href="#cb77-10" aria-hidden="true" tabindex="-1"></a>nums[<span class="dv">1</span>::<span class="dv">2</span>]   <span class="co"># [1, 3, 5]</span></span>
+<span id="cb77-11"><a href="#cb77-11" aria-hidden="true" tabindex="-1"></a>nums[::<span class="op">-</span><span class="dv">1</span>]   <span class="co"># [5, 4, 3, 2, 1, 0]   步长 -1 就是反转</span></span></code></pre></div>
+<ul>
+<li>切片返回的是新列表，原列表不变</li>
+<li>切片越界不会报错</li>
+</ul>
+<h5 id="unpacking-解包">unpacking 解包</h5>
+<ul>
+<li>变量的个数必须和元素个数一样多，否则会报 <code>ValueError</code></li>
+</ul>
+<div class="sourceCode" id="cb78"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>lat, lon <span class="op">=</span> [<span class="fl">3.1390</span>, <span class="fl">101.6869</span>]</span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>first, last <span class="op">=</span> <span class="st">&quot;Nur Aisyah&quot;</span>.split()   <span class="co"># split() 把字符串切成列表</span></span></code></pre></div>
+<h5 id="string-字符串-1">string 字符串</h5>
+<ul>
+<li>字符串和list很像</li>
+<li>字符串也能用索引、切片和 <code>len()</code>：<code>"PYTHON"[0]</code> 是 <code>'P'</code>，<code>[-1]</code> 是 <code>'N'</code>，<code>[0:3]</code> 是 <code>'PYT'</code></li>
+<li>实际用途比如取卡号后四位 <code>card_no[-4:]</code></li>
+<li>但字符串不可变，这点和 list 不一样</li>
+</ul>
+<h4 id="modify-the-list">Modify the list</h4>
+<h5 id="modify-an-element-修改某个元素">modify an element 修改某个元素</h5>
+<div class="sourceCode" id="cb79"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>fruits <span class="op">=</span> [<span class="st">&quot;apple&quot;</span>, <span class="st">&quot;banana&quot;</span>, <span class="st">&quot;cherry&quot;</span>]</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>fruits[<span class="dv">1</span>] <span class="op">=</span> <span class="st">&quot;blueberry&quot;</span>    <span class="co">#list 可变</span></span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>word <span class="op">=</span> <span class="st">&quot;cat&quot;</span></span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>word[<span class="dv">0</span>] <span class="op">=</span> <span class="st">&quot;b&quot;</span>              <span class="co">#TypeError：str 不支持修改</span></span></code></pre></div>
+<h5 id="add-an-element-添加元素">add an element 添加元素</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>append(x)</code></td>
+<td>在末尾加一个元素</td>
+</tr>
+<tr>
+<td><code>extend(list)</code></td>
+<td>把另一个列表的元素逐个加进来</td>
+</tr>
+<tr>
+<td><code>insert(i, x)</code></td>
+<td>插到位置 i，后面的元素往后移一位</td>
+</tr>
+<tr>
+<td><code>a + b</code></td>
+<td>拼成一个新列表</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="different-between-apppend-and-extend">Different between apppend and extend</h5>
+<div class="sourceCode" id="cb80"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>cart <span class="op">=</span> [<span class="st">&quot;Apple&quot;</span>, <span class="st">&quot;Milk&quot;</span>]</span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>cart.append([<span class="st">&quot;Tea&quot;</span>, <span class="st">&quot;Juice&quot;</span>])  <span class="co"># [&#39;Apple&#39;, &#39;Milk&#39;, [&#39;Tea&#39;, &#39;Juice&#39;]]  长度 3</span></span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>cart <span class="op">=</span> [<span class="st">&quot;Apple&quot;</span>, <span class="st">&quot;Milk&quot;</span>]</span>
+<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a>cart.extend([<span class="st">&quot;Tea&quot;</span>, <span class="st">&quot;Juice&quot;</span>])  <span class="co"># [&#39;Apple&#39;, &#39;Milk&#39;, &#39;Tea&#39;, &#39;Juice&#39;]    长度 4</span></span></code></pre></div>
+<h5 id="delete-element-删除元素">Delete element 删除元素</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>已知什么</th>
+<th>用什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知道值</td>
+<td><code>remove(value)</code>，只删第一个匹配的</td>
+</tr>
+<tr>
+<td>知道位置，还要拿回这个元素</td>
+<td><code>pop(index)</code>，会返回被删的元素</td>
+</tr>
+<tr>
+<td>删最后一个</td>
+<td><code>pop()</code></td>
+</tr>
+<tr>
+<td>知道位置，不需要拿回元素</td>
+<td><code>del list[i]</code></td>
+</tr>
+<tr>
+<td>删一段</td>
+<td><code>del list[a:b]</code> 或 <code>list[a:b] = []</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb81"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>items <span class="op">=</span> [<span class="st">&quot;Apple&quot;</span>, <span class="st">&quot;Banana&quot;</span>, <span class="st">&quot;Milk&quot;</span>]</span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>last <span class="op">=</span> items.pop()     <span class="co"># last = &quot;Milk&quot;，items = [&#39;Apple&#39;, &#39;Banana&#39;]</span></span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>first <span class="op">=</span> items.pop(<span class="dv">0</span>)   <span class="co"># first = &quot;Apple&quot;，items = [&#39;Banana&#39;]</span></span></code></pre></div>
+<ul>
+<li><code>remove</code> 一个不存在的值会报 <code>ValueError</code>，所以先用 <code>if "Kiwi" in items:</code> 检查</li>
+</ul>
+<h5 id="other-tool">Other tool</h5>
+<ul>
+<li><code>x in list</code>（是否存在）</li>
+<li><code>index(x)</code>（第一次出现的位置）</li>
+<li><code>count(x)</code>（出现次数）</li>
+<li><code>sort()</code> / <code>reverse()</code>（<strong>原地</strong>修改）</li>
+<li><code>sorted(list)</code>（返回<strong>新</strong>列表）</li>
+<li><code>min</code> / <code>max</code> / <code>sum</code></li>
+</ul>
+<h4 id="iterate-the-list-遍历列表">Iterate the list 遍历列表</h4>
+<h5 id="for-vs-while-两种循环">for vs while 两种循环</h5>
+<ul>
+<li>for：最简单，只需要元素时用</li>
+<li>while：自己管理索引，Python 没有 <code>index++</code>，要写 <code>index += 1</code>，忘了写就是死循环</li>
+</ul>
+<div class="sourceCode" id="cb82"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>items <span class="op">=</span> [<span class="st">&quot;Apple&quot;</span>, <span class="st">&quot;Banana&quot;</span>, <span class="st">&quot;Milk&quot;</span>]</span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> items:</span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(item)</span>
+<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-5"><a href="#cb82-5" aria-hidden="true" tabindex="-1"></a>index <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb82-6"><a href="#cb82-6" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> index <span class="op">&lt;</span> <span class="bu">len</span>(items):</span>
+<span id="cb82-7"><a href="#cb82-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(index, items[index])   <span class="co"># 0 Apple / 1 Banana / 2 Milk</span></span>
+<span id="cb82-8"><a href="#cb82-8" aria-hidden="true" tabindex="-1"></a>    index <span class="op">+=</span> <span class="dv">1</span></span></code></pre></div>
+<h5 id="enumerate-同时获取索引和值">enumerate() 同时获取索引和值</h5>
+<ul>
+<li>第二个参数是起始编号，写 1 就从 1 开始</li>
+</ul>
+<div class="sourceCode" id="cb83"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, item <span class="kw">in</span> <span class="bu">enumerate</span>([<span class="st">&quot;Apple&quot;</span>, <span class="st">&quot;Banana&quot;</span>]):</span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i, item)        <span class="co"># 0 Apple / 1 Banana</span></span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n, p <span class="kw">in</span> <span class="bu">enumerate</span>([<span class="st">&quot;Mei&quot;</span>, <span class="st">&quot;Arjun&quot;</span>], <span class="dv">1</span>):</span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;#&quot;</span>, n, p)      <span class="co"># # 1 Mei / # 2 Arjun</span></span></code></pre></div>
+<h5 id="two-uses-of-iteration-遍历的两种用途">Two uses of iteration 遍历的两种用途</h5>
+<ul>
+<li>原地修改：必须按索引循环，才能赋值回去</li>
+<li>生成新列表：建一个空列表，每轮 append，原列表不变</li>
+</ul>
+<div class="sourceCode" id="cb84"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]</span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(prices)):</span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>    prices[i] <span class="op">=</span> prices[i] <span class="op">*</span> <span class="dv">2</span>     <span class="co"># [20, 40, 60]</span></span>
+<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a>discounted <span class="op">=</span> []</span>
+<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> prices:</span>
+<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a>    discounted.append(p <span class="op">*</span> <span class="fl">0.9</span>)</span></code></pre></div>
+<ul>
+<li><code>for p in prices: p = p * 2</code> 不会改原列表，p 只是临时变量</li>
+</ul>
+<h4 id="list-comprehension-列表推导式">List comprehension 列表推导式</h4>
+<ul>
+<li>生成新列表的一行写法：<code>[表达式 for 元素 in 集合 if 条件]</code></li>
+<li>先判断 if，通过了才算前面的表达式</li>
+<li>写得难读就改回普通循环</li>
+</ul>
+<div class="sourceCode" id="cb85"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> [x <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>)]                    <span class="co"># [0, 1, 4, 9, 16]</span></span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>evens <span class="op">=</span> [n <span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>] <span class="cf">if</span> n <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>]   <span class="co"># [2, 4, 6]</span></span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a>caps <span class="op">=</span> [n.upper() <span class="cf">for</span> n <span class="kw">in</span> [<span class="st">&quot;ali&quot;</span>, <span class="st">&quot;mei&quot;</span>]]              <span class="co"># [&#39;ALI&#39;, &#39;MEI&#39;]</span></span>
+<span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> [<span class="bu">round</span>(c <span class="op">*</span> <span class="dv">9</span> <span class="op">/</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">32</span>) <span class="cf">for</span> c <span class="kw">in</span> [<span class="dv">31</span>, <span class="dv">33</span>]]           <span class="co"># [88, 91]</span></span></code></pre></div>
+<h5 id="removing-while-looping-一边遍历一边删除">Removing while looping 一边遍历一边删除</h5>
+<ul>
+<li>删掉一个元素后，后面的往前移一位，下一轮会跳过一个</li>
+<li>正确做法是用推导式生成新列表</li>
+</ul>
+<div class="sourceCode" id="cb86"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>cart <span class="op">=</span> [<span class="st">&quot;Milk&quot;</span>, <span class="st">&quot;Milk&quot;</span>, <span class="st">&quot;Egg&quot;</span>]</span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> cart:</span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> x <span class="op">==</span> <span class="st">&quot;Milk&quot;</span>:</span>
+<span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a>        cart.remove(x)</span>
+<span id="cb86-5"><a href="#cb86-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cart)   <span class="co"># [&#39;Milk&#39;, &#39;Egg&#39;]  漏删了一个</span></span>
+<span id="cb86-6"><a href="#cb86-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb86-7"><a href="#cb86-7" aria-hidden="true" tabindex="-1"></a>cart <span class="op">=</span> [x <span class="cf">for</span> x <span class="kw">in</span> cart <span class="cf">if</span> x <span class="op">!=</span> <span class="st">&quot;Milk&quot;</span>]   <span class="co"># [&#39;Egg&#39;]</span></span></code></pre></div>
+<h4 id="alias-and-copy-别名与复制">Alias and copy 别名与复制</h4>
+<h5 id="alias-别名">Alias 别名</h5>
+<ul>
+<li><code>b = a</code> 不是复制，两个名字指向同一个列表，改一个另一个也变</li>
+</ul>
+<div class="sourceCode" id="cb87"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>shopping_list <span class="op">=</span> [<span class="st">&quot;Apple&quot;</span>, <span class="st">&quot;Banana&quot;</span>, <span class="st">&quot;Milk&quot;</span>]</span>
+<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> shopping_list</span>
+<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>my_list.append(<span class="st">&quot;Egg&quot;</span>)</span>
+<span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(shopping_list)              <span class="co"># [&#39;Apple&#39;, &#39;Banana&#39;, &#39;Milk&#39;, &#39;Egg&#39;]</span></span>
+<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(shopping_list <span class="kw">is</span> my_list)   <span class="co"># True</span></span></code></pre></div>
+<h5 id="copy-复制">Copy 复制</h5>
+<ul>
+<li>三种写法：<code>a[:]</code>、<code>a.copy()</code>、<code>list(a)</code></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>运算符</th>
+<th>判断什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>内容是否相同</td>
+</tr>
+<tr>
+<td><code>is</code></td>
+<td>是否同一个对象</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb88"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>original <span class="op">=</span> [<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>]</span>
+<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> original.copy()</span>
+<span id="cb88-3"><a href="#cb88-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(original <span class="op">==</span> c, original <span class="kw">is</span> c)   <span class="co"># True False</span></span></code></pre></div>
+<ul>
+<li>浅复制：<code>[:]</code> 和 <code>copy()</code> 只复制外层，2D list 的内层还是共享的</li>
+<li>要完全独立用 <code>[row[:] for row in a]</code> 或 <code>copy.deepcopy(a)</code></li>
+</ul>
+<div class="sourceCode" id="cb89"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">3</span>, <span class="dv">4</span>]]</span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> a.copy()</span>
+<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a>b[<span class="dv">0</span>][<span class="dv">0</span>] <span class="op">=</span> <span class="dv">99</span></span>
+<span id="cb89-4"><a href="#cb89-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)   <span class="co"># [[99, 2], [3, 4]]  a 也变了</span></span></code></pre></div>
+<h4 id="2d-list-二维列表">2D list 二维列表</h4>
+<h5 id="access-访问">Access 访问</h5>
+<ul>
+<li>列表里套列表，<code>list[行][列]</code>，先行后列</li>
+</ul>
+<div class="sourceCode" id="cb90"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>matrix <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>          [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>],</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>          [<span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>]]</span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(matrix[<span class="dv">0</span>][<span class="dv">1</span>])   <span class="co"># 2</span></span>
+<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(matrix[<span class="dv">2</span>][<span class="dv">0</span>])   <span class="co"># 7</span></span>
+<span id="cb90-6"><a href="#cb90-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(matrix[<span class="dv">1</span>])      <span class="co"># [4, 5, 6]</span></span></code></pre></div>
+<h5 id="nested-loop-嵌套循环遍历">Nested loop 嵌套循环遍历</h5>
+<ul>
+<li>外层拿一整行，内层遍历这一行的每个元素</li>
+<li><code>end=" "</code> 不换行，空的 <code>print()</code> 换行</li>
+</ul>
+<div class="sourceCode" id="cb91"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row <span class="kw">in</span> matrix:</span>
+<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> item <span class="kw">in</span> row:</span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(item, end<span class="op">=</span><span class="st">&quot; &quot;</span>)</span>
+<span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span>
+<span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 2 3</span></span>
+<span id="cb91-6"><a href="#cb91-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 4 5 6</span></span>
+<span id="cb91-7"><a href="#cb91-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 7 8 9</span></span></code></pre></div>
+<h5 id="operations-操作">Operations 操作</h5>
+<ul>
+<li>一维的操作都能用，每个元素是一行</li>
+</ul>
+<div class="sourceCode" id="cb92"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> [[<span class="st">&quot;Ali&quot;</span>, <span class="dv">72</span>], [<span class="st">&quot;Mei&quot;</span>, <span class="dv">85</span>]]</span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>table.append([<span class="st">&quot;Raj&quot;</span>, <span class="dv">64</span>])          <span class="co"># 加一行</span></span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>table[<span class="dv">0</span>][<span class="dv">1</span>] <span class="op">=</span> <span class="dv">75</span>                   <span class="co"># 改一个格子</span></span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>marks <span class="op">=</span> [row[<span class="dv">1</span>] <span class="cf">for</span> row <span class="kw">in</span> table]  <span class="co"># 取一整列 [75, 85, 64]</span></span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(marks) <span class="op">/</span> <span class="bu">len</span>(marks))     <span class="co"># 74.66666666666667</span></span></code></pre></div>
+<ul>
+<li>不要用 <code>*</code> 创建 2D list，三行会是同一个列表</li>
+</ul>
+<div class="sourceCode" id="cb93"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> [[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">3</span>] <span class="op">*</span> <span class="dv">3</span></span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a>g[<span class="dv">0</span>][<span class="dv">0</span>] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(g)   <span class="co"># [[1, 0, 0], [1, 0, 0], [1, 0, 0]]</span></span>
+<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb93-5"><a href="#cb93-5" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> [[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">3</span> <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>)]   <span class="co"># 正确写法</span></span></code></pre></div>
+<h5 id="ragged-list-不规则列表">Ragged list 不规则列表</h5>
+<ul>
+<li>每行长度不同，访问前先检查 <code>len(row)</code></li>
+</ul>
+<div class="sourceCode" id="cb94"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">4</span>, <span class="dv">5</span>], [<span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>]]</span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(r[<span class="dv">1</span>][<span class="dv">1</span>], r[<span class="dv">2</span>][<span class="dv">1</span>])   <span class="co"># 5 7</span></span>
+<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(r[<span class="dv">1</span>][<span class="dv">2</span>])            <span class="co"># IndexError</span></span></code></pre></div>
+<h3 id="tuples-元组">Tuples 元组</h3>
+<h4 id="why-tuples-为什么用元组">Why tuples 为什么用元组</h4>
+<ul>
+<li>有些数据不该被意外修改：生日、IC 号、GPS 坐标</li>
+<li>list 可被改，误改不报错；tuple 不可变（immutable），改就报错</li>
+</ul>
+<div class="sourceCode" id="cb95"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>birthday <span class="op">=</span> [<span class="dv">2005</span>, <span class="dv">8</span>, <span class="dv">31</span>]</span>
+<span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a>birthday[<span class="dv">1</span>] <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb95-3"><a href="#cb95-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(birthday)   <span class="co"># [2005, 12, 31]  不报错，数据悄悄变了</span></span>
+<span id="cb95-4"><a href="#cb95-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb95-5"><a href="#cb95-5" aria-hidden="true" tabindex="-1"></a>birthday <span class="op">=</span> (<span class="dv">2005</span>, <span class="dv">8</span>, <span class="dv">31</span>)</span>
+<span id="cb95-6"><a href="#cb95-6" aria-hidden="true" tabindex="-1"></a>birthday[<span class="dv">1</span>] <span class="op">=</span> <span class="dv">12</span>  <span class="co"># TypeError: &#39;tuple&#39; object does not support item assignment</span></span></code></pre></div>
+<h4 id="creating-tuples-创建元组">Creating tuples 创建元组</h4>
+<ul>
+<li>有序（ordered）、不可变的集合，用圆括号</li>
+<li>可混合类型</li>
+<li>单元素必须加逗号，逗号才是 tuple 的关键，括号只是分组</li>
+</ul>
+<div class="sourceCode" id="cb96"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>point  <span class="op">=</span> (<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a>person <span class="op">=</span> (<span class="st">&quot;Aina&quot;</span>, <span class="dv">20</span>, <span class="va">True</span>)   <span class="co"># 混合类型 OK</span></span>
+<span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a>empty  <span class="op">=</span> ()</span>
+<span id="cb96-4"><a href="#cb96-4" aria-hidden="true" tabindex="-1"></a>single <span class="op">=</span> (<span class="dv">5</span>,)</span>
+<span id="cb96-5"><a href="#cb96-5" aria-hidden="true" tabindex="-1"></a>just_5 <span class="op">=</span> (<span class="dv">5</span>)</span>
+<span id="cb96-6"><a href="#cb96-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(single))  <span class="co"># &lt;class &#39;tuple&#39;&gt;</span></span>
+<span id="cb96-7"><a href="#cb96-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(just_5))  <span class="co"># &lt;class &#39;int&#39;&gt;</span></span></code></pre></div>
+<ul>
+<li>典型用途：坐标 (x, y) / (lat, lon)、颜色 (R, G, B)、日期 (year, month, day)、固定设置（如屏幕尺寸）、数据库记录</li>
+</ul>
+<h4 id="working-with-tuples-元组操作">Working with tuples 元组操作</h4>
+<ul>
+<li>不修改的 list 操作基本都能用</li>
+</ul>
+<div class="sourceCode" id="cb97"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> (<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>)</span>
+<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t[<span class="dv">0</span>])     <span class="co"># 10</span></span>
+<span id="cb97-3"><a href="#cb97-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t[<span class="op">-</span><span class="dv">1</span>])    <span class="co"># 40</span></span>
+<span id="cb97-4"><a href="#cb97-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t[<span class="dv">1</span>:<span class="dv">3</span>])   <span class="co"># (20, 30)   切片结果仍是 tuple</span></span>
+<span id="cb97-5"><a href="#cb97-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb97-6"><a href="#cb97-6" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> (<span class="dv">1</span>, <span class="dv">2</span>) <span class="op">+</span> (<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb97-7"><a href="#cb97-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)        <span class="co"># (1, 2, 3, 4)  拼接生成新 tuple</span></span>
+<span id="cb97-8"><a href="#cb97-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(a))   <span class="co"># 4</span></span></code></pre></div>
+<ul>
+<li>也可用：<code>len(t)</code>、<code>x in t</code>、<code>t.count(x)</code>、<code>t.index(x)</code>、<code>for item in t</code></li>
+</ul>
+<h4 id="unpacking-解包-1">Unpacking 解包</h4>
+<ul>
+<li>一次把元素赋给多个变量，变量个数必须与元素个数相等，否则 ValueError</li>
+<li>交换变量：<code>a, b = b, a</code></li>
+</ul>
+<div class="sourceCode" id="cb98"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>a, b, c <span class="op">=</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)      <span class="co"># 1</span></span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(b, c)   <span class="co"># 2 3</span></span></code></pre></div>
+<h4 id="changing-a-tuple-修改元组">Changing a tuple 修改元组</h4>
+<ul>
+<li>任何修改都报错，注意错误类型不同</li>
+</ul>
+<div class="sourceCode" id="cb99"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>t[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">99</span>     <span class="co"># TypeError: does not support item assignment</span></span>
+<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a>t.append(<span class="dv">5</span>)   <span class="co"># AttributeError: no attribute &#39;append&#39;</span></span>
+<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> t[<span class="dv">0</span>]      <span class="co"># TypeError: doesn&#39;t support item deletion</span></span></code></pre></div>
+<ul>
+<li>“修改” = 建一个新 tuple：用 <code>+</code> 拼接，或转 list 改完再转回</li>
+</ul>
+<div class="sourceCode" id="cb100"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>colours <span class="op">=</span> (<span class="st">&quot;red&quot;</span>, <span class="st">&quot;green&quot;</span>)</span>
+<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>colours <span class="op">=</span> colours <span class="op">+</span> (<span class="st">&quot;blue&quot;</span>,)   <span class="co"># 新 tuple</span></span>
+<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(colours)   <span class="co"># (&#39;red&#39;, &#39;green&#39;, &#39;blue&#39;)</span></span>
+<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb100-5"><a href="#cb100-5" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> <span class="bu">list</span>(colours)     <span class="co"># tuple -&gt; list</span></span>
+<span id="cb100-6"><a href="#cb100-6" aria-hidden="true" tabindex="-1"></a>temp[<span class="dv">0</span>] <span class="op">=</span> <span class="st">&quot;pink&quot;</span></span>
+<span id="cb100-7"><a href="#cb100-7" aria-hidden="true" tabindex="-1"></a>colours <span class="op">=</span> <span class="bu">tuple</span>(temp)    <span class="co"># list -&gt; tuple</span></span>
+<span id="cb100-8"><a href="#cb100-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(colours)   <span class="co"># (&#39;pink&#39;, &#39;green&#39;, &#39;blue&#39;)</span></span></code></pre></div>
+<h4 id="real-world-uses-实际应用">Real world uses 实际应用</h4>
+<ul>
+<li>GPS 位置、RGB 颜色：固定长度、不该改</li>
+<li><code>:02X</code> = 大写十六进制、至少 2 位、不足补 0</li>
+</ul>
+<div class="sourceCode" id="cb101"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>klcc <span class="op">=</span> (<span class="fl">3.1579</span>, <span class="fl">101.7116</span>)</span>
+<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a>lat, lon <span class="op">=</span> klcc</span>
+<span id="cb101-3"><a href="#cb101-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Lat:&quot;</span>, lat, <span class="st">&quot; Lon:&quot;</span>, lon)   <span class="co"># Lat: 3.1579  Lon: 101.7116</span></span>
+<span id="cb101-4"><a href="#cb101-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb101-5"><a href="#cb101-5" aria-hidden="true" tabindex="-1"></a>soton_blue <span class="op">=</span> (<span class="dv">0</span>, <span class="dv">92</span>, <span class="dv">132</span>)</span>
+<span id="cb101-6"><a href="#cb101-6" aria-hidden="true" tabindex="-1"></a>r, g, b <span class="op">=</span> soton_blue</span>
+<span id="cb101-7"><a href="#cb101-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Hex: #</span><span class="sc">{</span>r<span class="sc">:02X}{</span>g<span class="sc">:02X}{</span>b<span class="sc">:02X}</span><span class="ss">&quot;</span>)   <span class="co"># Hex: #005C84</span></span></code></pre></div>
+<ul>
+<li><code>sqlite3</code> 返回的每一行都是 tuple：一行字段固定、读取时不该变、解包后每个字段有名字</li>
+</ul>
+<div class="sourceCode" id="cb102"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sqlite3</span>
+<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a>db <span class="op">=</span> sqlite3.<span class="ex">connect</span>(<span class="st">&quot;:memory:&quot;</span>)</span>
+<span id="cb102-3"><a href="#cb102-3" aria-hidden="true" tabindex="-1"></a>db.execute(<span class="st">&quot;CREATE TABLE student (name, mark)&quot;</span>)</span>
+<span id="cb102-4"><a href="#cb102-4" aria-hidden="true" tabindex="-1"></a>db.execute(<span class="st">&quot;INSERT INTO student VALUES (&#39;Ali&#39;, 72)&quot;</span>)</span>
+<span id="cb102-5"><a href="#cb102-5" aria-hidden="true" tabindex="-1"></a>db.execute(<span class="st">&quot;INSERT INTO student VALUES (&#39;Mei&#39;, 85)&quot;</span>)</span>
+<span id="cb102-6"><a href="#cb102-6" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> db.execute(<span class="st">&quot;SELECT * FROM student&quot;</span>).fetchall()</span>
+<span id="cb102-7"><a href="#cb102-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rows)   <span class="co"># [(&#39;Ali&#39;, 72), (&#39;Mei&#39;, 85)]</span></span>
+<span id="cb102-8"><a href="#cb102-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, mark <span class="kw">in</span> rows:</span>
+<span id="cb102-9"><a href="#cb102-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, <span class="st">&quot;scored&quot;</span>, mark)</span>
+<span id="cb102-10"><a href="#cb102-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Ali scored 72</span></span>
+<span id="cb102-11"><a href="#cb102-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Mei scored 85</span></span></code></pre></div>
+<ul>
+<li>函数返回多个值其实返回的是 tuple</li>
+</ul>
+<div class="sourceCode" id="cb103"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>q, r <span class="op">=</span> <span class="bu">divmod</span>(<span class="dv">17</span>, <span class="dv">5</span>)</span>
+<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(q, r)   <span class="co"># 3 2</span></span></code></pre></div>
+<h3 id="dictionaries-字典">Dictionaries 字典</h3>
+<h4 id="why-dictionaries-为什么用字典">Why dictionaries 为什么用字典</h4>
+<ul>
+<li>list 按位置找：<code>phones[1]</code>，要记 index</li>
+<li>dict 按有意义的 key 找：<code>contacts["Mei"]</code>，像手机通讯录</li>
+<li>适合：用户资料、库存、设置、查找表</li>
+</ul>
+<h4 id="key-value-pairs-键值对">Key-value pairs 键值对</h4>
+<ul>
+<li>一个 <code>key: value</code> = 一个条目</li>
+<li>key 必须唯一，重复的 key 覆盖旧值</li>
+<li>key 必须不可变：str、int、tuple 可以，list 不行（unhashable）</li>
+<li>value 可以是任何东西：可重复、可以是 list、甚至是另一个 dict</li>
+</ul>
+<div class="sourceCode" id="cb104"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>student <span class="op">=</span> {<span class="st">&quot;name&quot;</span>: <span class="st">&quot;Aina&quot;</span>, <span class="st">&quot;age&quot;</span>: <span class="dv">20</span>,</span>
+<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a>           <span class="st">&quot;course&quot;</span>: <span class="st">&quot;Computer Science&quot;</span>}</span>
+<span id="cb104-3"><a href="#cb104-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(student[<span class="st">&quot;name&quot;</span>])     <span class="co"># Aina</span></span>
+<span id="cb104-4"><a href="#cb104-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(student[<span class="st">&quot;course&quot;</span>])   <span class="co"># Computer Science</span></span>
+<span id="cb104-5"><a href="#cb104-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(student))        <span class="co"># 3</span></span></code></pre></div>
+<h4 id="working-with-dictionaries-字典操作">Working with dictionaries 字典操作</h4>
+<div class="sourceCode" id="cb105"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a>stock <span class="op">=</span> {<span class="st">&quot;apple&quot;</span>: <span class="dv">10</span>, <span class="st">&quot;banana&quot;</span>: <span class="dv">5</span>}</span>
+<span id="cb105-2"><a href="#cb105-2" aria-hidden="true" tabindex="-1"></a>stock[<span class="st">&quot;mango&quot;</span>] <span class="op">=</span> <span class="dv">8</span>       <span class="co"># 新增</span></span>
+<span id="cb105-3"><a href="#cb105-3" aria-hidden="true" tabindex="-1"></a>stock[<span class="st">&quot;apple&quot;</span>] <span class="op">=</span> <span class="dv">12</span>      <span class="co"># 更新</span></span>
+<span id="cb105-4"><a href="#cb105-4" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> stock[<span class="st">&quot;banana&quot;</span>]      <span class="co"># 删除</span></span>
+<span id="cb105-5"><a href="#cb105-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stock)                  <span class="co"># {&#39;apple&#39;: 12, &#39;mango&#39;: 8}</span></span>
+<span id="cb105-6"><a href="#cb105-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;apple&quot;</span> <span class="kw">in</span> stock)       <span class="co"># True</span></span>
+<span id="cb105-7"><a href="#cb105-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stock.get(<span class="st">&quot;kiwi&quot;</span>, <span class="dv">0</span>))   <span class="co"># 0</span></span>
+<span id="cb105-8"><a href="#cb105-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> fruit, qty <span class="kw">in</span> stock.items():</span>
+<span id="cb105-9"><a href="#cb105-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(fruit, qty)</span>
+<span id="cb105-10"><a href="#cb105-10" aria-hidden="true" tabindex="-1"></a><span class="co"># apple 12</span></span>
+<span id="cb105-11"><a href="#cb105-11" aria-hidden="true" tabindex="-1"></a><span class="co"># mango 8</span></span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d[k] = v</code></td>
+<td>新增或更新</td>
+</tr>
+<tr>
+<td><code>del d[k]</code></td>
+<td>删除一对</td>
+</tr>
+<tr>
+<td><code>k in d</code></td>
+<td>key 是否存在</td>
+</tr>
+<tr>
+<td><code>d.get(k, 0)</code></td>
+<td>取值，不存在返回 0</td>
+</tr>
+<tr>
+<td><code>d.keys()</code></td>
+<td>所有 key</td>
+</tr>
+<tr>
+<td><code>d.values()</code></td>
+<td>所有 value</td>
+</tr>
+<tr>
+<td><code>d.items()</code></td>
+<td>(key, value) 对</td>
+</tr>
+<tr>
+<td><code>len(d)</code></td>
+<td>键值对数量</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>stock["kiwi"]</code> → KeyError，安全取值用 <code>.get()</code>；<code>.get()</code> 不写默认值时返回 None</li>
+<li><code>in</code> 检查的是 key 不是 value</li>
+</ul>
+<h4 id="supermarket-checkout-超市收银">Supermarket checkout 超市收银</h4>
+<ul>
+<li>key 是条码，value 是 (名称, 价格) tuple，查找 + 解包</li>
+<li><code>:10</code> 占 10 字符宽，<code>:6.2f</code> 总宽 6、2 位小数</li>
+</ul>
+<div class="sourceCode" id="cb106"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>products <span class="op">=</span> {                 <span class="co"># barcode -&gt; (name, price)</span></span>
+<span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;955001&quot;</span>: (<span class="st">&quot;Bread&quot;</span>, <span class="fl">4.20</span>),</span>
+<span id="cb106-3"><a href="#cb106-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;955002&quot;</span>: (<span class="st">&quot;Milk 1L&quot;</span>, <span class="fl">7.50</span>),</span>
+<span id="cb106-4"><a href="#cb106-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;955003&quot;</span>: (<span class="st">&quot;Eggs x10&quot;</span>, <span class="fl">6.90</span>),</span>
+<span id="cb106-5"><a href="#cb106-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb106-6"><a href="#cb106-6" aria-hidden="true" tabindex="-1"></a>basket <span class="op">=</span> [<span class="st">&quot;955002&quot;</span>, <span class="st">&quot;955001&quot;</span>, <span class="st">&quot;955002&quot;</span>]</span>
+<span id="cb106-7"><a href="#cb106-7" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb106-8"><a href="#cb106-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> code <span class="kw">in</span> basket:</span>
+<span id="cb106-9"><a href="#cb106-9" aria-hidden="true" tabindex="-1"></a>    name, price <span class="op">=</span> products[code]</span>
+<span id="cb106-10"><a href="#cb106-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">:10}</span><span class="ss"> RM</span><span class="sc">{</span>price<span class="sc">:6.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb106-11"><a href="#cb106-11" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> price</span>
+<span id="cb106-12"><a href="#cb106-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;TOTAL&#39;</span><span class="sc">:10}</span><span class="ss"> RM</span><span class="sc">{</span>total<span class="sc">:6.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb106-13"><a href="#cb106-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Milk 1L    RM  7.50</span></span>
+<span id="cb106-14"><a href="#cb106-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Bread      RM  4.20</span></span>
+<span id="cb106-15"><a href="#cb106-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Milk 1L    RM  7.50</span></span>
+<span id="cb106-16"><a href="#cb106-16" aria-hidden="true" tabindex="-1"></a><span class="co"># TOTAL      RM 19.20</span></span></code></pre></div>
+<ul>
+<li>同一思路：图书馆 ISBN → 书，大学学号 → 资料，网店 SKU → 库存</li>
+</ul>
+<h4 id="json-from-web-apis-网络-api-的-json-数据">JSON from web APIs 网络 API 的 JSON 数据</h4>
+<ul>
+<li><code>json.loads()</code> 把 JSON 转成 dict 和 list</li>
+<li>逐层取：遇 dict 用 <code>["key"]</code>，遇 list 用 <code>[index]</code></li>
+</ul>
+<div class="sourceCode" id="cb107"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>weather <span class="op">=</span> {</span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;name&quot;</span>: <span class="st">&quot;Kuala Lumpur&quot;</span>,</span>
+<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;main&quot;</span>: {<span class="st">&quot;temp&quot;</span>: <span class="fl">31.5</span>, <span class="st">&quot;humidity&quot;</span>: <span class="dv">74</span>},</span>
+<span id="cb107-4"><a href="#cb107-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;weather&quot;</span>: [{<span class="st">&quot;description&quot;</span>: <span class="st">&quot;light rain&quot;</span>}],</span>
+<span id="cb107-5"><a href="#cb107-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb107-6"><a href="#cb107-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(weather[<span class="st">&quot;name&quot;</span>])                        <span class="co"># Kuala Lumpur</span></span>
+<span id="cb107-7"><a href="#cb107-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(weather[<span class="st">&quot;main&quot;</span>][<span class="st">&quot;temp&quot;</span>], <span class="st">&quot;C&quot;</span>)           <span class="co"># 31.5 C</span></span>
+<span id="cb107-8"><a href="#cb107-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(weather[<span class="st">&quot;weather&quot;</span>][<span class="dv">0</span>][<span class="st">&quot;description&quot;</span>])   <span class="co"># light rain</span></span></code></pre></div>
+<h4 id="counting-计数">Counting 计数</h4>
+<ul>
+<li>元素当 key，次数当 value；投票、hashtag、词频都是这个模式</li>
+<li><code>max(d, key=d.get)</code> 比较的是 value，返回的是 key</li>
+<li>以后可用 <code>collections.Counter</code> 一行完成</li>
+</ul>
+<div class="sourceCode" id="cb108"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>votes <span class="op">=</span> [<span class="st">&quot;Nasi Lemak&quot;</span>, <span class="st">&quot;Roti Canai&quot;</span>, <span class="st">&quot;Nasi Lemak&quot;</span>,</span>
+<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>         <span class="st">&quot;Satay&quot;</span>, <span class="st">&quot;Nasi Lemak&quot;</span>, <span class="st">&quot;Roti Canai&quot;</span>]</span>
+<span id="cb108-3"><a href="#cb108-3" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> {}</span>
+<span id="cb108-4"><a href="#cb108-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> v <span class="kw">in</span> votes:</span>
+<span id="cb108-5"><a href="#cb108-5" aria-hidden="true" tabindex="-1"></a>    count[v] <span class="op">=</span> count.get(v, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb108-6"><a href="#cb108-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(count)   <span class="co"># {&#39;Nasi Lemak&#39;: 3, &#39;Roti Canai&#39;: 2, &#39;Satay&#39;: 1}</span></span>
+<span id="cb108-7"><a href="#cb108-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Winner:&quot;</span>, <span class="bu">max</span>(count, key<span class="op">=</span>count.get))   <span class="co"># Winner: Nasi Lemak</span></span></code></pre></div>
+<h4 id="dictionary-order-字典顺序">Dictionary order 字典顺序</h4>
+<ul>
+<li>Python 3.7 之前：无序，不保证顺序</li>
+<li>Python 3.7+：按插入顺序保存，删除不影响其余顺序</li>
+</ul>
+<div class="sourceCode" id="cb109"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a>menu <span class="op">=</span> {<span class="st">&quot;latte&quot;</span>: <span class="dv">12</span>, <span class="st">&quot;mocha&quot;</span>: <span class="dv">13</span>}</span>
+<span id="cb109-2"><a href="#cb109-2" aria-hidden="true" tabindex="-1"></a>menu[<span class="st">&quot;teh tarik&quot;</span>] <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb109-3"><a href="#cb109-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(menu)   <span class="co"># {&#39;latte&#39;: 12, &#39;mocha&#39;: 13, &#39;teh tarik&#39;: 4}</span></span>
+<span id="cb109-4"><a href="#cb109-4" aria-hidden="true" tabindex="-1"></a><span class="kw">del</span> menu[<span class="st">&quot;latte&quot;</span>]</span>
+<span id="cb109-5"><a href="#cb109-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(menu)   <span class="co"># {&#39;mocha&#39;: 13, &#39;teh tarik&#39;: 4}</span></span></code></pre></div>
+<h3 id="dictionary-comprehensions-字典推导式">Dictionary comprehensions 字典推导式</h3>
+<h4 id="syntax-语法">Syntax 语法</h4>
+<ul>
+<li><code>{key_expr: value_expr for item in collection if condition}</code></li>
+<li>if 部分可选</li>
+</ul>
+<div class="sourceCode" id="cb110"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> {}</span>
+<span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>):</span>
+<span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a>    squares[x] <span class="op">=</span> x <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb110-4"><a href="#cb110-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(squares)   <span class="co"># {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</span></span>
+<span id="cb110-5"><a href="#cb110-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-6"><a href="#cb110-6" aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> {x: x <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>)}</span>
+<span id="cb110-7"><a href="#cb110-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(squares)   <span class="co"># {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</span></span></code></pre></div>
+<h4 id="with-a-condition-带条件">With a condition 带条件</h4>
+<ul>
+<li>末尾加 if 只保留想要的 pair</li>
+<li>遍历已有 dict 要用 <code>.items()</code></li>
+<li>推导式写短；难读就改用普通循环</li>
+</ul>
+<div class="sourceCode" id="cb111"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a>ev <span class="op">=</span> {x: x <span class="op">*</span> x <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">9</span>) <span class="cf">if</span> x <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>}</span>
+<span id="cb111-2"><a href="#cb111-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ev)       <span class="co"># {2: 4, 4: 16, 6: 36, 8: 64}</span></span>
+<span id="cb111-3"><a href="#cb111-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb111-4"><a href="#cb111-4" aria-hidden="true" tabindex="-1"></a>marks <span class="op">=</span> {<span class="st">&quot;Ali&quot;</span>: <span class="dv">72</span>, <span class="st">&quot;Mei&quot;</span>: <span class="dv">38</span>, <span class="st">&quot;Raj&quot;</span>: <span class="dv">85</span>}</span>
+<span id="cb111-5"><a href="#cb111-5" aria-hidden="true" tabindex="-1"></a>passed <span class="op">=</span> {n: m <span class="cf">for</span> n, m <span class="kw">in</span> marks.items() <span class="cf">if</span> m <span class="op">&gt;=</span> <span class="dv">40</span>}</span>
+<span id="cb111-6"><a href="#cb111-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(passed)   <span class="co"># {&#39;Ali&#39;: 72, &#39;Raj&#39;: 85}</span></span>
+<span id="cb111-7"><a href="#cb111-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb111-8"><a href="#cb111-8" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> {<span class="st">&quot;pen&quot;</span>: <span class="fl">2.0</span>, <span class="st">&quot;bag&quot;</span>: <span class="fl">50.0</span>}</span>
+<span id="cb111-9"><a href="#cb111-9" aria-hidden="true" tabindex="-1"></a>sale <span class="op">=</span> {k: v <span class="op">*</span> <span class="fl">0.9</span> <span class="cf">for</span> k, v <span class="kw">in</span> price.items()}</span>
+<span id="cb111-10"><a href="#cb111-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sale)     <span class="co"># {&#39;pen&#39;: 1.8, &#39;bag&#39;: 45.0}</span></span></code></pre></div>
+<h4 id="two-lists-to-a-dict-两个列表合成字典">Two lists to a dict 两个列表合成字典</h4>
+<ul>
+<li>同一个 index 对应同一种水果</li>
+<li><code>1.20</code> 打印成 <code>1.2</code>，float 不保留末尾 0</li>
+<li>简写：<code>dict(zip(fruits, prices))</code></li>
+</ul>
+<div class="sourceCode" id="cb112"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>fruits <span class="op">=</span> [<span class="st">&#39;apple&#39;</span>, <span class="st">&#39;banana&#39;</span>, <span class="st">&#39;orange&#39;</span>, <span class="st">&#39;blueberry&#39;</span>]</span>
+<span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> [<span class="fl">1.20</span>, <span class="fl">0.50</span>, <span class="fl">0.80</span>, <span class="fl">2.50</span>]</span>
+<span id="cb112-3"><a href="#cb112-3" aria-hidden="true" tabindex="-1"></a>fruit_price <span class="op">=</span> {fruits[i]: prices[i] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(fruits))}</span>
+<span id="cb112-4"><a href="#cb112-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_price)</span>
+<span id="cb112-5"><a href="#cb112-5" aria-hidden="true" tabindex="-1"></a><span class="co"># {&#39;apple&#39;: 1.2, &#39;banana&#39;: 0.5, &#39;orange&#39;: 0.8, &#39;blueberry&#39;: 2.5}</span></span></code></pre></div>
+<h4 id="trace-tables-追踪表">Trace tables 追踪表</h4>
+<ul>
+<li>每个 i 一行，写完这一行的 pair 再看下一行</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>i</th>
+<th>fruits[i]</th>
+<th>prices[i]</th>
+<th>pair added</th>
+<th>dictionary so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>‘apple’</td>
+<td>1.20</td>
+<td>‘apple’: 1.2</td>
+<td>{‘apple’: 1.2}</td>
+</tr>
+<tr>
+<td>1</td>
+<td>‘banana’</td>
+<td>0.50</td>
+<td>‘banana’: 0.5</td>
+<td>{‘apple’: 1.2, ‘banana’: 0.5}</td>
+</tr>
+<tr>
+<td>2</td>
+<td>‘orange’</td>
+<td>0.80</td>
+<td>‘orange’: 0.8</td>
+<td>{…, ‘orange’: 0.8}</td>
+</tr>
+<tr>
+<td>3</td>
+<td>‘blueberry’</td>
+<td>2.50</td>
+<td>‘blueberry’: 2.5</td>
+<td>{…, ‘blueberry’: 2.5}</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>带条件：True 加入，False 跳过</li>
+<li><code>startswith</code> 区分大小写，<code>'B'</code> 匹配不到这里的任何水果</li>
+</ul>
+<div class="sourceCode" id="cb113"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a>fruit_price <span class="op">=</span> {fruits[i]: prices[i]</span>
+<span id="cb113-2"><a href="#cb113-2" aria-hidden="true" tabindex="-1"></a>               <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(fruits))</span>
+<span id="cb113-3"><a href="#cb113-3" aria-hidden="true" tabindex="-1"></a>               <span class="cf">if</span> fruits[i].startswith(<span class="st">&#39;b&#39;</span>)}</span>
+<span id="cb113-4"><a href="#cb113-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruit_price)   <span class="co"># {&#39;banana&#39;: 0.5, &#39;blueberry&#39;: 2.5}</span></span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>i</th>
+<th>fruits[i]</th>
+<th>prices[i]</th>
+<th>startswith(‘b’)</th>
+<th>action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>‘apple’</td>
+<td>1.20</td>
+<td>False</td>
+<td>skip</td>
+</tr>
+<tr>
+<td>1</td>
+<td>‘banana’</td>
+<td>0.50</td>
+<td>True</td>
+<td>add ‘banana’: 0.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>‘orange’</td>
+<td>0.80</td>
+<td>False</td>
+<td>skip</td>
+</tr>
+<tr>
+<td>3</td>
+<td>‘blueberry’</td>
+<td>2.50</td>
+<td>True</td>
+<td>add ‘blueberry’: 2.5</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="online-shop-example-网店例子">Online shop example 网店例子</h4>
+<ul>
+<li>货币切换：改每个 value；有货筛选：过滤掉部分 pair</li>
+<li>Laptop 库存为 0，不在 in_stock 里</li>
+</ul>
+<div class="sourceCode" id="cb114"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> {<span class="st">&quot;Laptop&quot;</span>: <span class="fl">3299.0</span>, <span class="st">&quot;Mouse&quot;</span>: <span class="fl">59.9</span>, <span class="st">&quot;Headset&quot;</span>: <span class="fl">189.0</span>}</span>
+<span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a>stock <span class="op">=</span> {<span class="st">&quot;Laptop&quot;</span>: <span class="dv">0</span>, <span class="st">&quot;Mouse&quot;</span>: <span class="dv">25</span>, <span class="st">&quot;Headset&quot;</span>: <span class="dv">7</span>}</span>
+<span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> <span class="fl">0.30</span>   <span class="co"># MYR -&gt; SGD 示例汇率</span></span>
+<span id="cb114-4"><a href="#cb114-4" aria-hidden="true" tabindex="-1"></a>sgd <span class="op">=</span> {item: <span class="bu">round</span>(p <span class="op">*</span> rate, <span class="dv">2</span>) <span class="cf">for</span> item, p <span class="kw">in</span> price.items()}</span>
+<span id="cb114-5"><a href="#cb114-5" aria-hidden="true" tabindex="-1"></a>in_stock <span class="op">=</span> {item: p <span class="cf">for</span> item, p <span class="kw">in</span> price.items() <span class="cf">if</span> stock[item] <span class="op">&gt;</span> <span class="dv">0</span>}</span>
+<span id="cb114-6"><a href="#cb114-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sgd)        <span class="co"># {&#39;Laptop&#39;: 989.7, &#39;Mouse&#39;: 17.97, &#39;Headset&#39;: 56.7}</span></span>
+<span id="cb114-7"><a href="#cb114-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(in_stock)   <span class="co"># {&#39;Mouse&#39;: 59.9, &#39;Headset&#39;: 189.0}</span></span></code></pre></div>
+<h3 id="choosing-the-right-structure-选择合适的数据结构">Choosing the right structure 选择合适的数据结构</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>List</th>
+<th>Tuple</th>
+<th>Dictionary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>括号</td>
+<td><code>[]</code></td>
+<td><code>()</code></td>
+<td><code>{key: value}</code></td>
+</tr>
+<tr>
+<td>可变性</td>
+<td>可变</td>
+<td>不可变</td>
+<td>可变</td>
+</tr>
+<tr>
+<td>顺序</td>
+<td>有序</td>
+<td>有序</td>
+<td>有序（3.7+）</td>
+</tr>
+<tr>
+<td>重复</td>
+<td>允许</td>
+<td>允许</td>
+<td>key 唯一，value 可重复</td>
+</tr>
+<tr>
+<td>访问</td>
+<td>位置 <code>my_list[0]</code></td>
+<td>位置 <code>my_tuple[0]</code></td>
+<td>key <code>my_dict["name"]</code></td>
+</tr>
+<tr>
+<td>适合</td>
+<td>会变的集合</td>
+<td>固定数据</td>
+<td>按标签查找</td>
+</tr>
+<tr>
+<td>例子</td>
+<td>购物车、歌单</td>
+<td>GPS、RGB、数据库行</td>
+<td>通讯录、JSON、库存</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>判断三问：会变吗？是固定的吗？按标签查吗？</li>
+<li>可重新排序的歌单 → list；一周 7 天 → tuple；按学号找学生 → dict</li>
+<li>像素 RGB → tuple；购物车 → list；国家 → 首都 → dict</li>
+</ul>
+<h2 id="file-input-and-output-文件输入输出">File Input and Output 文件输入输出</h2>
+<h3 id="why-files-为什么需要文件">Why Files 为什么需要文件</h3>
+<ul>
+<li>变量存在内存（RAM）里，程序结束后就清空</li>
+<li>文件存在磁盘上，可以永久保存，也能给其他程序共享</li>
+<li>File I/O：从 input file 读（read）进程序处理，再把结果写（write）进 output file</li>
+</ul>
+<div class="sourceCode" id="cb115"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a>high_score <span class="op">=</span> <span class="dv">0</span>          <span class="co"># 每次运行都从 0 开始</span></span>
+<span id="cb115-2"><a href="#cb115-2" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">350</span></span>
+<span id="cb115-3"><a href="#cb115-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> score <span class="op">&gt;</span> high_score:</span>
+<span id="cb115-4"><a href="#cb115-4" aria-hidden="true" tabindex="-1"></a>    high_score <span class="op">=</span> score</span>
+<span id="cb115-5"><a href="#cb115-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&#39;New high score:&#39;</span>, high_score)</span>
+<span id="cb115-6"><a href="#cb115-6" aria-hidden="true" tabindex="-1"></a><span class="co"># New high score: 350</span></span>
+<span id="cb115-7"><a href="#cb115-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 下次运行 high_score 又是 0，要保存就得写进文件</span></span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Memory RAM</th>
+<th>File on disk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>速度</td>
+<td>快</td>
+<td>慢</td>
+</tr>
+<tr>
+<td>持久性</td>
+<td>程序结束就清空</td>
+<td>永久保存</td>
+</tr>
+<tr>
+<td>共享</td>
+<td>只有本程序能用</td>
+<td>其他程序也能读</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="real-world-uses-实际用途">Real-world uses 实际用途</h4>
+<ul>
+<li><code>requirements.txt</code>：<code>pip install -r</code> 逐行读取</li>
+<li>Web 服务器日志：Apache / Nginx 每访问一次就往 <code>access.log</code> 加一行</li>
+<li>游戏存档、最高分</li>
+<li>配置文件：<code>settings.ini</code>、<code>.env</code></li>
+<li>Excel / Google Sheets 导出 CSV</li>
+<li>公开数据集：data.gov.my、Kaggle</li>
+</ul>
+<h3 id="txt-and-csv-文本与csv文件">TXT and CSV 文本与CSV文件</h3>
+<ul>
+<li>两种都是纯文本，用 Notepad / VS Code 就能打开</li>
+<li>TXT：格式自由，一行一行地读写</li>
+<li>CSV：一行一条记录，逗号分隔列，第一行通常是表头</li>
+</ul>
+<pre><code>name,age,city
+Aina,20,Johor Bahru
+Wei Ming,21,Kuala Lumpur</code></pre>
+<h3 id="the-3-step-pattern-三步模式">The 3-Step Pattern 三步模式</h3>
+<ul>
+<li>Open → Read / Write → Close</li>
+<li>类比借书：借（open）→ 看（read）→ 还（close），不还别人就借不到</li>
+</ul>
+<div class="sourceCode" id="cb117"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a><span class="bu">file</span> <span class="op">=</span> <span class="bu">open</span>(<span class="st">&#39;notes.txt&#39;</span>, <span class="st">&#39;r&#39;</span>)   <span class="co"># 1. 打开</span></span>
+<span id="cb117-2"><a href="#cb117-2" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> <span class="bu">file</span>.read()              <span class="co"># 2. 读/写</span></span>
+<span id="cb117-3"><a href="#cb117-3" aria-hidden="true" tabindex="-1"></a><span class="bu">file</span>.close()                    <span class="co"># 3. 关闭</span></span></code></pre></div>
+<h3 id="the-with-statement-with-语句">The with Statement with 语句</h3>
+<h4 id="syntax-语法-1">Syntax 语法</h4>
+<div class="sourceCode" id="cb118"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;example.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>    content <span class="op">=</span> <span class="bu">file</span>.read()</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>with</code></td>
+<td>缩进块结束时自动关闭文件</td>
+</tr>
+<tr>
+<td><code>'example.txt'</code></td>
+<td>文件名或路径</td>
+</tr>
+<tr>
+<td><code>'r'</code></td>
+<td>模式：<code>'r'</code> 读，<code>'w'</code> 写，<code>'a'</code> 追加</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>指向已打开文件的变量，名字自己取（<code>f</code>、<code>infile</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="why-with-为什么用-with">Why with 为什么用 with</h4>
+<ul>
+<li>手动 <code>close()</code> 容易忘</li>
+<li>不关文件：写入的数据可能留在 buffer 里，没真正写到磁盘</li>
+<li>不关文件：文件一直被占用，Excel 等程序会提示正在使用</li>
+<li>块内出错时 <code>with</code> 也会关闭文件，手动 <code>close()</code> 遇到报错就执行不到</li>
+</ul>
+<div class="sourceCode" id="cb119"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 手动关闭</span></span>
+<span id="cb119-2"><a href="#cb119-2" aria-hidden="true" tabindex="-1"></a><span class="bu">file</span> <span class="op">=</span> <span class="bu">open</span>(<span class="st">&#39;example.txt&#39;</span>, <span class="st">&#39;r&#39;</span>)</span>
+<span id="cb119-3"><a href="#cb119-3" aria-hidden="true" tabindex="-1"></a>content <span class="op">=</span> <span class="bu">file</span>.read()</span>
+<span id="cb119-4"><a href="#cb119-4" aria-hidden="true" tabindex="-1"></a><span class="bu">file</span>.close()        <span class="co"># 必须记得写</span></span>
+<span id="cb119-5"><a href="#cb119-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb119-6"><a href="#cb119-6" aria-hidden="true" tabindex="-1"></a><span class="co"># with 自动关闭</span></span>
+<span id="cb119-7"><a href="#cb119-7" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;example.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb119-8"><a href="#cb119-8" aria-hidden="true" tabindex="-1"></a>    content <span class="op">=</span> <span class="bu">file</span>.read()</span>
+<span id="cb119-9"><a href="#cb119-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 到这里文件已经关闭</span></span></code></pre></div>
+<h4 id="after-the-with-block-with-块之后">After the with Block with 块之后</h4>
+<ul>
+<li>文件已经关闭，但读出来的数据还在变量里</li>
+<li>读写放在块内，使用数据放在块外</li>
+<li>靠缩进判断哪些行属于这个块</li>
+</ul>
+<div class="sourceCode" id="cb120"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;file.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a>    content <span class="op">=</span> <span class="bu">file</span>.read()</span>
+<span id="cb120-3"><a href="#cb120-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-4"><a href="#cb120-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(content)       <span class="co"># OK，content 是字符串</span></span>
+<span id="cb120-5"><a href="#cb120-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Welcome to University of Southampton!</span></span>
+<span id="cb120-6"><a href="#cb120-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Welcome to ECS!</span></span>
+<span id="cb120-7"><a href="#cb120-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">file</span>.read())   <span class="co"># 文件已关闭</span></span>
+<span id="cb120-8"><a href="#cb120-8" aria-hidden="true" tabindex="-1"></a><span class="co"># ValueError: I/O operation on closed file.</span></span></code></pre></div>
+<h3 id="file-paths-文件路径">File Paths 文件路径</h3>
+<h4 id="relative-path-相对路径">Relative Path 相对路径</h4>
+<ul>
+<li>从当前工作目录（脚本运行时所在的文件夹）出发</li>
+<li>类比：“从我房间往前走两个门”，前提是知道你在哪</li>
+<li><code>..</code> 表示上一级文件夹</li>
+<li>用正斜杠 <code>/</code></li>
+</ul>
+<pre><code>parent/
+├── example.txt          (3)
+└── my_project/          &lt;- 当前位置
+    ├── main.py
+    ├── example.txt      (1)
+    └── data/
+        └── example.txt  (2)</code></pre>
+<div class="sourceCode" id="cb122"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a><span class="bu">open</span>(<span class="st">&#39;example.txt&#39;</span>, <span class="st">&#39;r&#39;</span>)        <span class="co"># (1) 同一文件夹</span></span>
+<span id="cb122-2"><a href="#cb122-2" aria-hidden="true" tabindex="-1"></a><span class="bu">open</span>(<span class="st">&#39;data/example.txt&#39;</span>, <span class="st">&#39;r&#39;</span>)   <span class="co"># (2) 子文件夹 data</span></span>
+<span id="cb122-3"><a href="#cb122-3" aria-hidden="true" tabindex="-1"></a><span class="bu">open</span>(<span class="st">&#39;../example.txt&#39;</span>, <span class="st">&#39;r&#39;</span>)     <span class="co"># (3) 上一级文件夹</span></span></code></pre></div>
+<h4 id="absolute-path-绝对路径">Absolute Path 绝对路径</h4>
+<ul>
+<li>从文件系统根目录开始写完整路径</li>
+<li>类比：完整的邮寄地址，在哪都能找到</li>
+</ul>
+<div class="sourceCode" id="cb123"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a><span class="bu">open</span>(<span class="st">&#39;C:/Documents/example.txt&#39;</span>, <span class="st">&#39;r&#39;</span>)       <span class="co"># Windows</span></span>
+<span id="cb123-2"><a href="#cb123-2" aria-hidden="true" tabindex="-1"></a><span class="bu">open</span>(<span class="st">&#39;/home/Documents/example.txt&#39;</span>, <span class="st">&#39;r&#39;</span>)    <span class="co"># Linux / macOS</span></span></code></pre></div>
+<h4 id="windows-backslash-trap-windows-反斜杠陷阱">Windows Backslash Trap Windows 反斜杠陷阱</h4>
+<ul>
+<li><code>'C:\new\data.txt'</code> 里的 <code>\n</code> 会被当成换行符，路径就坏了</li>
+</ul>
+<div class="sourceCode" id="cb124"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a><span class="bu">open</span>(<span class="st">&#39;C:/new/data.txt&#39;</span>)      <span class="co"># 正斜杠</span></span>
+<span id="cb124-2"><a href="#cb124-2" aria-hidden="true" tabindex="-1"></a><span class="bu">open</span>(<span class="vs">r&#39;C:</span><span class="ch">\n</span><span class="vs">ew</span><span class="dv">\d</span><span class="vs">ata</span><span class="dv">.</span><span class="vs">txt&#39;</span>)     <span class="co"># raw string</span></span>
+<span id="cb124-3"><a href="#cb124-3" aria-hidden="true" tabindex="-1"></a><span class="bu">open</span>(<span class="st">&#39;C:</span><span class="ch">\\</span><span class="st">new</span><span class="ch">\\</span><span class="st">data.txt&#39;</span>)    <span class="co"># 双反斜杠</span></span></code></pre></div>
+<h4 id="relative-vs-absolute-相对与绝对对比">Relative vs Absolute 相对与绝对对比</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Relative 相对（推荐）</th>
+<th>Absolute 绝对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可移植性</td>
+<td>高，别人不用改路径</td>
+<td>低，依赖某台电脑的目录结构</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>项目内部、zip、GitHub</td>
+<td>位置固定的文件</td>
+</tr>
+<tr>
+<td>例子</td>
+<td><code>open('data/marks.csv')</code></td>
+<td><code>/var/log/nginx/access.log</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="filenotfounderror-找不到文件">FileNotFoundError 找不到文件</h3>
+<ul>
+<li>最常见的文件错误</li>
+<li>Python 在当前工作目录里找，不一定是 <code>.py</code> 所在的目录</li>
+<li>排查：
+<ul>
+<li>文件名拼写，包括 <code>.txt</code> 后缀</li>
+<li>文件是否在 <code>os.getcwd()</code> 打印的文件夹里</li>
+<li>VS Code 要打开项目文件夹，不要只打开单个 <code>.py</code></li>
+<li>Windows 隐藏扩展名，文件可能实际叫 <code>data.txt.txt</code></li>
+</ul></li>
+</ul>
+<div class="sourceCode" id="cb125"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb125-2"><a href="#cb125-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(os.getcwd())   <span class="co"># 当前工作目录</span></span>
+<span id="cb125-3"><a href="#cb125-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;data.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb125-4"><a href="#cb125-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">file</span>.read())</span>
+<span id="cb125-5"><a href="#cb125-5" aria-hidden="true" tabindex="-1"></a><span class="co"># C:\Users\aina\Desktop</span></span>
+<span id="cb125-6"><a href="#cb125-6" aria-hidden="true" tabindex="-1"></a><span class="co"># FileNotFoundError: [Errno 2] No such file or directory: &#39;data.txt&#39;</span></span></code></pre></div>
+<h3 id="file-modes-文件模式">File Modes 文件模式</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>含义</th>
+<th>文件存在</th>
+<th>文件不存在</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'r'</code></td>
+<td>读（默认）</td>
+<td>打开</td>
+<td><code>FileNotFoundError</code></td>
+</tr>
+<tr>
+<td><code>'w'</code></td>
+<td>写（覆盖）</td>
+<td>清空旧内容</td>
+<td>新建</td>
+</tr>
+<tr>
+<td><code>'a'</code></td>
+<td>追加到末尾</td>
+<td>保留旧内容，加在末尾</td>
+<td>新建</td>
+</tr>
+<tr>
+<td><code>'r+'</code></td>
+<td>读+写，指针在开头</td>
+<td>打开</td>
+<td><code>FileNotFoundError</code></td>
+</tr>
+<tr>
+<td><code>'w+'</code></td>
+<td>写+读，覆盖</td>
+<td>清空旧内容</td>
+<td>新建</td>
+</tr>
+<tr>
+<td><code>'x'</code></td>
+<td>独占创建</td>
+<td><code>FileExistsError</code></td>
+<td>新建</td>
+</tr>
+<tr>
+<td><code>'b'</code></td>
+<td>二进制，如 <code>'rb'</code> 读图片</td>
+<td>与 r/w/a 组合</td>
+<td></td>
+</tr>
+<tr>
+<td><code>'t'</code></td>
+<td>文本（默认）</td>
+<td>与 r/w/a 组合</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>'w'</code> 在 <code>open()</code> 时就清空文件，即使后面什么都没写</li>
+</ul>
+<h4 id="choosing-the-right-mode-选择模式">Choosing the Right Mode 选择模式</h4>
+<ul>
+<li>只读 → <code>'r'</code>：读设置、显示最高分</li>
+<li>新文件，旧的删掉也行 → <code>'w'</code>：每天的报告、导出新列表</li>
+<li>保留旧内容，往末尾加 → <code>'a'</code>：日记、日志</li>
+<li>绝对不能覆盖 → <code>'x'</code>：创建 <code>invoice_1001.txt</code></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>Mode</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显示已保存的最高分</td>
+<td><code>'r'</code></td>
+<td>只读</td>
+</tr>
+<tr>
+<td>往 chat_history.txt 加新消息</td>
+<td><code>'a'</code></td>
+<td>保留旧消息</td>
+</tr>
+<tr>
+<td>导出今日考勤，替换昨天的</td>
+<td><code>'w'</code></td>
+<td>每天一个新文件</td>
+</tr>
+<tr>
+<td>创建 receipt_1001.txt，不能覆盖</td>
+<td><code>'x'</code></td>
+<td>已存在就报错</td>
+</tr>
+<tr>
+<td>每分钟记录一次温度读数</td>
+<td><code>'a'</code></td>
+<td>历史不断增加</td>
+</tr>
+<tr>
+<td>加载违禁词表</td>
+<td><code>'r'</code></td>
+<td>只读</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="reading-txt-files-读取文本文件">Reading TXT Files 读取文本文件</h3>
+<h4 id="file-object-methods-文件对象方法">File Object Methods 文件对象方法</h4>
+<ul>
+<li><code>file</code> 是文件对象，变量名自己取（<code>f</code>、<code>infile</code>、<code>log_file</code>）</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>读</th>
+<th>作用</th>
+<th>写</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read()</code></td>
+<td>读整个文件</td>
+<td><code>write()</code></td>
+<td>写一个字符串</td>
+</tr>
+<tr>
+<td><code>readline()</code></td>
+<td>每次读一行</td>
+<td><code>writelines()</code></td>
+<td>写一个字符串列表</td>
+</tr>
+<tr>
+<td><code>readlines()</code></td>
+<td>所有行读成 list</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="read-读取全部">read() 读取全部</h4>
+<ul>
+<li>一次读完整个文件</li>
+<li>永远返回一个 <code>str</code>，数字也是文本（<code>42</code> 读出来是 <code>"42"</code>）</li>
+<li>行与行之间用 <code>\n</code> 分隔</li>
+<li>适合小文件，或者在全文里搜索：<code>"ECS" in content</code></li>
+</ul>
+<div class="sourceCode" id="cb126"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;file.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb126-2"><a href="#cb126-2" aria-hidden="true" tabindex="-1"></a>    content <span class="op">=</span> <span class="bu">file</span>.read()</span>
+<span id="cb126-3"><a href="#cb126-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(content)</span>
+<span id="cb126-4"><a href="#cb126-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Welcome to University of Southampton!</span></span>
+<span id="cb126-5"><a href="#cb126-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Welcome to ECS!</span></span>
+<span id="cb126-6"><a href="#cb126-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb126-7"><a href="#cb126-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(content))   <span class="co"># &lt;class &#39;str&#39;&gt;</span></span>
+<span id="cb126-8"><a href="#cb126-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">repr</span>(content))   <span class="co"># 显示隐藏字符</span></span>
+<span id="cb126-9"><a href="#cb126-9" aria-hidden="true" tabindex="-1"></a><span class="co"># &#39;Welcome to University of Southampton!\nWelcome to ECS!&#39;</span></span></code></pre></div>
+<h4 id="readline-逐行读取">readline() 逐行读取</h4>
+<ul>
+<li>每调用一次读一行</li>
+<li>读出的行末尾自带 <code>\n</code>，<code>print()</code> 再加一个换行，所以会多出一个空行</li>
+</ul>
+<div class="sourceCode" id="cb127"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb127-1"><a href="#cb127-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;file.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb127-2"><a href="#cb127-2" aria-hidden="true" tabindex="-1"></a>    line1 <span class="op">=</span> <span class="bu">file</span>.readline()</span>
+<span id="cb127-3"><a href="#cb127-3" aria-hidden="true" tabindex="-1"></a>    line2 <span class="op">=</span> <span class="bu">file</span>.readline()</span>
+<span id="cb127-4"><a href="#cb127-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(line1)</span>
+<span id="cb127-5"><a href="#cb127-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(line2)</span>
+<span id="cb127-6"><a href="#cb127-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Welcome to University of Southampton!</span></span>
+<span id="cb127-7"><a href="#cb127-7" aria-hidden="true" tabindex="-1"></a><span class="co">#                      ← 空行</span></span>
+<span id="cb127-8"><a href="#cb127-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Welcome to ECS!</span></span></code></pre></div>
+<h4 id="strip-去除首尾空白">strip() 去除首尾空白</h4>
+<ul>
+<li>去掉首尾的空格、tab、<code>\n</code></li>
+<li>中间的空白保留</li>
+</ul>
+<div class="sourceCode" id="cb128"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;file.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb128-2"><a href="#cb128-2" aria-hidden="true" tabindex="-1"></a>    line1 <span class="op">=</span> <span class="bu">file</span>.readline().strip()</span>
+<span id="cb128-3"><a href="#cb128-3" aria-hidden="true" tabindex="-1"></a>    line2 <span class="op">=</span> <span class="bu">file</span>.readline().strip()</span>
+<span id="cb128-4"><a href="#cb128-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(line1)</span>
+<span id="cb128-5"><a href="#cb128-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(line2)</span>
+<span id="cb128-6"><a href="#cb128-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Welcome to University of Southampton!</span></span>
+<span id="cb128-7"><a href="#cb128-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Welcome to ECS!</span></span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原字符串</th>
+<th>strip() 后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'    hello\n'</code></td>
+<td><code>'hello'</code></td>
+</tr>
+<tr>
+<td><code>'ECS!\n'</code></td>
+<td><code>'ECS!'</code></td>
+</tr>
+<tr>
+<td><code>' a b '</code></td>
+<td><code>'a b'</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="file-pointer-文件指针">File Pointer 文件指针</h4>
+<ul>
+<li>Python 用指针（书签）记录读到哪里，每次 <code>readline()</code> 往后移一行</li>
+<li>读到文件末尾返回空字符串 <code>''</code>，不报错</li>
+<li>最后一行可能没有 <code>\n</code></li>
+<li><code>read()</code> 之后再 <code>readline()</code> 也返回 <code>''</code>，因为指针已经在末尾</li>
+</ul>
+<div class="sourceCode" id="cb129"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;file.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">repr</span>(<span class="bu">file</span>.readline()))   <span class="co"># &#39;Welcome to University of Southampton!\n&#39;</span></span>
+<span id="cb129-3"><a href="#cb129-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">repr</span>(<span class="bu">file</span>.readline()))   <span class="co"># &#39;Welcome to ECS!&#39;</span></span>
+<span id="cb129-4"><a href="#cb129-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">repr</span>(<span class="bu">file</span>.readline()))   <span class="co"># &#39;&#39;  ← 文件结束</span></span></code></pre></div>
+<h4 id="readlines-读取所有行">readlines() 读取所有行</h4>
+<ul>
+<li>返回 list，每个元素是一行</li>
+<li>每行末尾都带 <code>\n</code>，最后一行可能没有</li>
+<li>普通 list，<code>len()</code>、索引、切片、循环都能用</li>
+</ul>
+<div class="sourceCode" id="cb130"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;file.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb130-2"><a href="#cb130-2" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">=</span> <span class="bu">file</span>.readlines()</span>
+<span id="cb130-3"><a href="#cb130-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lines)       <span class="co"># [&#39;Welcome to University of Southampton!\n&#39;, &#39;Welcome to ECS!&#39;]</span></span>
+<span id="cb130-4"><a href="#cb130-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(lines))  <span class="co"># 2</span></span>
+<span id="cb130-5"><a href="#cb130-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(lines[<span class="dv">1</span>])    <span class="co"># Welcome to ECS!</span></span></code></pre></div>
+<h4 id="looping-over-a-file-循环遍历文件">Looping Over a File 循环遍历文件</h4>
+<ul>
+<li><code>for line in file:</code> 是最常用的写法</li>
+<li>每次只读一行进内存，大文件（如 5 GB 日志）也能处理</li>
+<li>代码最短，可读性最好</li>
+<li>要行号就用 <code>enumerate(file, start=1)</code></li>
+</ul>
+<div class="sourceCode" id="cb131"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb131-1"><a href="#cb131-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;file.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb131-2"><a href="#cb131-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb131-3"><a href="#cb131-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(line.strip())</span>
+<span id="cb131-4"><a href="#cb131-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Welcome to University of Southampton!</span></span>
+<span id="cb131-5"><a href="#cb131-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Welcome to ECS!</span></span>
+<span id="cb131-6"><a href="#cb131-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb131-7"><a href="#cb131-7" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;file.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb131-8"><a href="#cb131-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> num, line <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">file</span>, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb131-9"><a href="#cb131-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(num, line.strip())</span>
+<span id="cb131-10"><a href="#cb131-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 Welcome to University of Southampton!</span></span>
+<span id="cb131-11"><a href="#cb131-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2 Welcome to ECS!</span></span></code></pre></div>
+<h4 id="reading-summary-读取方法对比">Reading Summary 读取方法对比</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>read()</code></th>
+<th><code>readline()</code></th>
+<th><code>readlines()</code></th>
+<th><code>for line in file</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读什么</td>
+<td>整个文件变成一个字符串</td>
+<td>一次一行</td>
+<td>所有行变成 list</td>
+<td>每次循环一行</td>
+</tr>
+<tr>
+<td>返回类型</td>
+<td><code>str</code></td>
+<td><code>str</code></td>
+<td><code>list</code> of <code>str</code></td>
+<td>每次一个 <code>str</code></td>
+</tr>
+<tr>
+<td>内存</td>
+<td>整个文件</td>
+<td>一行</td>
+<td>整个文件</td>
+<td>一行</td>
+</tr>
+<tr>
+<td>用途</td>
+<td>整个文件一次读入</td>
+<td>只读开头几行，如表头</td>
+<td>需要所有行，如计数、索引</td>
+<td>逐行处理，文件多大都行</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>不确定用哪个时，用 <code>for line in file:</code> 加 <code>line.strip()</code></li>
+</ul>
+<h3 id="text-in-numbers-out-文本转数字">Text In, Numbers Out 文本转数字</h3>
+<ul>
+<li>从文本文件读出的都是字符串，做数学运算前要先 <code>int()</code> / <code>float()</code></li>
+<li><code>int("78\n")</code> 可以直接用，<code>int()</code> 会忽略首尾空白和换行</li>
+<li><code>int('')</code> 会报 <code>ValueError</code>，空行要先跳过</li>
+</ul>
+<div class="sourceCode" id="cb132"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a><span class="co"># scores.txt: 78 92 65 88，每行一个</span></span>
+<span id="cb132-2"><a href="#cb132-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb132-3"><a href="#cb132-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 不转换</span></span>
+<span id="cb132-4"><a href="#cb132-4" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb132-5"><a href="#cb132-5" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;scores.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb132-6"><a href="#cb132-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb132-7"><a href="#cb132-7" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> line</span>
+<span id="cb132-8"><a href="#cb132-8" aria-hidden="true" tabindex="-1"></a><span class="co"># TypeError: unsupported operand type(s) for +=: &#39;int&#39; and &#39;str&#39;</span></span>
+<span id="cb132-9"><a href="#cb132-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb132-10"><a href="#cb132-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 用 int() 转换</span></span>
+<span id="cb132-11"><a href="#cb132-11" aria-hidden="true" tabindex="-1"></a>total, count <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span></span>
+<span id="cb132-12"><a href="#cb132-12" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;scores.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb132-13"><a href="#cb132-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb132-14"><a href="#cb132-14" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> <span class="bu">int</span>(line)</span>
+<span id="cb132-15"><a href="#cb132-15" aria-hidden="true" tabindex="-1"></a>        count <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb132-16"><a href="#cb132-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&#39;Average:&#39;</span>, total <span class="op">/</span> count)</span>
+<span id="cb132-17"><a href="#cb132-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Average: 80.75</span></span></code></pre></div>
+<h3 id="real-world-examples-实际例子">Real-World Examples 实际例子</h3>
+<h4 id="requirementstxt-读取依赖文件">requirements.txt 读取依赖文件</h4>
+<ul>
+<li>跳过空行和 <code>#</code> 开头的注释</li>
+<li>先 strip 再判断：空行原本是 <code>'\n'</code>，不 strip 的话 <code>== ''</code> 不成立</li>
+<li><code>continue</code> 跳过本次循环，直接进入下一行</li>
+<li>同样的思路：<code>pip install -r</code>、<code>.gitignore</code>、聊天违禁词表</li>
+</ul>
+<div class="sourceCode" id="cb133"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;requirements.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb133-2"><a href="#cb133-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb133-3"><a href="#cb133-3" aria-hidden="true" tabindex="-1"></a>        line <span class="op">=</span> line.strip()</span>
+<span id="cb133-4"><a href="#cb133-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> line <span class="op">==</span> <span class="st">&#39;&#39;</span> <span class="kw">or</span> line.startswith(<span class="st">&#39;#&#39;</span>):</span>
+<span id="cb133-5"><a href="#cb133-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span>          <span class="co"># 跳过空行和注释</span></span>
+<span id="cb133-6"><a href="#cb133-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&#39;Package:&#39;</span>, line)</span>
+<span id="cb133-7"><a href="#cb133-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Package: requests==2.32.3</span></span>
+<span id="cb133-8"><a href="#cb133-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Package: pandas==2.2.2</span></span>
+<span id="cb133-9"><a href="#cb133-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Package: numpy</span></span></code></pre></div>
+<h4 id="web-server-log-服务器日志找-404">Web Server Log 服务器日志找 404</h4>
+<ul>
+<li>每次访问写一行，倒数第二个字段是状态码</li>
+<li><code>split()</code> 按空白切成 list</li>
+<li>状态码要和字符串 <code>'404'</code> 比，不是数字 404</li>
+<li>逐行读，大日志也能处理；管理员用它修坏链接、发现攻击</li>
+</ul>
+<pre><code>10.0.0.8 - - [30/Nov/2026:09:15:07 +0800] &quot;GET /logo.png HTTP/1.1&quot; 404 210</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>下标</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内容</td>
+<td><code>10.0.0.8</code></td>
+<td><code>-</code></td>
+<td><code>-</code></td>
+<td><code>[30/Nov/...</code></td>
+<td><code>+0800]</code></td>
+<td><code>"GET</code></td>
+<td><code>/logo.png</code></td>
+<td><code>HTTP/1.1"</code></td>
+<td><code>404</code></td>
+<td><code>210</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb135"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb135-1"><a href="#cb135-1" aria-hidden="true" tabindex="-1"></a>errors <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb135-2"><a href="#cb135-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;access.log&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb135-3"><a href="#cb135-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb135-4"><a href="#cb135-4" aria-hidden="true" tabindex="-1"></a>        parts <span class="op">=</span> line.split()</span>
+<span id="cb135-5"><a href="#cb135-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> parts[<span class="op">-</span><span class="dv">2</span>] <span class="op">==</span> <span class="st">&#39;404&#39;</span>:</span>
+<span id="cb135-6"><a href="#cb135-6" aria-hidden="true" tabindex="-1"></a>            errors <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb135-7"><a href="#cb135-7" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">&#39;Missing:&#39;</span>, parts[<span class="dv">6</span>])</span>
+<span id="cb135-8"><a href="#cb135-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&#39;Total 404 errors:&#39;</span>, errors)</span>
+<span id="cb135-9"><a href="#cb135-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Missing: /logo.png</span></span>
+<span id="cb135-10"><a href="#cb135-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Missing: /old-page</span></span>
+<span id="cb135-11"><a href="#cb135-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Total 404 errors: 2</span></span></code></pre></div>
+<h3 id="encoding-编码">Encoding 编码</h3>
+<ul>
+<li>文件含有 Zoë、José、中文、emoji 时，部分 Windows 电脑默认编码不是 UTF-8，读取会报错</li>
+<li>修法：加 <code>encoding='utf-8'</code></li>
+<li>习惯：读写要和别人共享的文本时都加上</li>
+</ul>
+<div class="sourceCode" id="cb136"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 不指定编码（部分 Windows）</span></span>
+<span id="cb136-2"><a href="#cb136-2" aria-hidden="true" tabindex="-1"></a><span class="co"># UnicodeDecodeError: &#39;charmap&#39; codec can&#39;t decode byte 0x9d in position 41</span></span>
+<span id="cb136-3"><a href="#cb136-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb136-4"><a href="#cb136-4" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;names.txt&#39;</span>, <span class="st">&#39;r&#39;</span>, encoding<span class="op">=</span><span class="st">&#39;utf-8&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb136-5"><a href="#cb136-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb136-6"><a href="#cb136-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(line.strip())</span>
+<span id="cb136-7"><a href="#cb136-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Zoë Tan</span></span>
+<span id="cb136-8"><a href="#cb136-8" aria-hidden="true" tabindex="-1"></a><span class="co"># José Ramos</span></span>
+<span id="cb136-9"><a href="#cb136-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Nurul Ain</span></span>
+<span id="cb136-10"><a href="#cb136-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Café Mamak</span></span></code></pre></div>
+<h3 id="practice-练习">Practice 练习</h3>
+<h4 id="count-lines-数行数">Count Lines 数行数</h4>
+<ul>
+<li><code>readlines()</code> 返回 list，用 <code>len()</code> 就是行数</li>
+</ul>
+<div class="sourceCode" id="cb137"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb137-1"><a href="#cb137-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;story.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb137-2"><a href="#cb137-2" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">=</span> <span class="bu">file</span>.readlines()</span>
+<span id="cb137-3"><a href="#cb137-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&#39;Lines:&#39;</span>, <span class="bu">len</span>(lines))</span></code></pre></div>
+<h4 id="longest-line-最长的一行">Longest Line 最长的一行</h4>
+<ul>
+<li>先 strip，否则 <code>\n</code> 会被算进长度</li>
+</ul>
+<div class="sourceCode" id="cb138"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb138-1"><a href="#cb138-1" aria-hidden="true" tabindex="-1"></a>longest <span class="op">=</span> <span class="st">&#39;&#39;</span></span>
+<span id="cb138-2"><a href="#cb138-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;story.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb138-3"><a href="#cb138-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb138-4"><a href="#cb138-4" aria-hidden="true" tabindex="-1"></a>        line <span class="op">=</span> line.strip()</span>
+<span id="cb138-5"><a href="#cb138-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(line) <span class="op">&gt;</span> <span class="bu">len</span>(longest):</span>
+<span id="cb138-6"><a href="#cb138-6" aria-hidden="true" tabindex="-1"></a>            longest <span class="op">=</span> line</span>
+<span id="cb138-7"><a href="#cb138-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(longest, <span class="bu">len</span>(longest))</span></code></pre></div>
+<h4 id="temperature-stats-温度统计">Temperature Stats 温度统计</h4>
+<ul>
+<li>每行先用 <code>float()</code> 转换再计算</li>
+<li>末尾有空行：<code>float('\n')</code> 报 <code>ValueError</code>，要先 strip 并跳过空行</li>
+<li>空文件：<code>max([])</code> 报 <code>ValueError</code>，除以 0 报 <code>ZeroDivisionError</code>，计算前要检查 list 是否为空</li>
+</ul>
+<div class="sourceCode" id="cb139"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb139-1"><a href="#cb139-1" aria-hidden="true" tabindex="-1"></a>temps <span class="op">=</span> []</span>
+<span id="cb139-2"><a href="#cb139-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;temps.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb139-3"><a href="#cb139-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb139-4"><a href="#cb139-4" aria-hidden="true" tabindex="-1"></a>        temps.append(<span class="bu">float</span>(line))</span>
+<span id="cb139-5"><a href="#cb139-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&#39;Max:&#39;</span>, <span class="bu">max</span>(temps))</span>
+<span id="cb139-6"><a href="#cb139-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&#39;Min:&#39;</span>, <span class="bu">min</span>(temps))</span>
+<span id="cb139-7"><a href="#cb139-7" aria-hidden="true" tabindex="-1"></a>avg <span class="op">=</span> <span class="bu">sum</span>(temps) <span class="op">/</span> <span class="bu">len</span>(temps)</span>
+<span id="cb139-8"><a href="#cb139-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&#39;Avg:&#39;</span>, avg)</span>
+<span id="cb139-9"><a href="#cb139-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb139-10"><a href="#cb139-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 处理空行和空文件的版本</span></span>
+<span id="cb139-11"><a href="#cb139-11" aria-hidden="true" tabindex="-1"></a>temps <span class="op">=</span> []</span>
+<span id="cb139-12"><a href="#cb139-12" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;temps.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb139-13"><a href="#cb139-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">file</span>:</span>
+<span id="cb139-14"><a href="#cb139-14" aria-hidden="true" tabindex="-1"></a>        line <span class="op">=</span> line.strip()</span>
+<span id="cb139-15"><a href="#cb139-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> line <span class="op">==</span> <span class="st">&#39;&#39;</span>:</span>
+<span id="cb139-16"><a href="#cb139-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb139-17"><a href="#cb139-17" aria-hidden="true" tabindex="-1"></a>        temps.append(<span class="bu">float</span>(line))</span>
+<span id="cb139-18"><a href="#cb139-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> temps:</span>
+<span id="cb139-19"><a href="#cb139-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&#39;Max:&#39;</span>, <span class="bu">max</span>(temps))</span>
+<span id="cb139-20"><a href="#cb139-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&#39;Min:&#39;</span>, <span class="bu">min</span>(temps))</span>
+<span id="cb139-21"><a href="#cb139-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&#39;Avg:&#39;</span>, <span class="bu">sum</span>(temps) <span class="op">/</span> <span class="bu">len</span>(temps))</span></code></pre></div>
+<h3 id="writing-txt-files-写入文本文件">Writing TXT Files 写入文本文件</h3>
+<h4 id="writing-modes-写入模式">Writing Modes 写入模式</h4>
+<ul>
+<li>三种模式的区别在于文件已存在时会发生什么</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>文件已存在</th>
+<th>文件不存在</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'w'</code> 写</td>
+<td>清空旧内容</td>
+<td>新建</td>
+</tr>
+<tr>
+<td><code>'a'</code> 追加</td>
+<td>保留旧内容，加在末尾</td>
+<td>新建</td>
+</tr>
+<tr>
+<td><code>'x'</code> 独占创建</td>
+<td><code>FileExistsError</code></td>
+<td>新建</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="write-写入字符串">write() 写入字符串</h4>
+<ul>
+<li>把一个字符串写入文件</li>
+<li><code>'w'</code> 模式下文件已存在会被覆盖</li>
+<li><code>\n</code> 表示一行结束，下一段文字从新行开始</li>
+<li><code>with</code> 块结束后自动关闭文件</li>
+</ul>
+<div class="sourceCode" id="cb140"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;output.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb140-2"><a href="#cb140-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;Hello, ECS!</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb140-3"><a href="#cb140-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;Writing to files is easy.</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb140-4"><a href="#cb140-4" aria-hidden="true" tabindex="-1"></a><span class="co"># output.txt:</span></span>
+<span id="cb140-5"><a href="#cb140-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Hello, ECS!</span></span>
+<span id="cb140-6"><a href="#cb140-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Writing to files is easy.</span></span></code></pre></div>
+<h4 id="write-pitfalls-write-常见错误">write() Pitfalls write() 常见错误</h4>
+<ul>
+<li>只接受字符串，传 int 会报 <code>TypeError</code>，修法是 <code>str()</code> 或 f-string</li>
+<li>不会自动换行，要自己加 <code>\n</code></li>
+</ul>
+<div class="sourceCode" id="cb141"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb141-1"><a href="#cb141-1" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">95</span></span>
+<span id="cb141-2"><a href="#cb141-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;result.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb141-3"><a href="#cb141-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(score)</span>
+<span id="cb141-4"><a href="#cb141-4" aria-hidden="true" tabindex="-1"></a><span class="co"># TypeError: write() argument must be str, not int</span></span>
+<span id="cb141-5"><a href="#cb141-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb141-6"><a href="#cb141-6" aria-hidden="true" tabindex="-1"></a><span class="bu">file</span>.write(<span class="bu">str</span>(score) <span class="op">+</span> <span class="st">&#39;</span><span class="ch">\n</span><span class="st">&#39;</span>)     <span class="co"># 修法 1</span></span>
+<span id="cb141-7"><a href="#cb141-7" aria-hidden="true" tabindex="-1"></a><span class="bu">file</span>.write(<span class="ss">f&#39;Score: </span><span class="sc">{</span>score<span class="sc">}</span><span class="ch">\n</span><span class="ss">&#39;</span>)   <span class="co"># 修法 2</span></span>
+<span id="cb141-8"><a href="#cb141-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb141-9"><a href="#cb141-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;greet.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb141-10"><a href="#cb141-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;Hello&#39;</span>)</span>
+<span id="cb141-11"><a href="#cb141-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;World&#39;</span>)</span>
+<span id="cb141-12"><a href="#cb141-12" aria-hidden="true" tabindex="-1"></a><span class="co"># greet.txt: HelloWorld</span></span>
+<span id="cb141-13"><a href="#cb141-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb141-14"><a href="#cb141-14" aria-hidden="true" tabindex="-1"></a><span class="bu">file</span>.write(<span class="st">&#39;Hello</span><span class="ch">\n</span><span class="st">&#39;</span>)             <span class="co"># 修法：加 \n</span></span>
+<span id="cb141-15"><a href="#cb141-15" aria-hidden="true" tabindex="-1"></a><span class="bu">file</span>.write(<span class="st">&#39;World</span><span class="ch">\n</span><span class="st">&#39;</span>)</span></code></pre></div>
+<h4 id="writelines-写入字符串列表">writelines() 写入字符串列表</h4>
+<ul>
+<li>把 list 里的字符串依次写入</li>
+<li>不会自动加 <code>\n</code>，只是把字符串首尾相接</li>
+<li>也只接受字符串，int 的 list 会报 <code>TypeError</code></li>
+</ul>
+<div class="sourceCode" id="cb142"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb142-1"><a href="#cb142-1" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> [<span class="st">&#39;Line 1</span><span class="ch">\n</span><span class="st">&#39;</span>, <span class="st">&#39;Line 2</span><span class="ch">\n</span><span class="st">&#39;</span>, <span class="st">&#39;Line 3</span><span class="ch">\n</span><span class="st">&#39;</span>]</span>
+<span id="cb142-2"><a href="#cb142-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;output.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb142-3"><a href="#cb142-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.writelines(lines)</span>
+<span id="cb142-4"><a href="#cb142-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Line 1</span></span>
+<span id="cb142-5"><a href="#cb142-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Line 2</span></span>
+<span id="cb142-6"><a href="#cb142-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Line 3</span></span>
+<span id="cb142-7"><a href="#cb142-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb142-8"><a href="#cb142-8" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> [<span class="st">&#39;Line 1&#39;</span>, <span class="st">&#39;Line 2&#39;</span>, <span class="st">&#39;Line 3&#39;</span>]</span>
+<span id="cb142-9"><a href="#cb142-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;output.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb142-10"><a href="#cb142-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.writelines(lines)</span>
+<span id="cb142-11"><a href="#cb142-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Line 1Line 2Line 3</span></span>
+<span id="cb142-12"><a href="#cb142-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb142-13"><a href="#cb142-13" aria-hidden="true" tabindex="-1"></a>nums <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb142-14"><a href="#cb142-14" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;n.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> f:</span>
+<span id="cb142-15"><a href="#cb142-15" aria-hidden="true" tabindex="-1"></a>    f.writelines(nums)</span>
+<span id="cb142-16"><a href="#cb142-16" aria-hidden="true" tabindex="-1"></a><span class="co"># TypeError，writelines() 需要字符串</span></span>
+<span id="cb142-17"><a href="#cb142-17" aria-hidden="true" tabindex="-1"></a>f.writelines(<span class="ss">f&#39;</span><span class="sc">{</span>n<span class="sc">}</span><span class="ch">\n</span><span class="ss">&#39;</span> <span class="cf">for</span> n <span class="kw">in</span> nums)   <span class="co"># 修法</span></span></code></pre></div>
+<h4 id="adding-newlines-自动添加换行">Adding Newlines 自动添加换行</h4>
+<ul>
+<li>真实数据一般不带 <code>\n</code>，用循环来加</li>
+<li>三种写法结果相同，A 最好读</li>
+<li><code>join()</code> 只在元素之间加 <code>\n</code>，最后要再补一个</li>
+</ul>
+<div class="sourceCode" id="cb143"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb143-1"><a href="#cb143-1" aria-hidden="true" tabindex="-1"></a>fruits <span class="op">=</span> [<span class="st">&#39;apple&#39;</span>, <span class="st">&#39;banana&#39;</span>, <span class="st">&#39;cherry&#39;</span>]</span>
+<span id="cb143-2"><a href="#cb143-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb143-3"><a href="#cb143-3" aria-hidden="true" tabindex="-1"></a><span class="co"># A：for 循环 + write()</span></span>
+<span id="cb143-4"><a href="#cb143-4" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;fruits.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb143-5"><a href="#cb143-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> fruit <span class="kw">in</span> fruits:</span>
+<span id="cb143-6"><a href="#cb143-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.write(fruit <span class="op">+</span> <span class="st">&#39;</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb143-7"><a href="#cb143-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb143-8"><a href="#cb143-8" aria-hidden="true" tabindex="-1"></a><span class="co"># B：writelines() + 生成器表达式</span></span>
+<span id="cb143-9"><a href="#cb143-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;fruits.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb143-10"><a href="#cb143-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.writelines(f <span class="op">+</span> <span class="st">&#39;</span><span class="ch">\n</span><span class="st">&#39;</span> <span class="cf">for</span> f <span class="kw">in</span> fruits)</span>
+<span id="cb143-11"><a href="#cb143-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb143-12"><a href="#cb143-12" aria-hidden="true" tabindex="-1"></a><span class="co"># C：join() 拼成一个字符串</span></span>
+<span id="cb143-13"><a href="#cb143-13" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;fruits.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb143-14"><a href="#cb143-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;</span><span class="ch">\n</span><span class="st">&#39;</span>.join(fruits) <span class="op">+</span> <span class="st">&#39;</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb143-15"><a href="#cb143-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb143-16"><a href="#cb143-16" aria-hidden="true" tabindex="-1"></a><span class="co"># fruits.txt:</span></span>
+<span id="cb143-17"><a href="#cb143-17" aria-hidden="true" tabindex="-1"></a><span class="co"># apple</span></span>
+<span id="cb143-18"><a href="#cb143-18" aria-hidden="true" tabindex="-1"></a><span class="co"># banana</span></span>
+<span id="cb143-19"><a href="#cb143-19" aria-hidden="true" tabindex="-1"></a><span class="co"># cherry</span></span></code></pre></div>
+<h4 id="print-to-a-file-用-print-写文件">print() to a File 用 print() 写文件</h4>
+<ul>
+<li><code>file=file</code> 把输出写进文件，不显示在屏幕上</li>
+<li>每次调用自动加 <code>\n</code></li>
+<li>自动把数字转成文本，不需要 <code>str()</code></li>
+<li>多个值之间自动加空格</li>
+<li>适合快速写报告；需要精确控制格式时用 <code>write()</code></li>
+</ul>
+<div class="sourceCode" id="cb144"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb144-1"><a href="#cb144-1" aria-hidden="true" tabindex="-1"></a>name, mark <span class="op">=</span> <span class="st">&#39;Ali&#39;</span>, <span class="dv">85</span></span>
+<span id="cb144-2"><a href="#cb144-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;report.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb144-3"><a href="#cb144-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&#39;Student report&#39;</span>, <span class="bu">file</span><span class="op">=</span><span class="bu">file</span>)</span>
+<span id="cb144-4"><a href="#cb144-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&#39;Name:&#39;</span>, name, <span class="bu">file</span><span class="op">=</span><span class="bu">file</span>)</span>
+<span id="cb144-5"><a href="#cb144-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&#39;Mark:&#39;</span>, mark, <span class="bu">file</span><span class="op">=</span><span class="bu">file</span>)</span>
+<span id="cb144-6"><a href="#cb144-6" aria-hidden="true" tabindex="-1"></a><span class="co"># report.txt:</span></span>
+<span id="cb144-7"><a href="#cb144-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Student report</span></span>
+<span id="cb144-8"><a href="#cb144-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Name: Ali</span></span>
+<span id="cb144-9"><a href="#cb144-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Mark: 85</span></span></code></pre></div>
+<h4 id="append-mode-追加模式">Append Mode 追加模式</h4>
+<ul>
+<li><code>'a'</code> 把内容加在文件末尾，不覆盖</li>
+<li>适合会随时间增长的内容：日记、聊天记录、传感器读数、日志</li>
+<li>每次运行加几行，历史记录保留</li>
+</ul>
+<div class="sourceCode" id="cb145"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb145-1"><a href="#cb145-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fruits.txt 原有：apple / banana / cherry</span></span>
+<span id="cb145-2"><a href="#cb145-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;fruits.txt&#39;</span>, <span class="st">&#39;a&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb145-3"><a href="#cb145-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;durian</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb145-4"><a href="#cb145-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;mango</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb145-5"><a href="#cb145-5" aria-hidden="true" tabindex="-1"></a><span class="co"># fruits.txt:</span></span>
+<span id="cb145-6"><a href="#cb145-6" aria-hidden="true" tabindex="-1"></a><span class="co"># apple</span></span>
+<span id="cb145-7"><a href="#cb145-7" aria-hidden="true" tabindex="-1"></a><span class="co"># banana</span></span>
+<span id="cb145-8"><a href="#cb145-8" aria-hidden="true" tabindex="-1"></a><span class="co"># cherry</span></span>
+<span id="cb145-9"><a href="#cb145-9" aria-hidden="true" tabindex="-1"></a><span class="co"># durian</span></span>
+<span id="cb145-10"><a href="#cb145-10" aria-hidden="true" tabindex="-1"></a><span class="co"># mango</span></span></code></pre></div>
+<h4 id="w-vs-a-w-与-a-对比">w vs a w 与 a 对比</h4>
+<ul>
+<li>同样的代码只差一个字母，结果完全不同</li>
+<li>写 <code>'w'</code> 之前先确认：文件里的内容全丢了也没关系吗</li>
+</ul>
+<div class="sourceCode" id="cb146"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb146-1"><a href="#cb146-1" aria-hidden="true" tabindex="-1"></a><span class="co"># diary.txt 原有：</span></span>
+<span id="cb146-2"><a href="#cb146-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Mon: Lab 1 done</span></span>
+<span id="cb146-3"><a href="#cb146-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Tue: Quiz revision</span></span>
+<span id="cb146-4"><a href="#cb146-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb146-5"><a href="#cb146-5" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;diary.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> f:</span>
+<span id="cb146-6"><a href="#cb146-6" aria-hidden="true" tabindex="-1"></a>    f.write(<span class="st">&#39;Wed: Lecture 27</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb146-7"><a href="#cb146-7" aria-hidden="true" tabindex="-1"></a><span class="co"># diary.txt: Wed: Lecture 27       ← 旧内容全被清空</span></span>
+<span id="cb146-8"><a href="#cb146-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb146-9"><a href="#cb146-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;diary.txt&#39;</span>, <span class="st">&#39;a&#39;</span>) <span class="im">as</span> f:</span>
+<span id="cb146-10"><a href="#cb146-10" aria-hidden="true" tabindex="-1"></a>    f.write(<span class="st">&#39;Wed: Lecture 27</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb146-11"><a href="#cb146-11" aria-hidden="true" tabindex="-1"></a><span class="co"># diary.txt:</span></span>
+<span id="cb146-12"><a href="#cb146-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Mon: Lab 1 done</span></span>
+<span id="cb146-13"><a href="#cb146-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Tue: Quiz revision</span></span>
+<span id="cb146-14"><a href="#cb146-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Wed: Lecture 27                  ← 旧内容保留</span></span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>代码</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一文件先用 <code>'w'</code> 写 <code>'Hi'</code> <code>'There'</code>，再用 <code>'w'</code> 写 <code>'Bye\n'</code></td>
+<td>只剩 <code>Bye</code>，第二次 <code>'w'</code> 清空了 <code>HiThere</code></td>
+</tr>
+<tr>
+<td>用 <code>'a'</code> 写 <code>'run\n'</code>，程序运行 3 次</td>
+<td>3 行 <code>run</code>，每次加一行</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="x-mode-独占创建模式">x Mode 独占创建模式</h4>
+<ul>
+<li>新建文件；文件已存在就报 <code>FileExistsError</code></li>
+<li>适合不能被悄悄替换的文件：发票、收据、成绩单、法律文件</li>
+</ul>
+<div class="sourceCode" id="cb147"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb147-1"><a href="#cb147-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;invoice_1001.txt&#39;</span>, <span class="st">&#39;x&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb147-2"><a href="#cb147-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;Invoice #1001</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb147-3"><a href="#cb147-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;Total: RM 250.00</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb147-4"><a href="#cb147-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 第一次运行：创建 invoice_1001.txt</span></span>
+<span id="cb147-5"><a href="#cb147-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 第二次运行：</span></span>
+<span id="cb147-6"><a href="#cb147-6" aria-hidden="true" tabindex="-1"></a><span class="co"># FileExistsError: [Errno 17] File exists: &#39;invoice_1001.txt&#39;</span></span></code></pre></div>
+<h4 id="before-writing-写入前检查">Before Writing 写入前检查</h4>
+<ul>
+<li><code>open()</code> 能自动建文件，但不会自动建文件夹</li>
+<li>文件夹不存在时，<code>'w'</code> 也会报 <code>FileNotFoundError</code></li>
+<li>修法：<code>os.makedirs(..., exist_ok=True)</code>，文件夹已存在也不报错</li>
+<li>写中文等特殊字符要加 <code>encoding='utf-8'</code></li>
+<li>读报 <code>UnicodeDecodeError</code>，写报 <code>UnicodeEncodeError</code></li>
+</ul>
+<div class="sourceCode" id="cb148"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb148-1"><a href="#cb148-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;reports/may.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb148-2"><a href="#cb148-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;Sales: RM 1200</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb148-3"><a href="#cb148-3" aria-hidden="true" tabindex="-1"></a><span class="co"># FileNotFoundError: [Errno 2] No such file or directory: &#39;reports/may.txt&#39;</span></span>
+<span id="cb148-4"><a href="#cb148-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb148-5"><a href="#cb148-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb148-6"><a href="#cb148-6" aria-hidden="true" tabindex="-1"></a>os.makedirs(<span class="st">&#39;reports&#39;</span>, exist_ok<span class="op">=</span><span class="va">True</span>)   <span class="co"># 修法</span></span>
+<span id="cb148-7"><a href="#cb148-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb148-8"><a href="#cb148-8" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;menu.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb148-9"><a href="#cb148-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;Teh 茶 RM 2.20</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb148-10"><a href="#cb148-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 旧版 Python on Windows:</span></span>
+<span id="cb148-11"><a href="#cb148-11" aria-hidden="true" tabindex="-1"></a><span class="co"># UnicodeEncodeError: &#39;charmap&#39; codec can&#39;t encode character &#39;\u8336&#39;</span></span>
+<span id="cb148-12"><a href="#cb148-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb148-13"><a href="#cb148-13" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;menu.txt&#39;</span>, <span class="st">&#39;w&#39;</span>, encoding<span class="op">=</span><span class="st">&#39;utf-8&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:   <span class="co"># 修法</span></span>
+<span id="cb148-14"><a href="#cb148-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;Teh 茶 RM 2.20</span><span class="ch">\n</span><span class="st">&#39;</span>)</span></code></pre></div>
+<h3 id="real-world-examples-实际例子-1">Real-World Examples 实际例子</h3>
+<h4 id="activity-log-活动日志">Activity Log 活动日志</h4>
+<ul>
+<li>每个事件带时间戳写一行</li>
+<li>日志永远用 <code>'a'</code>，历史不丢</li>
+<li><code>strftime()</code> 把时间格式化成字符串</li>
+<li>用途：服务器、手机 app、银行系统；开发者找 bug，安全团队查谁在什么时候做了什么</li>
+</ul>
+<div class="sourceCode" id="cb149"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb149-1"><a href="#cb149-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
+<span id="cb149-2"><a href="#cb149-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb149-3"><a href="#cb149-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> log(message):</span>
+<span id="cb149-4"><a href="#cb149-4" aria-hidden="true" tabindex="-1"></a>    now <span class="op">=</span> datetime.now().strftime(<span class="st">&#39;%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S&#39;</span>)</span>
+<span id="cb149-5"><a href="#cb149-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;app.log&#39;</span>, <span class="st">&#39;a&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb149-6"><a href="#cb149-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.write(<span class="ss">f&#39;[</span><span class="sc">{</span>now<span class="sc">}</span><span class="ss">] </span><span class="sc">{</span>message<span class="sc">}</span><span class="ch">\n</span><span class="ss">&#39;</span>)</span>
+<span id="cb149-7"><a href="#cb149-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb149-8"><a href="#cb149-8" aria-hidden="true" tabindex="-1"></a>log(<span class="st">&#39;User ali logged in&#39;</span>)</span>
+<span id="cb149-9"><a href="#cb149-9" aria-hidden="true" tabindex="-1"></a>log(<span class="st">&#39;Downloaded report.csv&#39;</span>)</span>
+<span id="cb149-10"><a href="#cb149-10" aria-hidden="true" tabindex="-1"></a>log(<span class="st">&#39;User ali logged out&#39;</span>)</span>
+<span id="cb149-11"><a href="#cb149-11" aria-hidden="true" tabindex="-1"></a><span class="co"># app.log:</span></span>
+<span id="cb149-12"><a href="#cb149-12" aria-hidden="true" tabindex="-1"></a><span class="co"># [2026-11-30 09:00:01] User ali logged in</span></span>
+<span id="cb149-13"><a href="#cb149-13" aria-hidden="true" tabindex="-1"></a><span class="co"># [2026-11-30 09:02:17] Downloaded report.csv</span></span>
+<span id="cb149-14"><a href="#cb149-14" aria-hidden="true" tabindex="-1"></a><span class="co"># [2026-11-30 09:05:40] User ali logged out</span></span></code></pre></div>
+<h4 id="high-score-保存最高分">High Score 保存最高分</h4>
+<ul>
+<li>程序结束后值还在，下次运行能读回来</li>
+<li>用 <code>'w'</code>，只需要最新的值</li>
+<li>程序启动时读一次，值变了再写</li>
+<li><code>os.path.exists()</code> 检查文件是否存在，第一次运行时还没有文件</li>
+<li><code>open()</code> 不写模式默认是 <code>'r'</code></li>
+<li>读要 <code>int()</code>，写要 <code>str()</code></li>
+<li>用途：游戏最高分、关卡、存档；app 设置（深色模式、语言）</li>
+</ul>
+<div class="sourceCode" id="cb150"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb150-1"><a href="#cb150-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb150-2"><a href="#cb150-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb150-3"><a href="#cb150-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_high_score():</span>
+<span id="cb150-4"><a href="#cb150-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> os.path.exists(<span class="st">&#39;highscore.txt&#39;</span>):</span>
+<span id="cb150-5"><a href="#cb150-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="cb150-6"><a href="#cb150-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;highscore.txt&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb150-7"><a href="#cb150-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">int</span>(<span class="bu">file</span>.read())</span>
+<span id="cb150-8"><a href="#cb150-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb150-9"><a href="#cb150-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_high_score(score):</span>
+<span id="cb150-10"><a href="#cb150-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;highscore.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb150-11"><a href="#cb150-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.write(<span class="bu">str</span>(score))</span>
+<span id="cb150-12"><a href="#cb150-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb150-13"><a href="#cb150-13" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">1250</span></span>
+<span id="cb150-14"><a href="#cb150-14" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> score <span class="op">&gt;</span> load_high_score():</span>
+<span id="cb150-15"><a href="#cb150-15" aria-hidden="true" tabindex="-1"></a>    save_high_score(score)</span>
+<span id="cb150-16"><a href="#cb150-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&#39;New high score!&#39;</span>)</span>
+<span id="cb150-17"><a href="#cb150-17" aria-hidden="true" tabindex="-1"></a><span class="co"># New high score!</span></span>
+<span id="cb150-18"><a href="#cb150-18" aria-hidden="true" tabindex="-1"></a><span class="co"># highscore.txt: 1250</span></span></code></pre></div>
+<h4 id="receipt-打印收据">Receipt 打印收据</h4>
+<ul>
+<li>把数据写成排版整齐的文档</li>
+<li><code>for name, qty, price in items</code> 元组拆包</li>
+<li><code>'-' * 24</code> 字符串重复 24 次</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>格式码</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:&lt;12</code></td>
+<td>左对齐，补空格到 12 个字符</td>
+<td><code>'Nasi Lemak  '</code></td>
+</tr>
+<tr>
+<td><code>:6.2f</code></td>
+<td>总宽 6 个字符，保留 2 位小数</td>
+<td><code>'  9.00'</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb151"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb151-1"><a href="#cb151-1" aria-hidden="true" tabindex="-1"></a>items <span class="op">=</span> [(<span class="st">&#39;Nasi Lemak&#39;</span>, <span class="dv">2</span>, <span class="fl">4.50</span>), (<span class="st">&#39;Teh Tarik&#39;</span>, <span class="dv">2</span>, <span class="fl">2.20</span>),</span>
+<span id="cb151-2"><a href="#cb151-2" aria-hidden="true" tabindex="-1"></a>         (<span class="st">&#39;Roti Canai&#39;</span>, <span class="dv">3</span>, <span class="fl">1.60</span>)]</span>
+<span id="cb151-3"><a href="#cb151-3" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb151-4"><a href="#cb151-4" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;receipt.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb151-5"><a href="#cb151-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;KEDAI MAMAK ECS</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb151-6"><a href="#cb151-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;-&#39;</span> <span class="op">*</span> <span class="dv">24</span> <span class="op">+</span> <span class="st">&#39;</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb151-7"><a href="#cb151-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, qty, price <span class="kw">in</span> items:</span>
+<span id="cb151-8"><a href="#cb151-8" aria-hidden="true" tabindex="-1"></a>        line_total <span class="op">=</span> qty <span class="op">*</span> price</span>
+<span id="cb151-9"><a href="#cb151-9" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> line_total</span>
+<span id="cb151-10"><a href="#cb151-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.write(<span class="ss">f&#39;</span><span class="sc">{</span>name<span class="sc">:&lt;12}</span><span class="ss"> x</span><span class="sc">{</span>qty<span class="sc">}</span><span class="ss"> RM</span><span class="sc">{</span>line_total<span class="sc">:6.2f}</span><span class="ch">\n</span><span class="ss">&#39;</span>)</span>
+<span id="cb151-11"><a href="#cb151-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">&#39;-&#39;</span> <span class="op">*</span> <span class="dv">24</span> <span class="op">+</span> <span class="st">&#39;</span><span class="ch">\n</span><span class="st">&#39;</span>)</span>
+<span id="cb151-12"><a href="#cb151-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="ss">f&#39;</span><span class="sc">{</span><span class="st">&quot;TOTAL&quot;</span><span class="sc">:&lt;16}</span><span class="ss">RM</span><span class="sc">{</span>total<span class="sc">:6.2f}</span><span class="ch">\n</span><span class="ss">&#39;</span>)</span>
+<span id="cb151-13"><a href="#cb151-13" aria-hidden="true" tabindex="-1"></a><span class="co"># receipt.txt:</span></span>
+<span id="cb151-14"><a href="#cb151-14" aria-hidden="true" tabindex="-1"></a><span class="co"># KEDAI MAMAK ECS</span></span>
+<span id="cb151-15"><a href="#cb151-15" aria-hidden="true" tabindex="-1"></a><span class="co"># ------------------------</span></span>
+<span id="cb151-16"><a href="#cb151-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Nasi Lemak   x2 RM  9.00</span></span>
+<span id="cb151-17"><a href="#cb151-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Teh Tarik    x2 RM  4.40</span></span>
+<span id="cb151-18"><a href="#cb151-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Roti Canai   x3 RM  4.80</span></span>
+<span id="cb151-19"><a href="#cb151-19" aria-hidden="true" tabindex="-1"></a><span class="co"># ------------------------</span></span>
+<span id="cb151-20"><a href="#cb151-20" aria-hidden="true" tabindex="-1"></a><span class="co"># TOTAL           RM 18.20</span></span></code></pre></div>
+<h4 id="read-process-write-读取处理写入">Read, Process, Write 读取处理写入</h4>
+<ul>
+<li>常见模式：读一个文件，处理数据，写出一个新文件</li>
+<li>输入用 <code>'r'</code>，输出用 <code>'w'</code></li>
+<li>逐行：清理（strip）→ 拆分（split）→ 判断 → 写入</li>
+<li><code>name, mark = ...split(',')</code> 拆包，要求正好拆出 2 个元素</li>
+<li>相当于手动解析 CSV</li>
+</ul>
+<div class="sourceCode" id="cb152"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb152-1"><a href="#cb152-1" aria-hidden="true" tabindex="-1"></a><span class="co"># marks.txt:</span></span>
+<span id="cb152-2"><a href="#cb152-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Ali,78</span></span>
+<span id="cb152-3"><a href="#cb152-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Siti,45</span></span>
+<span id="cb152-4"><a href="#cb152-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Chong,62</span></span>
+<span id="cb152-5"><a href="#cb152-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Devi,38</span></span>
+<span id="cb152-6"><a href="#cb152-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Raj,91</span></span>
+<span id="cb152-7"><a href="#cb152-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb152-8"><a href="#cb152-8" aria-hidden="true" tabindex="-1"></a>passed <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb152-9"><a href="#cb152-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;marks.txt&#39;</span>, <span class="st">&#39;r&#39;</span>) <span class="im">as</span> src:</span>
+<span id="cb152-10"><a href="#cb152-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;passed.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> dst:</span>
+<span id="cb152-11"><a href="#cb152-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> line <span class="kw">in</span> src:</span>
+<span id="cb152-12"><a href="#cb152-12" aria-hidden="true" tabindex="-1"></a>            name, mark <span class="op">=</span> line.strip().split(<span class="st">&#39;,&#39;</span>)   <span class="co"># &#39;Ali,78\n&#39; → [&#39;Ali&#39;, &#39;78&#39;]</span></span>
+<span id="cb152-13"><a href="#cb152-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="bu">int</span>(mark) <span class="op">&gt;=</span> <span class="dv">50</span>:</span>
+<span id="cb152-14"><a href="#cb152-14" aria-hidden="true" tabindex="-1"></a>                dst.write(<span class="ss">f&#39;</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">,</span><span class="sc">{</span>mark<span class="sc">}</span><span class="ch">\n</span><span class="ss">&#39;</span>)</span>
+<span id="cb152-15"><a href="#cb152-15" aria-hidden="true" tabindex="-1"></a>                passed <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb152-16"><a href="#cb152-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&#39;</span><span class="sc">{</span>passed<span class="sc">}</span><span class="ss"> students passed&#39;</span>)</span>
+<span id="cb152-17"><a href="#cb152-17" aria-hidden="true" tabindex="-1"></a><span class="co"># 3 students passed</span></span>
+<span id="cb152-18"><a href="#cb152-18" aria-hidden="true" tabindex="-1"></a><span class="co"># passed.txt:</span></span>
+<span id="cb152-19"><a href="#cb152-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Ali,78</span></span>
+<span id="cb152-20"><a href="#cb152-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Chong,62</span></span>
+<span id="cb152-21"><a href="#cb152-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Raj,91</span></span></code></pre></div>
+<h3 id="writing-summary-写入小结">Writing Summary 写入小结</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>要点</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用 <code>'w'</code> 覆盖</td>
+<td>会完全替换文件，要小心</td>
+</tr>
+<tr>
+<td>用 <code>'a'</code> 追加</td>
+<td>保留原内容，往末尾加</td>
+</tr>
+<tr>
+<td>自动关闭</td>
+<td><code>with</code> 出错也会关闭文件，避免文件损坏</td>
+</tr>
+<tr>
+<td>错误处理</td>
+<td>用 try/except，后面的课讲</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="practice-练习-1">Practice 练习</h3>
+<h4 id="to-do-list-待办清单">To-do List 待办清单</h4>
+<ul>
+<li><code>input()</code> 读入 3 个任务，一行一个写进文件</li>
+<li>用 <code>'w'</code>，每次运行都是新清单</li>
+<li>运行两次的话，旧清单被清空，只剩最新的 3 个任务</li>
+</ul>
+<div class="sourceCode" id="cb153"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb153-1"><a href="#cb153-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;todo.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb153-2"><a href="#cb153-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb153-3"><a href="#cb153-3" aria-hidden="true" tabindex="-1"></a>        task <span class="op">=</span> <span class="bu">input</span>(<span class="st">&#39;Task: &#39;</span>)</span>
+<span id="cb153-4"><a href="#cb153-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.write(task <span class="op">+</span> <span class="st">&#39;</span><span class="ch">\n</span><span class="st">&#39;</span>)</span></code></pre></div>
+<h4 id="add-one-more-追加任务">Add One More 追加任务</h4>
+<ul>
+<li>用 <code>'a'</code>，保留前三个任务</li>
+</ul>
+<div class="sourceCode" id="cb154"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb154-1"><a href="#cb154-1" aria-hidden="true" tabindex="-1"></a>task <span class="op">=</span> <span class="bu">input</span>(<span class="st">&#39;Extra task: &#39;</span>)</span>
+<span id="cb154-2"><a href="#cb154-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;todo.txt&#39;</span>, <span class="st">&#39;a&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb154-3"><a href="#cb154-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(task <span class="op">+</span> <span class="st">&#39;</span><span class="ch">\n</span><span class="st">&#39;</span>)</span></code></pre></div>
+<h4 id="times-table-乘法表">Times Table 乘法表</h4>
+<ul>
+<li><code>range(1, 13)</code> 是 1 到 12</li>
+<li>f-string 自动把数字转成文本</li>
+</ul>
+<div class="sourceCode" id="cb155"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb155-1"><a href="#cb155-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&#39;table7.txt&#39;</span>, <span class="st">&#39;w&#39;</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb155-2"><a href="#cb155-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">13</span>):</span>
+<span id="cb155-3"><a href="#cb155-3" aria-hidden="true" tabindex="-1"></a>        line <span class="op">=</span> <span class="ss">f&#39;7 x </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span><span class="dv">7</span> <span class="op">*</span> i<span class="sc">}</span><span class="ch">\n</span><span class="ss">&#39;</span></span>
+<span id="cb155-4"><a href="#cb155-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.write(line)</span>
+<span id="cb155-5"><a href="#cb155-5" aria-hidden="true" tabindex="-1"></a><span class="co"># table7.txt:</span></span>
+<span id="cb155-6"><a href="#cb155-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 7 x 1 = 7</span></span>
+<span id="cb155-7"><a href="#cb155-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 7 x 2 = 14</span></span>
+<span id="cb155-8"><a href="#cb155-8" aria-hidden="true" tabindex="-1"></a><span class="co"># ...</span></span>
+<span id="cb155-9"><a href="#cb155-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 7 x 12 = 84</span></span></code></pre></div>
 
 </div>
 <script>

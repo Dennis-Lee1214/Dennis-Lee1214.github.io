@@ -11,7 +11,7 @@
 
 <p class="crumb"><a href="../notes.html">Computer Science Notes</a></p>
 <p class="title">COMP1313 Computer system I</p>
-<p class="subtitle">Hongyi Li<span class="stats">11,456 words</span></p>
+<p class="subtitle">Hongyi Li<span class="stats">14,970 words</span></p>
 
 <p class="contents-label">Contents</p>
 <nav class="toc">
@@ -60,6 +60,11 @@
 <li><a href="#serial-and-parallel-串行与并行" id="toc-serial-and-parallel-串行与并行">Serial and Parallel 串行与并行</a></li>
 <li><a href="#chipset-芯片组" id="toc-chipset-芯片组">Chipset 芯片组</a></li>
 </ul></li>
+<li><a href="#mass-storage-大容量存储" id="toc-mass-storage-大容量存储">Mass storage 大容量存储</a>
+<ul>
+<li><a href="#memory-存储器" id="toc-memory-存储器">Memory 存储器</a></li>
+<li><a href="#primary-vs-secondary-主存-vs-二级存储" id="toc-primary-vs-secondary-主存-vs-二级存储">Primary vs Secondary 主存 vs 二级存储</a></li>
+</ul></li>
 <li><a href="#raid-独立硬盘冗余阵列" id="toc-raid-独立硬盘冗余阵列">RAID 独立硬盘冗余阵列</a>
 <ul>
 <li><a href="#what-is-raid-什么是独立硬盘硬盘冗余阵列" id="toc-what-is-raid-什么是独立硬盘硬盘冗余阵列">What is RAID 什么是独立硬盘硬盘冗余阵列</a></li>
@@ -91,6 +96,19 @@
 <li><a href="#definition-定义" id="toc-definition-定义">Definition 定义</a></li>
 <li><a href="#cache工作流程" id="toc-cache工作流程">Cache工作流程</a></li>
 <li><a href="#三级缓存" id="toc-三级缓存">三级缓存</a></li>
+</ul></li>
+<li><a href="#microcontrollers-and-system-on-chip-微控制器与片上系统" id="toc-microcontrollers-and-system-on-chip-微控制器与片上系统">Microcontrollers and System-on-Chip 微控制器与片上系统</a>
+<ul>
+<li><a href="#introduction-to-microcontrollers-微控制器简介" id="toc-introduction-to-microcontrollers-微控制器简介">Introduction to microcontrollers 微控制器简介</a></li>
+<li><a href="#applications-应用" id="toc-applications-应用">Applications 应用</a></li>
+<li><a href="#microcontroller-vs-microprocessor-微控制器与微处理器" id="toc-microcontroller-vs-microprocessor-微控制器与微处理器">Microcontroller vs microprocessor 微控制器与微处理器</a></li>
+<li><a href="#components-of-a-microcontroller-微控制器的组成" id="toc-components-of-a-microcontroller-微控制器的组成">Components of a microcontroller 微控制器的组成</a></li>
+<li><a href="#types-of-microcontrollers-微控制器的分类" id="toc-types-of-microcontrollers-微控制器的分类">Types of microcontrollers 微控制器的分类</a></li>
+<li><a href="#how-to-choose-mcu-如何选择-mcu" id="toc-how-to-choose-mcu-如何选择-mcu">How to choose MCU 如何选择 MCU</a></li>
+<li><a href="#input-and-output-输入与输出" id="toc-input-and-output-输入与输出">Input and output 输入与输出</a></li>
+<li><a href="#low-power-低功耗" id="toc-low-power-低功耗">Low power 低功耗</a></li>
+<li><a href="#arm" id="toc-arm">ARM</a></li>
+<li><a href="#single-chip-computer-单芯片计算机" id="toc-single-chip-computer-单芯片计算机">Single chip computer 单芯片计算机</a></li>
 </ul></li>
 </ul></li>
 <li><a href="#logical" id="toc-logical">Logical</a>
@@ -154,6 +172,34 @@
 <li><a href="#instruction-format-design-指令格式设计" id="toc-instruction-format-design-指令格式设计">Instruction Format Design 指令格式设计</a></li>
 <li><a href="#instruction-set-architectures-isa-指令集架构" id="toc-instruction-set-architectures-isa-指令集架构">Instruction set architectures (ISA) 指令集架构</a></li>
 <li><a href="#addressing-modes-寻址方式" id="toc-addressing-modes-寻址方式">addressing modes 寻址方式</a></li>
+</ul></li>
+<li><a href="#operating-systems-操作系统" id="toc-operating-systems-操作系统">Operating Systems 操作系统</a>
+<ul>
+<li><a href="#software-types-软件分类" id="toc-software-types-软件分类">Software types 软件分类</a></li>
+<li><a href="#what-is-an-os-什么是操作系统" id="toc-what-is-an-os-什么是操作系统">What is an OS 什么是操作系统</a></li>
+<li><a href="#layers-in-a-computer-system-计算机系统分层" id="toc-layers-in-a-computer-system-计算机系统分层">Layers in a computer system 计算机系统分层</a></li>
+<li><a href="#functions-of-os-操作系统功能" id="toc-functions-of-os-操作系统功能">Functions of OS 操作系统功能</a></li>
+<li><a href="#human-computer-interface-人机界面" id="toc-human-computer-interface-人机界面">Human-computer interface 人机界面</a></li>
+<li><a href="#bios-基本输入输出系统" id="toc-bios-基本输入输出系统">BIOS 基本输入输出系统</a></li>
+<li><a href="#running-a-program-运行程序" id="toc-running-a-program-运行程序">Running a program 运行程序</a></li>
+<li><a href="#io-control-输入输出控制" id="toc-io-control-输入输出控制">I/O control 输入输出控制</a></li>
+<li><a href="#file-management-文件管理" id="toc-file-management-文件管理">File management 文件管理</a></li>
+<li><a href="#process-management-进程管理" id="toc-process-management-进程管理">Process management 进程管理</a></li>
+<li><a href="#scheduling-algorithms-调度算法" id="toc-scheduling-algorithms-调度算法">Scheduling algorithms 调度算法</a></li>
+<li><a href="#memory-management-内存管理" id="toc-memory-management-内存管理">Memory management 内存管理</a></li>
+<li><a href="#types-of-os-操作系统类型" id="toc-types-of-os-操作系统类型">Types of OS 操作系统类型</a></li>
+<li><a href="#extra-from-notes-笔记补充" id="toc-extra-from-notes-笔记补充">Extra from notes 笔记补充</a></li>
+</ul></li>
+<li><a href="#networking-网络" id="toc-networking-网络">Networking 网络</a>
+<ul>
+<li><a href="#what-is-a-network-什么是网络" id="toc-what-is-a-network-什么是网络">What is a network 什么是网络</a></li>
+<li><a href="#types-of-networks-网络类型" id="toc-types-of-networks-网络类型">Types of networks 网络类型</a></li>
+<li><a href="#network-connections-网络连接" id="toc-network-connections-网络连接">Network connections 网络连接</a></li>
+<li><a href="#device-address-设备地址" id="toc-device-address-设备地址">Device address 设备地址</a></li>
+<li><a href="#network-hardware-网络硬件" id="toc-network-hardware-网络硬件">Network hardware 网络硬件</a></li>
+<li><a href="#network-topologies-网络拓扑" id="toc-network-topologies-网络拓扑">Network topologies 网络拓扑</a></li>
+<li><a href="#data-packets-数据包" id="toc-data-packets-数据包">Data packets 数据包</a></li>
+<li><a href="#routing-路由" id="toc-routing-路由">Routing 路由</a></li>
 </ul></li>
 </ul></li>
 </ul>
@@ -710,6 +756,410 @@ I3: SUB R3, #2</li>
 <li>结果: 延迟更低、带宽更高</li>
 </ul></li>
 </ul>
+<h2 id="mass-storage-大容量存储">Mass storage 大容量存储</h2>
+<h3 id="memory-存储器">Memory 存储器</h3>
+<ul>
+<li>存储器是存放数据和程序的空间
+<ul>
+<li>CPU 通过指令访问存储器中的数据</li>
+<li>分为主存储器和二级存储器</li>
+</ul></li>
+<li>延迟（Latency）：
+<ul>
+<li>部件响应一个请求所需的时间</li>
+<li>为了减少 CPU 请求数据到找到数据之间的延迟，部分指令和数据会被复制到 cache 中</li>
+</ul></li>
+</ul>
+<h3 id="primary-vs-secondary-主存-vs-二级存储">Primary vs Secondary 主存 vs 二级存储</h3>
+<ul>
+<li>主存储器（Primary memory）：
+<ul>
+<li>CPU 可以直接访问</li>
+<li>例如：RAM、ROM、cache</li>
+<li>快、贵、容量小</li>
+</ul></li>
+<li>二级存储器（Secondary memory / Secondary storage / External memory）：
+<ul>
+<li>非易失性存储设备，用于长期保存数据</li>
+<li>例如：硬盘、CD、U 盘</li>
+<li>慢、便宜、容量大</li>
+<li>用来存放需要大量空间的媒体和其他文件</li>
+<li>基于三种原理工作：磁、光、固态</li>
+</ul></li>
+<li>常见的二级存储：
+<ul>
+<li>机械硬盘（HDD）</li>
+<li>固态硬盘（SSD）</li>
+<li>光存储（CD、DVD、Blu-ray）</li>
+<li>磁带（Magnetic tape）</li>
+</ul></li>
+</ul>
+<h4 id="hard-disk-drives-机械硬盘-hdd">Hard Disk Drives 机械硬盘 HDD</h4>
+<ul>
+<li>历史：
+<ul>
+<li>1956 年由 IBM 在美国开发，当时容量只有 5 MB</li>
+<li>早期是可拆卸的磁盘组（disk packs）</li>
+</ul></li>
+<li>特性：
+<ul>
+<li>通用</li>
+<li>便宜</li>
+<li>速度较快</li>
+<li>密封整体</li>
+<li>现在相当耐用</li>
+</ul></li>
+<li>结构：
+<ul>
+<li>内部有一张或多张盘片（platter），表面是磁性材料</li>
+<li>数字数据存储在磁性盘片上</li>
+<li>数据由读写磁头（read-write head）访问
+<ul>
+<li>盘片旋转时，磁头“飞“在一层空气上</li>
+<li>磁头与盘面间隙极小</li>
+</ul></li>
+<li>磁头：很小很轻的读写臂和磁头，以前是线圈，现在是磁传感器</li>
+<li>利用磁性读写数据</li>
+</ul></li>
+<li>磁盘布局：
+<ul>
+<li>磁道（track）：同心圆环
+<ul>
+<li>磁道之间有间隙</li>
+<li>缩小间隙可以增加容量</li>
+</ul></li>
+<li>恒定角速度（CAV, Constant Angular Velocity）
+<ul>
+<li>每条磁道位数相同（可变记录密度）</li>
+</ul></li>
+<li>磁道再分为扇区（sector）
+<ul>
+<li>扇区是硬盘最小的存储单位，最小块大小 = 一个扇区</li>
+<li>每个扇区存固定数量的数据
+<ul>
+<li>传统 HDD：512 字节</li>
+<li>CD-ROM / DVD-ROM：2048 字节</li>
+<li>新 HDD：4096 字节（4 KiB），称为 Advanced Format（AF）</li>
+</ul></li>
+</ul></li>
+<li>转速约每分钟 7200 转</li>
+<li>磁头每秒在盘心和盘边之间来回移动约 50 次</li>
+</ul></li>
+<li>多盘片：
+<ul>
+<li>每个盘面一个磁头</li>
+<li>所有磁头连在一起、对齐</li>
+<li>各盘片上对齐的磁道构成柱面（cylinder）</li>
+<li>数据按柱面条带化存放（striped by cylinder）
+<ul>
+<li>减少磁头移动</li>
+<li>提高速度（传输速率）</li>
+</ul></li>
+</ul></li>
+<li>延迟：
+<ul>
+<li>HDD 访问时间比 RAM 长得多，因为磁头要大量移动</li>
+<li>延迟明显时，用户会看到“未响应““请稍候“之类的提示</li>
+<li>现代 HDD 有 64–512 MB 板载 RAM 缓冲区/缓存
+<ul>
+<li>弥补慢速机械部件和快速系统总线之间的速度差</li>
+<li>提升读写性能</li>
+</ul></li>
+</ul></li>
+<li>参数：
+<ul>
+<li>容量：现代硬盘最高约 22–24 TB</li>
+<li>转速：5400 / 7200 RPM（每分钟转数）
+<ul>
+<li>老式 15k RPM 硬盘快，但容量最多约 600–900 GB</li>
+</ul></li>
+<li>传输速率：约 150–260 MB/s</li>
+<li>访问时间：平均约 8–12 ms</li>
+<li>功耗：6–12 W</li>
+</ul></li>
+</ul>
+<h4 id="solid-state-drives-固态硬盘-ssd">Solid-State Drives 固态硬盘 SSD</h4>
+<ul>
+<li>特性：
+<ul>
+<li>没有需要移动的读写磁头，所以延迟比 HDD 低</li>
+<li>利用 NAND 芯片的电学特性存取数据</li>
+<li>U 盘也用这种存储器，SSD 是更大的闪存</li>
+</ul></li>
+<li>类型（按接口、协议、外形区分）：
+<ul>
+<li>SATA SSD：便宜、兼容性好、较慢</li>
+<li>M.2 NVMe SSD：快得多、体积小、现代电脑首选</li>
+<li>其他（如 U.2 NVMe SSD）：主要用于企业级或外置存储</li>
+</ul></li>
+<li>SATA SSD：
+<ul>
+<li>容量：消费级 120 GB–4 TB，部分达 8 TB；企业级 16 TB 以上</li>
+<li>使用 AHCI 协议（原本为 HDD 设计）</li>
+<li>常见 2.5 英寸外形（也有 M.2 SATA）</li>
+<li>成本低、兼容性好</li>
+<li>适合升级和一般存储</li>
+</ul></li>
+<li>M.2 NVMe SSD：
+<ul>
+<li>容量：消费级 250 GB–4 TB，高端达 8 TB；企业级 16 TB 以上</li>
+<li>接口：PCIe（x2 或 x4 通道）+ NVMe 协议</li>
+<li>M.2 小巧外形（如 2280 尺寸）</li>
+<li>非常快：
+<ul>
+<li>PCIe 3.0：约 3.5 GB/s</li>
+<li>PCIe 4.0：约 7 GB/s</li>
+<li>PCIe 5.0：约 12–15 GB/s</li>
+</ul></li>
+<li>低延迟、深队列（64K 个队列 × 每队列 64K 条命令）</li>
+<li>适合系统盘、游戏、高性能任务</li>
+</ul></li>
+</ul>
+<h4 id="hdd-vs-ssd">HDD vs SSD</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>HDD（机械硬盘）</th>
+<th>SSD（固态硬盘）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技术</td>
+<td>旋转磁盘片 + 机械磁头</td>
+<td>NAND 闪存（无运动部件）</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>约 100–260 MB/s（取决于转速和型号）</td>
+<td>SATA：约 550 MB/s；NVMe：最高 15,000 MB/s</td>
+</tr>
+<tr>
+<td>访问时间</td>
+<td>约 8–12 ms（机械延迟）</td>
+<td>&lt; 0.1 ms（几乎瞬间）</td>
+</tr>
+<tr>
+<td>容量</td>
+<td>最高 22–24 TB（2025 年型号）</td>
+<td>消费级：120 GB–8 TB；企业级：最高 16 TB</td>
+</tr>
+<tr>
+<td>功耗</td>
+<td>约 6–12 W（随容量和转速变化）</td>
+<td>约 2–6 W（通常更低）</td>
+</tr>
+<tr>
+<td>噪音</td>
+<td>有声音（盘片旋转 + 磁头移动）</td>
+<td>无声</td>
+</tr>
+<tr>
+<td>每 GB 成本</td>
+<td>更便宜（适合大容量存储）</td>
+<td>更贵（但价格持续下降）</td>
+</tr>
+<tr>
+<td>最适合</td>
+<td>大容量廉价存储（归档、备份）</td>
+<td>系统、应用、游戏、高速负载</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="optical-storage-光存储">Optical Storage 光存储</h4>
+<ul>
+<li>特性：
+<ul>
+<li>CD、DVD、Blu-ray 用光学方式存储数据</li>
+<li>CD/DVD 表面由感光有机染料或金属合金制成</li>
+<li>用激光读写数据</li>
+<li>用于存储音乐、电影和游戏</li>
+</ul></li>
+<li>原理：
+<ul>
+<li>表面透明塑料层让激光穿过</li>
+<li>光照到染料层时颜色改变</li>
+<li>读取时计算机检测反射光的变化</li>
+</ul></li>
+<li>类型：
+<ul>
+<li>只读（Read-only）：
+<ul>
+<li>只在生产阶段写入一次</li>
+<li>例如：发行商发布的程序、电影、歌曲</li>
+</ul></li>
+<li>可读写（Read/write）：
+<ul>
+<li>作为外部存储在设备之间传输数据</li>
+</ul></li>
+</ul></li>
+<li>CD-ROM：
+<ul>
+<li>最初用于音频</li>
+<li>650 MB，约 74 分钟音频（后来扩展到 700 MB / 80 分钟）</li>
+<li>聚碳酸酯基底，表面镀高反光层（通常是铝）</li>
+<li>数据以凹坑（pits）存储</li>
+<li>靠激光反射读取</li>
+<li>恒定记录密度（constant packing density）</li>
+<li>恒定线速度（CLV, Constant Linear Velocity）
+<ul>
+<li>盘片角速度可变</li>
+<li>轨道以约 1.2 m/s 经过激光头</li>
+</ul></li>
+<li>螺旋轨道总长约 5.3 km</li>
+<li>1× 速度 = 150 kB/s
+<ul>
+<li>更高速度用倍数表示，如 24× ≈ 3.6 MB/s</li>
+</ul></li>
+</ul></li>
+<li>DVD：
+<ul>
+<li>容量：
+<ul>
+<li>单面单层：4.7 GB</li>
+<li>单面双层：8.5 GB</li>
+<li>双面（少见）：最高 17 GB</li>
+</ul></li>
+<li>速度：1× ≈ 1.32 MB/s，有更高倍速</li>
+<li>类型：
+<ul>
+<li>DVD-ROM：只读</li>
+<li>DVD-R / DVD+R：只能刻录一次</li>
+<li>DVD-RW / DVD+RW：可重写</li>
+</ul></li>
+<li>用途：电影、软件分发、备份（现已基本被 U 盘和云取代）</li>
+<li>消费领域逐渐淘汰，但仍用于旧系统、游戏机和归档</li>
+</ul></li>
+<li>Blu-ray：
+<ul>
+<li>使用蓝色激光</li>
+<li>容量：
+<ul>
+<li>单层：25 GB</li>
+<li>双层：50 GB</li>
+<li>BDXL：三层 100 GB，四层 128 GB（少见）</li>
+</ul></li>
+<li>速度：1× ≈ 36 Mbit/s ≈ 4.5 MB/s，有更高倍速</li>
+<li>类型：
+<ul>
+<li>BD-ROM：只读（电影/游戏）</li>
+<li>BD-R：只能刻录一次</li>
+<li>BD-RE：可重写</li>
+</ul></li>
+<li>用途：高清视频（1080p、4K UHD HDR）、大数据存储、游戏（PlayStation、Xbox）</li>
+<li>电影和游戏机仍在用，但因流媒体和云存储，PC 上越来越少见</li>
+</ul></li>
+<li>容量对比：
+<ul>
+<li>CD：约 700–800 MB</li>
+<li>DVD：4.7 GB</li>
+<li>Blu-ray：最高 50 GB</li>
+</ul></li>
+</ul>
+<h4 id="calculating-the-required-capacity-计算所需容量">Calculating the Required Capacity 计算所需容量</h4>
+<ul>
+<li>选存储设备时要考虑文件的大小、数量和类型
+<ul>
+<li>文本文件只有几 KB，视频可达几 GB</li>
+</ul></li>
+<li>文件大致大小：
+<ul>
+<li>一页无图片的 Word 文档：100 KB</li>
+<li>照片（明信片大小）：6 MB</li>
+<li>MP3 音乐（3 分钟）：6 MB</li>
+<li>MPEG 视频（1 分钟）：50 MB</li>
+<li>DVD 电影：4 GB</li>
+<li>Blu-ray 电影：20–25 GB</li>
+</ul></li>
+<li>例题：估算以下文件总大小并选择合适的存储设备
+<ul>
+<li>10 分钟音乐，10 MB/分钟 → 100 MB</li>
+<li>7 分钟视频，50 MB/分钟 → 350 MB</li>
+<li>8 张照片，6 MB/张 → 48 MB</li>
+<li>总计：498 MB</li>
+<li>额外 10% 开销：49.8 MB</li>
+<li>所需总空间：547.8 MB</li>
+<li>结论：可以放进一张 CD，也可以用 U 盘在设备间传输</li>
+</ul></li>
+</ul>
+<h4 id="choosing-a-storage-device-选择存储设备">Choosing a Storage Device 选择存储设备</h4>
+<ul>
+<li>考虑的参数：
+<ul>
+<li>容量（Capacity）
+<ul>
+<li>算出所有文件加开销的总空间，按此选设备</li>
+</ul></li>
+<li>速度（Speed）
+<ul>
+<li>按用户对速度的要求选择</li>
+<li>传输速率（约）：
+<ul>
+<li>RAM：20–60 GB/s</li>
+<li>SSD（SATA）：200–550 MB/s</li>
+<li>SSD（NVMe）：1–7 GB/s</li>
+<li>HDD：50–200 MB/s</li>
+<li>Blu-ray：4.5 MB/s（1×）</li>
+<li>DVD：1.3 MB/s（1×）</li>
+<li>CD：0.15 MB/s（1×）</li>
+<li>U 盘：20–400+ MB/s（差异很大）</li>
+</ul></li>
+</ul></li>
+<li>便携性（Portability）
+<ul>
+<li>要随身带的数据，选重量轻、体积小的设备</li>
+<li>要分发的数据（电影、音乐、软件），还要考虑设备成本</li>
+</ul></li>
+<li>耐用性（Durability）
+<ul>
+<li>设备要足够坚固，保护数据不受外部损坏</li>
+<li>有些应用需要设备在极端条件下工作</li>
+</ul></li>
+<li>可靠性（Reliability）
+<ul>
+<li>设备要能反复使用多次而不出错、不失效</li>
+</ul></li>
+</ul></li>
+</ul>
+<h4 id="types-of-memory-access-存储访问方式">Types of Memory Access 存储访问方式</h4>
+<ul>
+<li>直接访问（Direct access）：
+<ul>
+<li>任何存储位置都可以随时访问</li>
+<li>例如：DVD</li>
+</ul></li>
+<li>顺序访问（Sequential access）：
+<ul>
+<li>只能按顺序一个一个访问数据</li>
+<li>比直接访问慢</li>
+<li>例如：电影胶片、录像带</li>
+</ul></li>
+</ul>
+<h4 id="summary-总结">Summary 总结</h4>
+<ul>
+<li>HDD：
+<ul>
+<li>利用磁性存取数据</li>
+<li>存放操作系统、已安装程序和用户数据</li>
+</ul></li>
+<li>SSD：
+<ul>
+<li>延迟比 HDD 低</li>
+<li>利用 NAND 芯片的电学特性存取数据</li>
+</ul></li>
+<li>光存储：
+<ul>
+<li>表面由感光有机染料或金属合金制成</li>
+<li>利用光学存取数据</li>
+</ul></li>
+<li>选择存储设备的参数：
+<ul>
+<li>容量、速度、便携性、耐用性、可靠性</li>
+</ul></li>
+<li>直接访问：任何位置可随时访问</li>
+<li>顺序访问：按顺序逐个访问数据</li>
+</ul>
 <h2 id="raid-独立硬盘冗余阵列">RAID 独立硬盘冗余阵列</h2>
 <h3 id="what-is-raid-什么是独立硬盘硬盘冗余阵列">What is RAID 什么是独立硬盘硬盘冗余阵列</h3>
 <ul>
@@ -1130,6 +1580,126 @@ I3: SUB R3, #2</li>
 </tr>
 </tbody>
 </table></div>
+<h2 id="microcontrollers-and-system-on-chip-微控制器与片上系统">Microcontrollers and System-on-Chip 微控制器与片上系统</h2>
+<h3 id="introduction-to-microcontrollers-微控制器简介">Introduction to microcontrollers 微控制器简介</h3>
+<ul>
+<li>MCU：单芯片上的小型计算机，简单 CPU + 存储器 + I/O + 定时器</li>
+<li>低成本、低功耗</li>
+<li>通常无 cache</li>
+<li>片上 SRAM + flash，SRAM 就是主存，不是 cache</li>
+<li>无硬盘，程序存在 flash</li>
+<li>8 / 16 / 32 / 64 位</li>
+<li>约占 CPU 总销量 55%</li>
+</ul>
+<h3 id="applications-应用">Applications 应用</h3>
+<ul>
+<li>消费电子、IoT、汽车、工业自动化、医疗、嵌入式控制、通信、航空航天</li>
+</ul>
+<h3 id="microcontroller-vs-microprocessor-微控制器与微处理器">Microcontroller vs microprocessor 微控制器与微处理器</h3>
+<ul>
+<li>MCU：单芯片上的小型计算机，包含处理器核心、存储器和可编程 I/O 外设
+<ul>
+<li>CPU、RAM、ROM、I/O、timer、serial port 全在一块芯片上</li>
+<li>Example：8051、PIC 16X、Motorola 6811、Zilog Z8</li>
+</ul></li>
+<li>MPU：把计算机的 CPU 功能做在单块芯片上
+<ul>
+<li>芯片上只有 CPU，RAM、ROM、I/O 在主板上，通过 data bus 和 address bus 连接</li>
+<li>Example：Intel x86、Motorola 680x0</li>
+</ul></li>
+<li>MCU：便宜、体积小、省电；专用控制；跑固件，无 OS 或用 RTOS
+<ul>
+<li>Example：Pico、Arduino、STM32、ESP32</li>
+</ul></li>
+<li>MPU：贵、板子大、耗电；通用计算；跑 Linux / Windows / Android
+<ul>
+<li>Example：Core i7、Ryzen、手机里的 Cortex-A</li>
+</ul></li>
+</ul>
+<h3 id="components-of-a-microcontroller-微控制器的组成">Components of a microcontroller 微控制器的组成</h3>
+<ul>
+<li>CPU：取指、译码，连接各部件</li>
+<li>Memory：RAM / ROM / flash，存程序和数据</li>
+<li>I/O ports：驱动 LED、LCD 等</li>
+<li>Serial ports：和其他外设串行通信</li>
+<li>Timers / counters：
+<ul>
+<li>Counter：数外部脉冲</li>
+<li>Timer：计时、产生脉冲、调制、测频率</li>
+</ul></li>
+<li>其他：ADC、DAC、system bus</li>
+</ul>
+<h3 id="types-of-microcontrollers-微控制器的分类">Types of microcontrollers 微控制器的分类</h3>
+<ul>
+<li>Bus-width 总线宽度：8 / 16 / 32 / 64 位</li>
+<li>Memory 存储器：embedded片内存储器 / external片外存储器</li>
+<li>Instruction set 指令集：CISC复杂指令集 / RISC精简指令集</li>
+<li>Architecture 架构：Princeton冯诺伊曼架构 / Harvard哈佛架构 / Modified Harvard改进型哈佛架构</li>
+<li>Family家族/厂商：8085(Intel)、ARM、Motorola、PIC(Microchip)、Texas(德州仪器)</li>
+</ul>
+<h3 id="how-to-choose-mcu-如何选择-mcu">How to choose MCU 如何选择 MCU</h3>
+<ul>
+<li>成本、速度、RAM / ROM 大小、I/O 引脚、功耗</li>
+<li>需要的外设、通信需求、架构、社区资源、市场供货</li>
+</ul>
+<h3 id="input-and-output-输入与输出">Input and output 输入与输出</h3>
+<ul>
+<li>种类多，速度差别大，通常比 CPU 慢</li>
+<li>访问：顺序 / 随机，只读 / 只写 / 读写</li>
+</ul>
+<h4 id="gpio-通用输入输出">GPIO 通用输入输出</h4>
+<ul>
+<li>同一引脚可设为输入或输出</li>
+<li>用于驱动简单设备、读取开关</li>
+</ul>
+<h4 id="analogue-to-digital-inputs-模拟到数字输入">Analogue to digital inputs 模拟到数字输入</h4>
+<ul>
+<li>ADC 把模拟电压转成数字</li>
+<li>12 位 ADC：0–4095</li>
+</ul>
+<h3 id="low-power-低功耗">Low power 低功耗</h3>
+<ul>
+<li>工作约 1 mA，待机几 μA</li>
+</ul>
+<h3 id="arm">ARM</h3>
+<ul>
+<li>RISC 家族，1983 年开始</li>
+<li>Cortex-A：性能最高，跑 Linux / Android，用于手机、平板</li>
+<li>Cortex-R：硬实时，用于汽车、医疗、航空等安全关键系统</li>
+<li>Cortex-M：最小、最省电，用于 MCU、传感器、IoT</li>
+<li>手机里仍有很多 MCU：触摸屏、电池管理、摄像头、蓝牙 / Wi-Fi、电源管理（PMIC）等</li>
+</ul>
+<h4 id="cortex-m-examples-cortex-m-举例">Cortex-M examples Cortex-M 举例</h4>
+<ul>
+<li>M0+：功耗极低、慢
+<ul>
+<li>Example：Pico</li>
+</ul></li>
+<li>M3：快，多了高级数据处理和位域操作</li>
+<li>M4：M3 + DSP + FPU，性能约为 M0+ 的 6 倍
+<ul>
+<li>用到 DSP / FPU 时，功耗比 M3 低 3 倍；不用时两者相同</li>
+</ul></li>
+<li>指令集逐级包含：M0+ ⊂ M3 ⊂ M4</li>
+</ul>
+<h4 id="raspberry-pi-pico">Raspberry Pi Pico</h4>
+<ul>
+<li>RP2040，双核 Cortex-M0+</li>
+<li>264 KB SRAM，2 MB flash</li>
+<li>C/C++、MicroPython</li>
+</ul>
+<h3 id="single-chip-computer-单芯片计算机">Single chip computer 单芯片计算机</h3>
+<ul>
+<li>Cortex-A 系统：内存更大、有内存管理，能跑 Linux / Android</li>
+<li>GHz 级时钟，GB 级 RAM</li>
+<li>用于平板、手机、路由器</li>
+</ul>
+<h4 id="raspberry-pi-4-5">Raspberry Pi 4 / 5</h4>
+<ul>
+<li>Pi 4：四核 Cortex-A72 @ 1.5 GHz，1–8 GB LPDDR4</li>
+<li>Pi 5：四核 Cortex-A76 @ 2.4 GHz，4/8 GB LPDDR4X，多了 PCIe 和 NVMe SSD</li>
+<li>都有 40 针 GPIO，可做桌面电脑或嵌入式项目</li>
+</ul>
 <h1 id="logical">Logical</h1>
 <h2 id="transistors-晶体管">Transistors 晶体管</h2>
 <ul>
@@ -2322,6 +2892,862 @@ Example: 111001 = 1 * 2<sup>0 + 0 * 2</sup>1+ 0 * 2<sup>2 + 1 * 2</sup>3 + 1 * 2
 </ul>
 <h4 id="总结表">总结表</h4>
 <p><span class="img-wrap"><img src="assets/截屏2026-11-10-16.59.03.png" width="749" /></span></p>
+<h2 id="operating-systems-操作系统">Operating Systems 操作系统</h2>
+<h3 id="software-types-软件分类">Software types 软件分类</h3>
+<ul>
+<li>System software 系统软件：运行硬件、管理计算机，如 OS、device driver、utility</li>
+<li>Application software 应用软件：帮用户完成具体任务，如 word processor、web browser</li>
+<li>System software 再分：OS、translators、utility programs、library programs</li>
+<li>Application software 再分：general-purpose、special-purpose、custom-written</li>
+<li>两类都可以是 open-source 或 proprietary</li>
+</ul>
+<h3 id="what-is-an-os-什么是操作系统">What is an OS 什么是操作系统</h3>
+<ul>
+<li>管理软件和硬件的 system software，在后台运行</li>
+<li>是用户与计算机之间的 interface</li>
+<li>核心作用：向程序员和用户隐藏硬件复杂性（hide complexity）</li>
+<li>OS 和硬件是一起发展的，硬件支持 OS 时效果更好</li>
+<li>两大家族：Microsoft Windows、Unix-like（macOS、Linux、SunOS）</li>
+<li>游戏机等设备有专用 OS</li>
+</ul>
+<h3 id="layers-in-a-computer-system-计算机系统分层">Layers in a computer system 计算机系统分层</h3>
+<ul>
+<li>User → Application → Kernel → Hardware</li>
+<li>Kernel 是 OS 的控制中心</li>
+<li>Kernel 按请求优先级分配资源（CPU、memory、devices）</li>
+<li>用户通过 user interface 得到 OS 的响应</li>
+</ul>
+<h3 id="functions-of-os-操作系统功能">Functions of OS 操作系统功能</h3>
+<ul>
+<li>File handling、HCI、multitasking、I/O control</li>
+<li>Multiprogramming、system security、interrupt handling、batch processing</li>
+<li>Error handling、real-time processing、memory management</li>
+<li>Loading/running software、processor management、managing user accounts</li>
+</ul>
+<h3 id="human-computer-interface-人机界面">Human-computer interface 人机界面</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>GUI</th>
+<th>CLI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形式</td>
+<td>图标、菜单、窗口</td>
+<td>纯文本命令</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>鼠标、键盘、触屏</td>
+<td>键盘输入命令</td>
+</tr>
+<tr>
+<td>优点</td>
+<td>用户友好</td>
+<td>更快、更灵活、占内存少</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>占用更多系统资源</td>
+<td>要记命令</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bios-基本输入输出系统">BIOS 基本输入输出系统</h3>
+<ul>
+<li>存在主板 ROM 里的 firmware</li>
+<li>开机时执行 POST（Power-On Self-Test）：初始化并检测硬件</li>
+<li>从存储设备找到 OS，加载进内存，把控制权交给 OS</li>
+</ul>
+<h4 id="types-of-booting-启动类型">Types of booting 启动类型</h4>
+<ul>
+<li>Cold boot 冷启动：从完全断电状态开机，完整初始化所有硬件</li>
+<li>Warm boot 热启动：通电状态下重启，可跳过部分检测，更快</li>
+<li>Warm boot 的方式：OS 的 Restart、Ctrl+Alt+Delete</li>
+</ul>
+<h3 id="running-a-program-运行程序">Running a program 运行程序</h3>
+<ul>
+<li>在 storage drive 找到程序</li>
+<li>在 RAM 给程序和数据分配空间</li>
+<li>把程序从 storage 复制到 RAM</li>
+<li>Program Counter 设为程序在内存中的地址</li>
+<li>CPU 开始执行</li>
+</ul>
+<h3 id="io-control-输入输出控制">I/O control 输入输出控制</h3>
+<ul>
+<li>OS 用 device driver 处理程序对设备的 open/read/write/close 请求</li>
+<li>Device driver：管理与外设的连接</li>
+<li>处理计算机与设备之间的请求</li>
+<li>规定输出数据和输入消息的存储方式</li>
+</ul>
+<h3 id="file-management-文件管理">File management 文件管理</h3>
+<ul>
+<li>用 file system 组织、存储、读取 SSD/HDD 上的数据</li>
+<li>用文件和文件夹组织数据</li>
+<li>用 look-up table 记录文件位置</li>
+<li>控制访问权限（read、write、delete）</li>
+<li>高效分配磁盘空间</li>
+</ul>
+<h3 id="process-management-进程管理">Process management 进程管理</h3>
+<ul>
+<li>Process 进程 = 正在执行的程序</li>
+<li>进程包括代码，以及当前状态（PC 的值 + 寄存器内容）</li>
+<li>OS 在单个 CPU 上管理多个进程：
+<ul>
+<li>Scheduling 调度：决定下一个运行哪个进程</li>
+<li>Switching 切换：快速在进程间切换</li>
+<li>Synchronizing 同步：让进程安全地通信、共享资源</li>
+</ul></li>
+<li>靠快速 context switching 制造“同时运行“的错觉</li>
+</ul>
+<h4 id="multiprogramming-多道程序">Multiprogramming 多道程序</h4>
+<ul>
+<li>目标：最大化 CPU 利用率，CPU 不闲置</li>
+<li>解决 CPU 等待慢速 I/O 的问题</li>
+<li>内存里同时放多个进程，形成 ready pool</li>
+<li>当前进程等 I/O 时主动让出 CPU，OS 切到另一个 ready 进程</li>
+<li>Non-preemptive 非抢占：进程自己放手才切换</li>
+<li>效果：CPU 和 I/O 重叠进行，提高 throughput</li>
+</ul>
+<h4 id="multitasking-多任务">Multitasking 多任务</h4>
+<ul>
+<li>目标：快速响应、交互式体验</li>
+<li>每个进程分配固定的 time quantum 时间片</li>
+<li>时间片用完时 hardware timer interrupt 触发 OS 抢占</li>
+<li>有更高优先级的进程到达时也可以抢占</li>
+<li>Preemptive 抢占：OS 强行收回 CPU</li>
+<li>多个程序可以同时在 RAM 里，但任一时刻只有一个在执行</li>
+</ul>
+<h4 id="multiprogramming-vs-multitasking-对比">Multiprogramming vs multitasking 对比</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Multiprogramming</th>
+<th>Multitasking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>最大化 CPU 利用率</td>
+<td>快速用户交互</td>
+</tr>
+<tr>
+<td>概念</td>
+<td>内存放多个程序，CPU 总有活干</td>
+<td>CPU 快速切换，制造同时运行的错觉</td>
+</tr>
+<tr>
+<td>切换时机</td>
+<td>进程等待（如 I/O）时</td>
+<td>按时间片频繁切换</td>
+</tr>
+<tr>
+<td>调度</td>
+<td>通常 non-preemptive</td>
+<td>总是 preemptive</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="process-states-进程状态">Process states 进程状态</h4>
+<ul>
+<li>Running：正在 CPU 上执行</li>
+<li>Runnable / Ready：已在内存，等 CPU</li>
+<li>Waiting：暂停，等外部事件（用户输入、磁盘数据）</li>
+<li>转换：
+<ul>
+<li>Ready → Running：被调度</li>
+<li>Running → Ready：被抢占</li>
+<li>Running → Waiting：开始等 I/O</li>
+<li>Waiting → Ready：I/O 完成</li>
+</ul></li>
+<li>Waiting 不能直接回到 Running</li>
+</ul>
+<h3 id="scheduling-algorithms-调度算法">Scheduling algorithms 调度算法</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>算法</th>
+<th>规则</th>
+<th>抢占</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FCFS</td>
+<td>按到达顺序执行</td>
+<td>否</td>
+</tr>
+<tr>
+<td>SJF</td>
+<td>已到达进程中 burst time 最短的先执行</td>
+<td>否</td>
+</tr>
+<tr>
+<td>Round Robin</td>
+<td>每个进程轮流用一个固定时间片</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>优先级最高的先执行</td>
+<td>两种都有</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>只能从已到达（arrived）的进程里选</li>
+<li>Priority：数字越小优先级越高</li>
+<li>Priority scheduling 是 SJF 的一般形式</li>
+</ul>
+<h4 id="fcfs-先来先服务">FCFS 先来先服务</h4>
+<ul>
+<li>所有任务排成队列，按到达顺序处理</li>
+</ul>
+<pre><code>P1(arr 2, burst 4), P2(arr 0, burst 3), P3(arr 3, burst 3)
+| P2 | P1 | P3 |
+0    3    7    10</code></pre>
+<h4 id="sjf-最短作业优先">SJF 最短作业优先</h4>
+<ul>
+<li>预计执行时间最短的先执行</li>
+</ul>
+<pre><code>P1(0, 4), P2(0, 5), P3(0, 2)
+| P3 | P1 | P2 |
+0    2    6    11</code></pre>
+<h4 id="round-robin-时间片轮转">Round Robin 时间片轮转</h4>
+<ul>
+<li>时间片用完就被抢占，排到 ready queue 末尾</li>
+<li>公平共享 CPU，用于 time-sharing 系统</li>
+</ul>
+<pre><code>Quantum = 2；P1(0, 6), P2(0, 8), P3(0, 5)
+| P1 | P2 | P3 | P1 | P2 | P3 | P1 | P2 | P3 | P2 |
+0    2    4    6    8    10   12   14   16   17   19
+# P3 = 2+2+1，在 17 结束；P2 = 2+2+2+2，在 19 结束</code></pre>
+<h4 id="priority-non-preemptive-非抢占优先级">Priority (non-preemptive) 非抢占优先级</h4>
+<ul>
+<li>运行已到达进程中优先级最高的，开始后一直跑完</li>
+</ul>
+<pre><code>P1(0, 6, pri 3), P2(0, 8, pri 1), P3(0, 5, pri 2)
+| P2 | P3 | P1 |
+0    8    13   19
+
+P1(0, 6, pri 3), P2(3, 8, pri 1), P3(7, 5, pri 2)
+| P1 | P2 | P3 |
+0    6    14   19
+# 时刻 0 只有 P1 到达，所以先跑 P1</code></pre>
+<h4 id="priority-preemptive-抢占优先级">Priority (preemptive) 抢占优先级</h4>
+<ul>
+<li>有更高优先级的进程到达时，立即抢占当前进程</li>
+</ul>
+<pre><code>P1(0, 6, pri 3), P2(3, 8, pri 1), P3(7, 5, pri 2)
+| P1 | P2 | P3 | P1 |
+0    3    11   16   19
+# 3：P2 到达，抢占 P1（P1 剩 3）</code></pre>
+<h4 id="exercise-solution-练习答案">Exercise solution 练习答案</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Arrival</th>
+<th>Burst</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>0</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>5</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>6</td>
+<td>3</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>FCFS:
+| P1 | P2 | P3 | P4 |
+0    5    7    8    11
+
+SJF (non-preemptive):
+| P1 | P3 | P2 | P4 |
+0    5    6    8    11
+# 5：P2(2)、P3(1) 已到达，P4 未到 → P3
+# 6：P2(2) vs P4(3) → P2
+
+Priority (non-preemptive):
+| P1 | P2 | P4 | P3 |
+0    5    7    10   11
+# 5：P2(1) vs P3(4) → P2
+# 7：P4(2) vs P3(4) → P4
+
+Priority (preemptive):
+| P1 | P2 | P1 | P4 | P1 | P3 |
+0    3    5    6    9    10   11
+# 3：P2 抢占 P1（P1 剩 2）
+# 5：P1(3) vs P3(4) → P1
+# 6：P4 抢占 P1（P1 剩 1）</code></pre>
+<h3 id="memory-management-内存管理">Memory management 内存管理</h3>
+<ul>
+<li>负责给进程分配和组织 RAM</li>
+<li>目标：
+<ul>
+<li>高效利用内存</li>
+<li>进程隔离与保护（process isolation）</li>
+<li>快速分配和回收</li>
+<li>支持 multitasking</li>
+</ul></li>
+<li>两种方式：contiguous（一整块连续内存）、non-contiguous（拆成多块）</li>
+</ul>
+<h4 id="fragmentation-碎片">Fragmentation 碎片</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Internal 内部碎片</th>
+<th>External 外部碎片</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>含义</td>
+<td>分到的块比需要的大，块内有浪费</td>
+<td>空闲总量够，但分散成不相邻的小块</td>
+</tr>
+<tr>
+<td>出现在</td>
+<td>Fixed partitioning、paging</td>
+<td>Dynamic partitioning、segmentation</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>规律：大小固定 → 内部碎片；大小可变 → 外部碎片</li>
+</ul>
+<h4 id="contiguous-allocation-连续分配">Contiguous allocation 连续分配</h4>
+<ul>
+<li>每个进程占一整块连续内存</li>
+<li>进程（如 C）结束后留下 hole</li>
+<li>新进程（如 E）比任何一个 hole 都大时放不下 → external fragmentation</li>
+</ul>
+<h5 id="fixed-partitioning-固定分区">Fixed partitioning 固定分区</h5>
+<ul>
+<li>内存预先分成大小相同的块，每个进程分一块</li>
+<li>简单、快</li>
+<li>进程比块小时浪费空间 → internal fragmentation</li>
+<li>程序大小受块大小限制</li>
+</ul>
+<h5 id="dynamic-partitioning-动态分区">Dynamic partitioning 动态分区</h5>
+<ul>
+<li>按进程需要的大小分配</li>
+<li>浪费少</li>
+<li>时间久了产生 external fragmentation</li>
+<li>管理复杂：要追踪空闲空间和已分配空间</li>
+</ul>
+<h5 id="compaction-紧缩">Compaction 紧缩</h5>
+<ul>
+<li>把已占用的块移到一起，零散空闲空间合并成一大块</li>
+<li>用于解决 external fragmentation</li>
+</ul>
+<pre><code>| A | B | Free | D | Free |
+→ | A | B | D | Free | Free |</code></pre>
+<h4 id="non-contiguous-allocation-非连续分配">Non-contiguous allocation 非连续分配</h4>
+<ul>
+<li>进程的不同部分放在内存的不同位置</li>
+<li>内存利用更好，碎片更少</li>
+<li>执行比连续分配慢</li>
+</ul>
+<h5 id="paging-分页">Paging 分页</h5>
+<ul>
+<li>内存分成固定大小的块：进程分成 page，物理内存分成 frame</li>
+<li>Page 可以放进任意空闲 frame，不需要连续</li>
+<li>消除 external fragmentation，但可能有 internal fragmentation</li>
+</ul>
+<pre><code>| A | A | A | B | B | B | E | E | E | D | D | D | E | E |   |</code></pre>
+<h5 id="segmentation-分段">Segmentation 分段</h5>
+<ul>
+<li>按程序逻辑结构分成大小不同的 segment：code、data、stack</li>
+<li>每个 segment 单独存放</li>
+<li>模块化和保护更好</li>
+<li>可能有 external fragmentation</li>
+</ul>
+<pre><code>| A | B | E | D | E |   |</code></pre>
+<h4 id="virtual-memory-虚拟内存">Virtual memory 虚拟内存</h4>
+<ul>
+<li>RAM 满时，OS 用硬盘的一部分作临时内存</li>
+<li>不常用的数据移到硬盘，需要时再调回 RAM</li>
+<li>比 RAM 慢，会降低性能</li>
+<li>Swapping / paging：数据在 RAM 和 virtual memory 之间移动（swap in/out）</li>
+</ul>
+<h5 id="page-table-页表">Page table 页表</h5>
+<ul>
+<li>每个进程一张</li>
+<li>记录每个 virtual page 在哪：在某个 RAM frame，或者被换到了磁盘</li>
+<li>支撑 swapping 和进程间的内存隔离</li>
+</ul>
+<pre><code>Virtual page → Physical frame
+0x00400 → 0x00001   # A, Page 1
+0x00401 → 0x00002   # A, Page 2
+0x00402 → 0x00005   # A, Page 3（不连续）</code></pre>
+<h3 id="types-of-os-操作系统类型">Types of OS 操作系统类型</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>特征</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distributed 分布式</td>
+<td>任务拆成小任务，分给网络中多台计算机并行处理；用户看起来像一台机器</td>
+<td>互联服务器</td>
+</tr>
+<tr>
+<td>Multi-tasking 多任务</td>
+<td>多个进程快速切换，看起来同时运行</td>
+<td>个人电脑、Windows Task Manager</td>
+</tr>
+<tr>
+<td>Multi-user multi-tasking 多用户多任务</td>
+<td>Time-sharing，Round Robin 给每个用户分时间片；多个终端连一台 mainframe</td>
+<td>大型机</td>
+</tr>
+<tr>
+<td>Embedded 嵌入式</td>
+<td>在大型机械/电子系统中执行专门功能；控制功能少，RAM 有限，无永久存储</td>
+<td>家电、控制器</td>
+</tr>
+<tr>
+<td>Real-time (RTOS) 实时</td>
+<td>高可靠，同时处理大量输入且响应快；fault-tolerant、fail-safe</td>
+<td>核反应堆温控、空中交通管制</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>课件说嵌入式 “no permanent storage”，是简化说法，现实中很多嵌入式设备有 flash</li>
+</ul>
+<h3 id="extra-from-notes-笔记补充">Extra from notes 笔记补充</h3>
+<ul>
+<li>不在本讲课件里，来自 Matt’s notes</li>
+</ul>
+<h4 id="hardware-support-for-os-硬件对-os-的支持">Hardware support for OS 硬件对 OS 的支持</h4>
+<ul>
+<li>Memory protection：保护 OS，也让 OS 保护程序之间不互相干扰</li>
+<li>Timer：防止某个任务独占系统</li>
+<li>Privileged instructions：只有 OS 能执行，如 I/O</li>
+<li>Interrupts：让 OS 能交出和收回控制权</li>
+</ul>
+<h4 id="process-control-block-进程控制块">Process control block 进程控制块</h4>
+<ul>
+<li>Context switch 时用来保存进程的数据结构</li>
+<li>包括：identifier、state、PC、memory pointers、context data、priority、I/O status、accounting information</li>
+</ul>
+<h4 id="addresses-地址">Addresses 地址</h4>
+<ul>
+<li>Physical address：内存中的实际地址</li>
+<li>Logical address：相对程序起始位置的地址</li>
+<li>Page table 把 logical address 转成 physical address</li>
+</ul>
+<h4 id="page-table-size-页表大小">Page table size 页表大小</h4>
+<ul>
+<li>每个 page 对应一个条目</li>
+</ul>
+<pre><code>条目数 = 虚拟地址空间 / 页大小
+4GB = 2^32，4KB = 2^12
+2^32 / 2^12 = 2^20   # 约 100 万个条目</code></pre>
+<h4 id="tlb-page-fault-tlb-与缺页">TLB &amp; page fault TLB 与缺页</h4>
+<ul>
+<li>TLB（translation lookaside buffer）：page table 的专用 cache</li>
+<li>Page fault：要访问的 page 不在 RAM 里，要从磁盘调入；不是错误</li>
+<li>Thrashing：频繁换页，系统忙着调页面，几乎不做实际处理</li>
+</ul>
+<h4 id="principle-of-locality-局部性原理">Principle of locality 局部性原理</h4>
+<ul>
+<li>程序约 90% 的执行时间花在 10% 的代码上</li>
+<li>Temporal locality 时间局部性：最近访问的数据很快会再被访问</li>
+<li>Spatial locality 空间局部性：内存中相邻的数据往往会在相近的时间被访问</li>
+</ul>
+<h2 id="networking-网络">Networking 网络</h2>
+<h3 id="what-is-a-network-什么是网络">What is a network 什么是网络</h3>
+<ul>
+<li>两个或以上设备连接在一起</li>
+<li>文件以数据包（data packets）形式在设备间传输</li>
+</ul>
+<h3 id="types-of-networks-网络类型">Types of networks 网络类型</h3>
+<ul>
+<li>按覆盖范围从小到大：PAN → LAN → MAN → WAN</li>
+<li>SAN 和 VPN 按用途区分</li>
+</ul>
+<h4 id="pan-个人局域网">PAN 个人局域网</h4>
+<ul>
+<li>PAN：Personal Area Network</li>
+<li>围绕个人，连接个人设备，范围约 10 m</li>
+<li>不需要互联网</li>
+<li>e.g. 手机通过 USB 连电脑</li>
+</ul>
+<h4 id="wpan-无线个人局域网">WPAN 无线个人局域网</h4>
+<ul>
+<li>WPAN：Wireless Personal Area Network</li>
+<li>短距离无线，连接手机等移动设备和电脑</li>
+<li>e.g. 无线耳机、车载系统、无线键鼠</li>
+</ul>
+<h4 id="lan-局域网">LAN 局域网</h4>
+<ul>
+<li>LAN：Local Area Network</li>
+<li>同一栋楼或校园内，约 1–2 km</li>
+<li>不需要互联网，用于内部共享，速率高</li>
+<li>e.g. 学校机房、共享打印机和扫描仪</li>
+</ul>
+<h4 id="man-城域网">MAN 城域网</h4>
+<ul>
+<li>MAN：Metropolitan Area Network</li>
+<li>多个 LAN 互连，约 100 km</li>
+<li>LAN 之间通过电话交换线路连接</li>
+<li>e.g. 政府机构连接市民和企业</li>
+</ul>
+<h4 id="wan-广域网">WAN 广域网</h4>
+<ul>
+<li>WAN：Wide Area Network</li>
+<li>连接不同地区、城市、国家的 LAN，范围不限</li>
+<li>由电信公司提供</li>
+<li>e.g. Internet</li>
+</ul>
+<h4 id="san-存储区域网络">SAN 存储区域网络</h4>
+<ul>
+<li>SAN：Storage Area Network</li>
+<li>多台服务器共享一个集中的存储池，用起来像本地硬盘</li>
+<li>专门跑存储流量的独立网络
+<ul>
+<li>LAN 则传输所有类型的数据</li>
+</ul></li>
+</ul>
+<h4 id="vpn-虚拟专用网络">VPN 虚拟专用网络</h4>
+<ul>
+<li>VPN：Virtual Private Network</li>
+<li>在公共互联网上建立加密隧道（encrypted tunnel）</li>
+<li>隐藏网络活动和 IP 地址</li>
+<li>经私有服务器转发，看起来在另一个地点</li>
+<li>用途：保护隐私，安全访问私有网络</li>
+</ul>
+<h3 id="network-connections-网络连接">Network connections 网络连接</h3>
+<ul>
+<li>有线（wired）：铜缆或光纤</li>
+<li>无线（wireless）：无线电信号</li>
+</ul>
+<h4 id="copper-cable-铜缆">Copper cable 铜缆</h4>
+<ul>
+<li>电信号</li>
+<li>优点：安装便宜</li>
+<li>缺点：寿命短</li>
+</ul>
+<h4 id="fibre-optic-cable-光纤">Fibre-optic cable 光纤</h4>
+<ul>
+<li>光信号，原理是全反射（total internal reflection）</li>
+<li>优点：寿命长，电磁干扰少</li>
+<li>缺点：安装贵</li>
+</ul>
+<h4 id="ethernet-以太网">Ethernet 以太网</h4>
+<ul>
+<li>1980 年代起用于实现 LAN</li>
+<li>UTP 铜缆或光纤，加交换机（switch）</li>
+<li>速率：日常 1 Gb/s，数据中心 100 Gb/s 以上</li>
+</ul>
+<h4 id="repeaters-中继器">Repeaters 中继器</h4>
+<ul>
+<li>接收一段网络的信号并转发到其他段</li>
+<li>用于线缆长度不够时</li>
+</ul>
+<h4 id="wireless-无线">Wireless 无线</h4>
+<ul>
+<li>无线电信号</li>
+<li>需要无线网卡 NIC（Network Interface Card），是主板上的小电路板</li>
+<li>优点：便宜，安装简单，加设备不需要额外硬件</li>
+<li>缺点：比有线慢，障碍物影响信号，有安全风险</li>
+</ul>
+<h3 id="device-address-设备地址">Device address 设备地址</h3>
+<ul>
+<li>网络中每台设备的唯一标识，相当于数据的邮寄地址</li>
+<li>保证数据送到正确目的地，回复也能找回来</li>
+<li>没有它，数据只能广播给所有设备</li>
+<li>两种：MAC 地址（物理标识）、IP 地址（逻辑位置）</li>
+<li>每层用的名字和地址类型
+<ul>
+<li>Application：域名，e.g. www.bbc.co.uk</li>
+<li>Transport：端口号，e.g. 80</li>
+<li>Network：IP 地址，e.g. 212.58.244.66</li>
+<li>Link：MAC 地址，e.g. 00:14:1b:3d:2c:00<br />
+<span class="img-wrap"><img src="assets/Pasted-image-20261130140128.png" width="625" /></span></li>
+</ul></li>
+</ul>
+<h4 id="mac-address-mac-地址">MAC address MAC 地址</h4>
+<ul>
+<li>MAC：Media Access Control</li>
+<li>厂商永久分配给网卡（以太网、Wi-Fi）的物理标识</li>
+<li>用于本地网络（LAN）内投递，类比门牌号</li>
+<li>48 位，12 个十六进制字符，e.g. 00:1A:2B:3C:4D:5E</li>
+<li>厂商烧录，基于硬件，用户不能更改</li>
+<li>交换机（switch）使用</li>
+<li>在 Ethernet 帧里，目的 MAC 和源 MAC 各占 6 字节（48 位）<br />
+<span class="img-wrap"><img src="assets/Pasted-image-20261130135412.png" width="1036" /></span></li>
+</ul>
+<h4 id="ip-address-ip-地址">IP address IP 地址</h4>
+<ul>
+<li>IP：Internet Protocol</li>
+<li>分配给联网设备的逻辑标识</li>
+<li>用于跨网络的全球路由，包括 Internet，类比邮政地址</li>
+<li>由管理员或 DHCP 服务器分配，基于软件，可以更改</li>
+<li>路由器（router）使用</li>
+<li>公网 IP（public IP）
+<ul>
+<li>整个网络在互联网上的地址，全球唯一</li>
+<li>由 ISP 分配，类比家的街道地址</li>
+</ul></li>
+<li>私网 IP（private IP）
+<ul>
+<li>设备在私有网络内的地址，只在该网络内唯一</li>
+<li>由路由器分配，不能在互联网上路由，类比房间号</li>
+</ul></li>
+</ul>
+<h4 id="ipv4">IPv4</h4>
+<ul>
+<li>32 位，四个 octet 用点分隔，每个 0–255，e.g. 192.168.1.1</li>
+<li>约 43 亿（2^32）个地址，不够用，因此有了 IPv6</li>
+</ul>
+<h4 id="ipv6">IPv6</h4>
+<ul>
+<li>128 位，八组十六进制用冒号分隔，e.g. 2001:db8::1</li>
+<li>2^128（约 340 undecillion）个地址，几乎无限</li>
+<li>原因：联网设备增多，IPv4 地址耗尽</li>
+</ul>
+<h4 id="nat-网络地址转换">NAT 网络地址转换</h4>
+<ul>
+<li>NAT：Network Address Translation</li>
+<li>解决 IPv4 地址耗尽（address exhaustion）</li>
+<li>本地多台设备共享一个公网 IP，e.g. 家用路由器</li>
+<li>路由器把私网 IP 翻译成自己的公网 IP</li>
+<li>用转换表（translation table）把回复转发给原设备</li>
+<li>隐藏内部设备，提供基本安全</li>
+<li>公网 IP 只分配给路由器，不分配给每台设备</li>
+<li>为什么同时需要公网和私网 IP
+<ul>
+<li>公网 IPv4 不够每台设备分一个</li>
+<li>私网 IP 在不同网络可以重复使用，通过 NAT 转换</li>
+</ul></li>
+</ul>
+<h4 id="dns-域名系统">DNS 域名系统</h4>
+<ul>
+<li>DNS：Domain Name System</li>
+<li>把域名翻译成 IP 地址，e.g. google.com → 142.250.190.78</li>
+<li>过程
+<ul>
+<li>输入网站名</li>
+<li>电脑向 DNS 服务器询问地址</li>
+<li>DNS 返回 IP</li>
+<li>浏览器连接该 IP</li>
+</ul></li>
+</ul>
+<h4 id="subnet-mask-子网掩码">Subnet mask 子网掩码</h4>
+<ul>
+<li>32 位，区分 IP 地址中的网络部分和设备部分</li>
+<li>与 IP 地址做按位 AND
+<ul>
+<li>255 对应网络 ID</li>
+<li>0 对应设备 ID</li>
+</ul></li>
+<li>e.g. 192.168.1.5，掩码 255.255.255.0
+<ul>
+<li>网络：192.168.1</li>
+<li>设备：.5</li>
+</ul></li>
+</ul>
+<h3 id="network-hardware-网络硬件">Network hardware 网络硬件</h3>
+<ul>
+<li>连接设备、指挥数据流量</li>
+<li>常见：NIC、Hub、Switch、Modem、Router、WAP</li>
+</ul>
+<h4 id="nic-网卡">NIC 网卡</h4>
+<ul>
+<li>NIC：Network Interface Card</li>
+<li>电脑联网必需，主板上的小电路板</li>
+<li>发送数据时提供电信号，接收传入数据</li>
+<li>实现通信所需的协议</li>
+</ul>
+<h4 id="hub-集线器">Hub 集线器</h4>
+<ul>
+<li>把所有数据广播（broadcast）给网络中每台设备</li>
+<li>不能识别目的地，产生多余流量，效率低</li>
+<li>便宜简单，用于小型基础网络</li>
+</ul>
+<h4 id="switch-交换机">Switch 交换机</h4>
+<ul>
+<li>存储网络中设备的 MAC 地址</li>
+<li>只把数据转发给需要它的设备，只发往需要的端口</li>
+<li>减少网络拥塞（congestion），比 hub 高效</li>
+<li>连接同一网段内的多台设备，工作在链路层（link layer）</li>
+</ul>
+<h4 id="modem-调制解调器">Modem 调制解调器</h4>
+<ul>
+<li>Modem：modulator + demodulator</li>
+<li>发送端把数字数据转成电信号，接收端 modem 再还原成数字数据</li>
+<li>把本地网络连接到互联网</li>
+<li>网络内部再用 router 连接多台设备</li>
+<li>e.g. modem 和 router 合一的设备（modem-cum-router）</li>
+</ul>
+<h4 id="router-路由器">Router 路由器</h4>
+<ul>
+<li>连接不同网络，e.g. 家庭网络连互联网</li>
+<li>用 IP 地址在网络之间转发数据包</li>
+<li>选择数据传输的最优路径（best path）</li>
+<li>通常负责 NAT，让局域网多台设备共享一个公网 IP</li>
+<li>在它连接的每个地址空间里各有一个 IP 地址</li>
+<li>也可以兼做防火墙（firewall）、DHCP</li>
+<li>Switch vs Router
+<ul>
+<li>Switch：管理同一网络内的流量，用 MAC 地址</li>
+<li>Router：在不同网络之间转发流量，用 IP 地址</li>
+</ul></li>
+</ul>
+<h4 id="wap-无线接入点">WAP 无线接入点</h4>
+<ul>
+<li>WAP：Wireless Access Point</li>
+<li>让无线设备通过 Wi-Fi 等无线标准接入有线网络</li>
+<li>连接到 router，大多数情况下内置在 router 里</li>
+</ul>
+<h3 id="network-topologies-网络拓扑">Network topologies 网络拓扑</h3>
+<ul>
+<li>拓扑（topology）：网络中各设备的排列方式，以及数据怎么流动</li>
+<li>节点（node）：router、switch、repeater、电脑等设备</li>
+<li>链路（link）：节点之间的传输介质（transmission media）</li>
+<li>类型：point-to-point、bus、ring、star、mesh、hybrid<br />
+<span class="img-wrap"><img src="assets/N2-topologies.png" width="600" /></span></li>
+</ul>
+<h4 id="point-to-point-点对点">Point-to-point 点对点</h4>
+<ul>
+<li>两个节点用一条链路连接，数据在两端之间来回传</li>
+<li>最简单，容易搭建，但现代网络用途有限</li>
+</ul>
+<h4 id="bus-总线型">Bus 总线型</h4>
+<ul>
+<li>所有设备接在一根主干线缆（backbone cable）上</li>
+<li>数据双向传输，所有设备都能看到，只有目标设备接收</li>
+<li>优点：安装简单，成本低，适合小网络</li>
+<li>缺点：一处断线整个网络中断，流量大时性能严重下降，难排查故障</li>
+</ul>
+<h4 id="ring-环型">Ring 环型</h4>
+<ul>
+<li>每台设备连接两个邻居，形成闭环</li>
+<li>数据单向（unidirectional）传输，常用令牌（token）控制发送权</li>
+<li>优点：有序，每台设备机会均等，高负载下比 bus 好</li>
+<li>缺点：一台设备或一段线坏了整个环断开，增删设备会中断网络</li>
+</ul>
+<h4 id="star-星型">Star 星型</h4>
+<ul>
+<li>所有设备连到中心设备，e.g. switch、hub</li>
+<li>所有数据经过中心设备管理和转发</li>
+<li>优点：可靠，一根线坏只影响一台设备；易安装、管理和扩展；LAN 最常用</li>
+<li>缺点：中心设备是单点故障（single point of failure），比 bus、ring 用线多</li>
+</ul>
+<h4 id="full-mesh-全网状">Full mesh 全网状</h4>
+<ul>
+<li>每台设备都直接连接其他所有设备</li>
+<li>连接数和冗余（redundancy）最多</li>
+<li>n 台设备需要 n(n−1)/2 条连接，e.g. 5 台 → 10 条</li>
+<li>优点：容错极强（fault-tolerant），一条链路断了立即换路；专用链路无瓶颈</li>
+<li>缺点：极贵，连接数随设备数快速增长；配置和布线复杂</li>
+</ul>
+<h4 id="partial-mesh-部分网状">Partial mesh 部分网状</h4>
+<ul>
+<li>只有关键设备之间有多条直连，非关键设备可能只有一条链路</li>
+<li>冗余和成本之间的折中</li>
+<li>优点：关键路径有冗余但不贵，比 full mesh 更灵活、易扩展</li>
+<li>缺点：只有最重要的连接有容错</li>
+</ul>
+<h4 id="hybrid-混合型">Hybrid 混合型</h4>
+<ul>
+<li>两种或以上拓扑组合，e.g. star-bus、star-ring</li>
+<li>沿用各组成拓扑的数据流动规则</li>
+<li>优点：灵活，可发挥不同拓扑的长处，易扩展</li>
+<li>缺点：设计复杂，可能很贵</li>
+</ul>
+<h3 id="data-packets-数据包">Data packets 数据包</h3>
+<ul>
+<li>文件被拆成小块数据，即数据包（data packets）</li>
+<li>发送方发出，接收方按顺序重新组装成文件</li>
+<li>协议（protocol）规定数据在网络上发送的规则</li>
+<li>结构：header、payload、trailer<br />
+<span class="img-wrap"><img src="assets/N2-packet.png" width="500" /></span></li>
+</ul>
+<h4 id="header-包头">Header 包头</h4>
+<ul>
+<li>发送方 IP 地址：发送者身份</li>
+<li>接收方 IP 地址：接收者身份</li>
+<li>Protocol：发送的数据类型，e.g. email、文件、网页</li>
+<li>Packet number：发送端拆包时编号，接收端按编号重新排序</li>
+<li>Length of packet：数据长度</li>
+</ul>
+<h4 id="payload-trailer-载荷与包尾">Payload &amp; Trailer 载荷与包尾</h4>
+<ul>
+<li>Payload：实际数据
+<ul>
+<li>有时用无用数据填充（padding），保证发送的字节数正确</li>
+</ul></li>
+<li>Trailer
+<ul>
+<li>包结束标记（end of packet marker）</li>
+<li>错误检测数据，CRC（Cyclic Redundancy Check）</li>
+</ul></li>
+</ul>
+<h4 id="data-frames-数据帧">Data frames 数据帧</h4>
+<ul>
+<li>每层加上自己的 header，整个上层数据成为下一层的 payload（封装 encapsulation）</li>
+<li>Packet 放进 data frame 的 payload 字段，外面加上帧的 header 和 trailer</li>
+<li>帧在发送方和接收方之间的链路上传输<br />
+<span class="img-wrap"><img src="assets/N2-data-frames.png" width="970" /></span></li>
+</ul>
+<h3 id="routing-路由">Routing 路由</h3>
+<ul>
+<li>为数据包选择传输路径</li>
+<li>可以在同一网络的两台设备之间、两个网络之间或跨多个网络</li>
+<li>方法：circuit switching、packet switching</li>
+</ul>
+<h4 id="circuit-switching-电路交换">Circuit switching 电路交换</h4>
+<ul>
+<li>两台设备之间建立专用通信路径，整个通话期间保留</li>
+<li>e.g. 传统电话，从开始到结束占用一条专线</li>
+<li>优点：连接建立后性能稳定有保证</li>
+<li>缺点：低效，沉默时线路空闲，其他用户也不能用<br />
+<span class="img-wrap"><img src="assets/N2-circuit-switching.png" width="358" /></span></li>
+</ul>
+<h4 id="packet-switching-分组交换">Packet switching 分组交换</h4>
+<ul>
+<li>数据拆成包，每个包独立发送，可走不同路线到达目的地</li>
+<li>e.g. 长信拆成多张明信片分别寄出，收件人再拼起来</li>
+<li>优点：高效、稳定（robust），带宽在多用户之间动态共享</li>
+<li>缺点：延迟（latency）不稳定，包可能乱序到达<br />
+<span class="img-wrap"><img src="assets/N2-packet-switching.png" width="358" /></span></li>
+</ul>
 
 </div>
 <script>
