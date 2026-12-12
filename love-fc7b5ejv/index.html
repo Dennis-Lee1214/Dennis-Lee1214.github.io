@@ -1024,13 +1024,20 @@ function makeDeck(){
   el.onended=()=>{if(decks[cur]===d&&!xfading)crossTo((songIdx+1)%SONGS.length,0)};
   el.onerror=()=>{if(decks[cur]===d&&++fails<SONGS.length)crossTo((songIdx+1)%SONGS.length,0)};
   el.onplaying=()=>{if(decks[cur]===d){fails=0;updatePlayer()}};
+  el.onwaiting=()=>{if(decks[cur]===d)updatePlayer()};el.oncanplay=()=>{if(decks[cur]===d)updatePlayer()};
   return d;
 }
 function ensureDecks(){if(!decks.length)decks=[makeDeck(),makeDeck()]}
 function dvol(d,to,sec){if(d.g)ramp(d.g,to,sec);else d.el.volume=Math.max(0,Math.min(1,to))}
+// 提前把歌下载好，到蛋糕环节时能马上播放
+let prefetched=false;
+function prefetchSongs(){if(prefetched||!SONGS.length)return;prefetched=true;
+  SONGS.forEach(sg=>{try{fetch(sg.src).then(r=>r.ok?r.blob():null).then(b=>{if(b)sg.blob=URL.createObjectURL(b)}).catch(()=>{})}catch(e){}});
+  SONGS.forEach(sg=>{if(sg.cover){const i=new Image();i.src=sg.cover}});
+}
 function startSong(i,fadeIn){
   ensureDecks();songIdx=i;const d=decks[cur];
-  d.el.src=SONGS[i].src;dvol(d,0,0);d.el.play().catch(()=>{});
+  d.el.src=SONGS[i].blob||SONGS[i].src;dvol(d,0,0);d.el.play().catch(()=>{});
   setTimeout(()=>{if(inGift&&!userMuted)dvol(d,VOL(),fadeIn)},50);updatePlayer(true);
 }
 function crossTo(i,sec=XF()){
@@ -1047,6 +1054,7 @@ function updatePlayer(full){
   const sg=SONGS[songIdx];
   if(full||p.dataset.i!=songIdx){p.dataset.i=songIdx;$('pCover').src=sg.cover||'';$('pName').textContent=sg.name;$('pArtist').textContent=sg.artist||''}
   const e=curEl();if(e&&e.duration)$('pBar').style.width=(e.currentTime/e.duration*100)+'%';
+  const loading=!isPlaying()&&!userMuted&&curEl()&&curEl().src&&curEl().readyState<3;$('pArtist').textContent=loading?'音乐加载中…':(sg.artist||'');
   p.classList.toggle('playing',isPlaying());$('pBtn').innerHTML=isPlaying()?I('pause','16px'):I('play','16px');
 }
 function toggleSong(){
@@ -1083,7 +1091,7 @@ $('mute').onclick=()=>{
 /* ---------- nav ---------- */
 function go(name){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('s-'+name).classList.add('on');
-  if(name==='map')renderMap();if(name==='cake')initCake();if(name==='album')shuffleAlbum();if(name==='letter')initLetter();
+  if(name==='map'){renderMap();prefetchSongs();}if(name==='cake')initCake();if(name==='album')shuffleAlbum();if(name==='letter')initLetter();
   if(name!=='cake')clearInterval(cakeTimer);
   if(['cake','album','letter'].includes(name))enterGift();else leaveGift();
   window.scrollTo({top:0});
